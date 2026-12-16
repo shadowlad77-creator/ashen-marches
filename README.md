@@ -1,0 +1,19 @@
+# Ashen Marches
+
+Hold the keep. Take back the land from the dead.
+
+A medieval zombie apocalypse strategy game that runs in the browser, with mouse and touch controls.
+
+## Play
+
+- Open `index.html` in a web browser. It works offline: the fonts are in `fonts/`.
+- Press F11 for full screen.
+
+## Windows builds
+
+The `desktop/` folder holds the files for the Windows versions:
+
+- `desktop/lite/lite.nsi`: a small installer (under 1 MB) that opens the game in a Microsoft Edge app window. Build it with `makensis` after copying `index.html`, `fonts.css`, `fonts/` and `desktop/build/icon.ico` next to it (the game files go in a `game/` folder).
+- `desktop/package.json`, `main.js`, `installer.nsi`: a full Electron app (about 117 MB). Run `python3 make_game.py`, then `npx electron-builder --win nsis --x64`, then `makensis installer.nsi`.
+
+Saves are kept in the browser (or app) on each device.
