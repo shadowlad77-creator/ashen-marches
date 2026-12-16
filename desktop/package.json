@@ -15,6 +15,7 @@
     "productName": "Ashen Marches",
     "files": [
       "main.js",
+      "preload.js",
       "game/**/*",
       "build/icon.png"
     ],

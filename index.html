@@ -446,6 +446,18 @@ body.padnav :focus{outline:3px solid #ffd25a!important;outline-offset:2px;box-sh
 @media (max-height:540px){#pcRep{top:auto;bottom:8px;transform-origin:100% 100%;transform:scale(.72)}#pcRep.in{animation:none}
   #pcObj{font-size:11px;padding:4px 8px;max-width:46%}}
 </style>
+<style id="upd-css">
+#title .tmenu button.news.upd{background:linear-gradient(#f0dcae,#d8bc84);border-color:#3a1c08}
+#title .tmenu button.news.upd.ready{animation:updGlow 2.4s ease-in-out infinite}
+@keyframes updGlow{0%,100%{box-shadow:inset 0 1px #fff4d0,2px 3px 0 #0009,0 0 0 0 #ffd25a00}50%{box-shadow:inset 0 1px #fff4d0,2px 3px 0 #0009,0 0 14px 3px #ffd25a88}}
+#title .tmenu button.news.upd .newdot{background:#2e6a22;border-color:#120a04}
+#title .tmenu button.news.upd small{display:block!important}
+#title .tmenu button.news.upd .updbar{display:inline-block;width:70%;height:8px;border:2px solid #3a1c08;background:#bfa070;vertical-align:middle;border-radius:2px;overflow:hidden}
+#title .tmenu button.news.upd .updbar i{display:block;height:100%;background:#8a1a10;transition:width .3s}
+#tpanel .updv{font-size:17px}
+#tpanel .updv b{color:#ffd25a}
+#tpanel button.updgo{background:linear-gradient(#b8261c,#8a1a12 60%,#6a1008)!important;color:#fff4d8!important;font-weight:800}
+</style>
 </head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. A Great Siege mode pits thousands of soldiers against the dead pouring from a mountain gate. Plays with touch or mouse.">
@@ -8523,6 +8535,8 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+{d:'2026-12-16',t:'update',h:'Update notice on the title screen',b:'In the PC version, a new update now shows on the title screen in the game\'s own style, with a download bar and a Restart and update button, instead of a plain Windows box.'},
+
 {d:'2026-12-16',t:'update',h:'The Great Siege',b:'A new way to play from the title screen: a battle of thousands before the Gate of the Dead. Lead regiments of swordsmen, archers and knights through three growing assaults, call down Holy Fire, and face the Gravelord. Pick a Company, a Host or a Legion.'},
 {d:'2026-12-16',t:'update',h:'Plays like a PC game',b:'Move the camera with WASD, the arrow keys or the screen edge, and use hotkeys: B to build, A to attack, H to hold. Esc opens a pause menu with Settings, Save and quit, and Exit. The full key list is in How to play.'},
 {d:'2026-12-16',t:'update',h:'Controller support',b:'Play with an Xbox, PlayStation or Steam Deck controller. The left stick moves a pointer, the right stick moves the camera, and the D-pad moves through every menu.'},
@@ -11440,6 +11454,43 @@ const _tm=titleMenu;titleMenu=function(focusKey){_tm(focusKey);const menu=$('tme
   else if(after&&after.parentElement===menu)after.after(b);else menu.append(b);
   if(focusKey==='siege')b.focus({preventScroll:true});};
 return{show,close,get B(){return B;},tick,K,probe:i=>({x:x[i],y:y[i],hp:hp[i],t:tgt[i],vx:vx[i],vy:vy[i],cd:cd[i],alive:alive[i],kind:kind[i],grp:grp[i]}),probeNear:(px,py,r)=>{const o=[];for(let i=0;i<n;i++)if(alive[i]&&Math.hypot(x[i]-px,y[i]-py)<r)o.push([kind[i],+x[i].toFixed(1),+y[i].toFixed(1),hp[i]|0,tgt[i],grp[i],+sx_[i].toFixed(1),+sy_[i].toFixed(1)]);return o;},fireAt:(wx,wy)=>{if(B.fire>0){B.fire--;B.fires.push({x:wx,y:wy,r:5.5,t:0,seed:1});}},nearQ,buildGrid};
+})();
+
+/* ================= UPDATE: the PC app's "new version ready" notice, in the game's own style ================= */
+(()=>{const U=window.ashenUpdate;if(!U||!U.onState)return;
+let st={state:'none'},told='';
+const esc_=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function restart(){try{save();}catch(e){}const b=$('tpBody').querySelector('.updgo');if(b){b.disabled=true;b.textContent='Restarting…';}setTimeout(()=>U.restart(),300);}
+function card(menu){
+  const old=menu.querySelector('[data-key="update"]');if(old)old.remove();
+  if(st.state!=='ready'&&st.state!=='downloading')return;
+  const b=document.createElement('button');b.type='button';b.dataset.key='update';b.className='news upd'+(st.state==='ready'?' ready':'');
+  b.innerHTML=st.state==='ready'?'Update ready<i class="newdot">v'+esc_(st.version)+'</i><small>Restart to play the newest version</small>'
+    :'Downloading update<i class="newdot">v'+esc_(st.version)+'</i><small><span class="updbar"><i style="width:'+Math.round(st.percent||0)+'%"></i></span></small>';
+  b.onclick=()=>titlePanel('update');menu.prepend(b);return b;
+}
+const _tm=titleMenu;titleMenu=function(focusKey){_tm(focusKey);const b=card($('tmenu'));if(b&&focusKey==='update')b.focus({preventScroll:true});};
+const _tp=titlePanel;titlePanel=function(which){
+  if(which!=='update')return _tp(which);
+  const body=$('tpBody');$('tpanel').hidden=false;$('tpanel').dataset.which='update';$('tpHead').textContent='A new version';
+  const ready=st.state==='ready';
+  body.innerHTML='<p class="updv">Ashen Marches <b>'+esc_(st.version||'')+'</b> '+(ready?'has downloaded and is ready.':'is downloading ('+Math.round(st.percent||0)+'%).')+'</p>'+
+    '<p>'+(ready?'Restart now to play it. Your game is saved first. If you would rather finish your battle, pick Later: it installs by itself when you close the game.':'You can keep playing. When it is ready you can restart from here.')+'</p>'+
+    (CHANGELOG[0]?'':'')+'<div class="stack"></div>';
+  const s=body.querySelector('.stack'),mk=(t,fn,cls)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(cls)b.className=cls;b.onclick=fn;s.append(b);return b;};
+  if(ready)mk('Restart and update',restart,'main updgo');
+  mk(ready?'Later':'Back',()=>closePanel());$('tpBack').hidden=true;
+  (s.querySelector('button')).focus({preventScroll:true});
+};
+const _cp=closePanel;closePanel=function(){$('tpBack').hidden=false;if($('tpanel').dataset.which==='update'){$('tpanel').hidden=true;titleMenu('update');return;}_cp();};
+$('tpBack').onclick=()=>closePanel();
+U.onState(s=>{const was=st.state;st=s||{state:'none'};
+  if(titleOn&&$('tpanel').hidden&&(was!==st.state||st.state==='downloading')){const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.key;
+    const menu=$('tmenu');if(st.state==='downloading'&&was==='downloading'){const bar=menu.querySelector('.updbar i');if(bar){bar.style.width=Math.round(st.percent||0)+'%';return;}}titleMenu(f);}
+  if(st.state==='ready'&&told!==st.version){told=st.version;
+    if(!titleOn)try{META.banner('Update ready','Version '+st.version+' installs when you close the game, or restart from the title screen.','info');}catch(e){}}
+});
+U.ready();
 })();
 
 artLabel();soundLabels();layout();document.fonts.load('20px "Marches Pixel"');
