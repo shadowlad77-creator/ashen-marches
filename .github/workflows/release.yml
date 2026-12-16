@@ -1,0 +1,118 @@
+# Builds the Windows installer, the Linux AppImage and a no-install zip every time the game changes,
+# and posts them together as one GitHub Release you can download.
+name: Build PC versions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - fonts.css
+      - fonts/**
+      - desktop/**
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  VERSION: 1.0.${{ github.run_number }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Put the game into the app
+        shell: bash
+        run: |
+          mkdir -p desktop/game
+          cp index.html fonts.css desktop/game/
+          cp -r fonts desktop/game/
+
+      - name: Build the installer
+        shell: bash
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --win nsis --x64 --publish never -c.extraMetadata.version=$VERSION
+
+      - name: Make the no-install zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "port/Ashen Marches" | Out-Null
+          Copy-Item index.html "port/Ashen Marches/Play Ashen Marches.html"
+          Copy-Item fonts.css "port/Ashen Marches/"
+          Copy-Item -Recurse fonts "port/Ashen Marches/fonts"
+          Compress-Archive -Path "port/Ashen Marches" -DestinationPath "desktop/dist/Ashen-Marches-Portable.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            desktop/dist/Ashen-Marches-Setup-${{ env.VERSION }}.exe
+            desktop/dist/Ashen-Marches-Setup-${{ env.VERSION }}.exe.blockmap
+            desktop/dist/latest.yml
+            desktop/dist/Ashen-Marches-Portable.zip
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Put the game into the app
+        run: |
+          mkdir -p desktop/game
+          cp index.html fonts.css desktop/game/
+          cp -r fonts desktop/game/
+
+      - name: Build the AppImage
+        working-directory: desktop
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --linux AppImage --x64 --publish never -c.extraMetadata.version=$VERSION
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            desktop/dist/Ashen-Marches-${{ env.VERSION }}.AppImage
+            desktop/dist/latest-linux.yml
+
+  release:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Post the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la out
+          gh release create "v$VERSION" out/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Ashen Marches $VERSION" \
+            --notes "Built from commit ${GITHUB_SHA::7}.
+
+          Windows: download Ashen-Marches-Setup-$VERSION.exe and run it. If Windows says \"Windows protected your PC\", click More info, then Run anyway.
+
+          Linux: download Ashen-Marches-$VERSION.AppImage, make it runnable (right-click > Properties > Allow executing as program, or chmod +x), then double-click it. Some distributions need libfuse2 installed first.
+
+          Any computer: Ashen-Marches-Portable.zip plays in your web browser with nothing to install." \
+            --latest

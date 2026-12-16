@@ -37,7 +37,10 @@
     "linux": {
       "target": "AppImage",
       "icon": "build/icon.png",
-      "category": "Game"
+      "category": "Game",
+      "artifactName": "Ashen-Marches-${version}.AppImage",
+      "executableName": "ashen-marches",
+      "synopsis": "Medieval zombie apocalypse strategy game"
     },
     "publish": [
       {
