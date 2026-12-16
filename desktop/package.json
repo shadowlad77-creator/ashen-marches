@@ -39,10 +39,20 @@
       "icon": "build/icon.png",
       "category": "Game"
     },
-    "publish": null
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "shadowlad77-creator",
+        "repo": "ashen-marches",
+        "releaseType": "release"
+      }
+    ]
   },
   "devDependencies": {
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

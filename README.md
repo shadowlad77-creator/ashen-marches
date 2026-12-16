@@ -21,3 +21,7 @@ Saves are kept in the browser (or app) on each device.
 ## Automatic Windows builds
 
 Every change to the game on `main` makes GitHub build a new Windows installer and a no-install zip (see `.github/workflows/windows.yml`). They appear under **Releases** on the repository page. You can also start a build by hand from the **Actions** tab: pick "Build Windows version", then **Run workflow**.
+
+## Updates for players
+
+The Windows app checks this repository's latest release each time it starts. If there's a newer version, it downloads it quietly and installs it when the player closes the game. This only works for other people once the repository is public; while it's private, the check quietly does nothing for them.

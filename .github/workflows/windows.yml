@@ -61,6 +61,8 @@ jobs:
           gh release create "v$v" \
             desktop/dist/Ashen-Marches-Setup-$v.exe \
             desktop/dist/Ashen-Marches-Portable.zip \
+            desktop/dist/latest.yml \
+            desktop/dist/Ashen-Marches-Setup-$v.exe.blockmap \
             --title "Ashen Marches $v" \
             --notes "Windows installer and no-install zip, built from commit ${GITHUB_SHA::7}. Windows may say \"Windows protected your PC\": click More info, then Run anyway." \
             --latest
