@@ -1,3 +1,4 @@
+# (The file keeps its old name so release numbers keep counting up from the earlier Windows-only builds.)
 # Builds the Windows installer, the Linux AppImage and a no-install zip every time the game changes,
 # and posts them together as one GitHub Release you can download.
 name: Build PC versions
@@ -10,7 +11,7 @@ on:
       - fonts.css
       - fonts/**
       - desktop/**
-      - .github/workflows/release.yml
+      - .github/workflows/windows.yml
   workflow_dispatch:
 
 permissions:

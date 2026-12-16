@@ -20,7 +20,7 @@ Saves are kept in the browser (or app) on each device.
 
 ## Automatic builds (Windows and Linux)
 
-Every change to the game on `main` makes GitHub build a new Windows installer, a Linux AppImage and a no-install zip (see `.github/workflows/release.yml`). They appear together under **Releases** on the repository page. You can also start a build by hand from the **Actions** tab: pick "Build PC versions", then **Run workflow**.
+Every change to the game on `main` makes GitHub build a new Windows installer, a Linux AppImage and a no-install zip (see `.github/workflows/windows.yml`). They appear together under **Releases** on the repository page. You can also start a build by hand from the **Actions** tab: pick "Build PC versions", then **Run workflow**.
 
 On Linux: download the `.AppImage`, make it runnable (right-click, Properties, "Allow executing as program", or `chmod +x`), then double-click it. Some distributions need `libfuse2` installed first.
 
