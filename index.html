@@ -369,6 +369,83 @@ body.tz2 .card,body.tz2 #goal,body.tz2 #toast,body.tz2 #deedPop,body.tz2 #lateCh
 body.cb .alert{background:radial-gradient(#3a8ae8,#12408a)!important;border-color:#fff!important;box-shadow:0 0 14px #5ab0ff!important}
 body.cb .alert b{color:#ffd25a!important}
 </style>
+<style id="pcx-css">
+/* PCX: pointer for controllers, the dawn report, mission goals, story and custom panels */
+#pcCur{position:fixed;left:0;top:0;z-index:60;width:26px;height:31px;pointer-events:none;margin:-2px 0 0 -2px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-3v1h1v1h1v1h-2v-1h-1v-1h-1v-1h-1v1h-1v1h-1z' fill='%23120a04'/%3E%3Cpath d='M1 2h1v1h1v1h1v1h1v1h1v1h1v1h-3v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1v1h-1z' fill='%23ffd25a'/%3E%3Cpath d='M1 2h1v1h-1z M1 3h1v6h-1z' fill='%23fff4c8'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;
+  filter:drop-shadow(2px 2px 0 #0008)}
+body.padnav :focus{outline:3px solid #ffd25a!important;outline-offset:2px;box-shadow:0 0 0 6px #ffd25a40!important}
+#how kbd,.pckeys kbd{display:inline-block;min-width:1.3em;padding:1px 5px;margin:0 1px;border:1px solid #120a04;border-bottom-width:3px;border-radius:3px;
+  background:#e8dcbc;color:#2a1a0a;font:700 .82em/1.3 var(--body);text-align:center}
+.pcpad{margin:6px 0 0;font-size:13px;opacity:.85;text-align:center}
+#menuSet .pcpad{color:inherit}
+/* the dawn report: a parchment slip that comes in at the top of the field */
+#pcRep{position:absolute;right:12px;top:12px;z-index:2;width:236px;box-sizing:border-box;padding:12px 14px 10px;color:#2a1a0a;
+  background:linear-gradient(#efe2bc,#dcc896);border:3px solid #3a2410;border-radius:3px;box-shadow:3px 4px 0 #000a,inset 0 0 0 2px #f8eccc;font:600 13px/1.25 var(--body)}
+#pcRep.in{animation:pcIn .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pcIn{from{transform:translateY(-30px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+#pcRep h3{margin:0 0 6px;font:400 22px/1 var(--display);color:#5a1a0c;display:flex;justify-content:space-between;align-items:baseline;padding-right:20px}
+#pcRep h3 small{font:700 12px var(--body);color:#6a4a2a}
+#pcRep .x{all:unset;position:absolute;text-align:center;right:4px;top:3px;width:26px;height:26px;padding:0;border:0;background:none;color:#5a3a1a;font:700 20px/1 var(--body);cursor:pointer;box-shadow:none}
+#pcRep .seal{float:left;width:54px;height:54px;margin:2px 10px 4px 0;border-radius:50%;display:grid;place-items:center;font:400 30px/1 var(--display);color:#fff4d8;
+  background:radial-gradient(circle at 35% 30%,#d8503c,#8a1a10 70%);box-shadow:0 0 0 3px #6a1008,2px 3px 0 #0006;text-shadow:1px 2px 0 #3a0804}
+#pcRep .seal.gAp,#pcRep .seal.gA{background:radial-gradient(circle at 35% 30%,#ffe080,#b07a10 70%);box-shadow:0 0 0 3px #7a5008,2px 3px 0 #0006}
+#pcRep .seal.gB{background:radial-gradient(circle at 35% 30%,#c8d8e0,#5a7080 70%);box-shadow:0 0 0 3px #384850,2px 3px 0 #0006}
+#pcRep .say{margin:0 0 8px;min-height:40px}
+#pcRep .say em{display:block;color:#8a1a10;font-style:normal;font-weight:800}
+#pcRep .rows{clear:both;border-top:1px dashed #8a6a40;padding-top:6px}
+#pcRep .rows div{display:flex;justify-content:space-between;padding:1px 0}
+#pcRep .rows div.bad b{color:#a01a10}
+#pcRep .hist{display:flex;gap:3px;margin-top:7px;flex-wrap:wrap}
+#pcRep .hist i{font:800 11px/1 var(--body);font-style:normal;padding:3px 5px;background:#3a2410;color:#f0dca0;border-radius:2px}
+/* the mission's goals */
+#pcObj{position:absolute;left:50%;transform:translateX(-50%);top:8px;z-index:2;max-width:min(360px,70%);padding:7px 10px;pointer-events:none;color:#f0e2c0;
+  background:#140c06d0;border:2px solid #120a04;box-shadow:inset 0 0 0 1px #6a4628,2px 3px 0 #0007;border-radius:3px;font:600 13px/1.3 var(--body)}
+#pcObj b{display:block;color:#ffd25a;font-weight:800;margin-bottom:2px}
+#pcObj span{display:block;padding-left:16px;position:relative}
+#pcObj span:before{content:'';position:absolute;left:2px;top:4px;width:8px;height:8px;border:2px solid #c8a868;box-sizing:border-box}
+#pcObj span.ok{color:#a8e090;text-decoration:line-through;text-decoration-color:#a8e09080}
+#pcObj span.ok:before{background:#6ac050;border-color:#6ac050}
+/* the briefing and mission complete card */
+#pcCard{z-index:9}
+#pcCard .card{max-width:470px}
+#pcCard .kick{margin:0;font:800 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#d8a040}
+#pcCard h1{margin:6px 0 2px}
+#pcCard .place{margin:0 0 10px;font-style:italic;opacity:.8}
+#pcCard .txt{line-height:1.45}
+#pcCard .pcgoals{margin:10px 0 14px;padding:0;list-style:none}
+#pcCard .pcgoals li{padding:3px 0 3px 24px;position:relative;font-weight:700}
+#pcCard .pcgoals li:before{content:'';position:absolute;left:2px;top:6px;width:12px;height:12px;border:2px solid currentColor;box-sizing:border-box;opacity:.8}
+#pcCard .pcgoals li.ok:before{background:#6ac050;border-color:#6ac050;opacity:1}
+/* story and custom panels on the title */
+#tpanel .pchint{margin:0 0 12px;font-size:14px;line-height:1.4;opacity:.9}
+#tpanel .pcopt{margin:0 0 10px}
+#tpanel .pcl{display:block;font:800 13px/1.2 var(--body);margin-bottom:4px;letter-spacing:.03em}
+#tpanel .pcopt small{display:block;font-size:12px;opacity:.75;margin-top:3px;line-height:1.3}
+#tpanel .pcseg{display:flex;flex-wrap:wrap;gap:4px}
+#tpanel .pcseg button{flex:1 1 auto;min-width:0;padding:7px 8px;font-size:13px;margin:0}
+#tpanel .pcseg button.on{filter:brightness(1.25);outline:2px solid #ffd25a;outline-offset:-2px}
+#tpanel .pcseed{display:flex;gap:6px}
+#tpanel .pcseed input{flex:1;min-width:0;padding:7px 9px;font:700 15px var(--body);background:#f4ead0;color:#2a1a0a;border:2px solid #120a04;border-radius:3px}
+#tpanel .pcseed button{margin:0;padding:7px 12px}
+#tpanel .pcmissions{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+#tpanel .pcmissions li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid #120a04;border-radius:3px;background:#2a1a0e;color:#f0e2c0}
+#tpanel .pcmissions li div{flex:1;min-width:0}
+#tpanel .pcmissions li b{display:block;font-size:15px}
+#tpanel .pcmissions li span{display:block;font-size:12px;opacity:.8;margin-top:2px}
+#tpanel .pcmissions li.won b:after{content:' ✓';color:#8ad070}
+#tpanel .pcmissions li.lock{opacity:.55}
+#tpanel .pcmissions li button{margin:0;padding:7px 14px;flex:none}
+#tpanel .pcmissions li em{font-style:normal;font-size:12px;opacity:.8}
+#tpanel .stack button small,#title .pcpair button small{display:block}
+#app.phone #pcRep{right:auto;left:50%;transform:translateX(-50%);top:auto;bottom:8px;width:min(236px,92%)}
+#app.phone #pcRep.in{animation:none}
+#app.phone #pcObj{font-size:12px;max-width:70%}
+#pcRep button.x,#pcRep button.x:hover{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;min-height:0!important;color:#5a3a1a!important;text-shadow:none!important;transform:none!important}
+#pcRep button.x::before,#pcRep button.x::after{display:none!important}
+@media (max-height:540px){#pcRep{top:auto;bottom:8px;transform-origin:100% 100%;transform:scale(.72)}#pcRep.in{animation:none}
+  #pcObj{font-size:11px;padding:4px 8px;max-width:46%}}
+</style>
 </head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. Plays with touch or mouse.">
@@ -1069,7 +1146,7 @@ const DIFF={
 let chosen='normal',fresh=true;
 try{const d=localStorage.getItem('ashen-diff');if(DIFF[d])chosen=d;}catch(e){}
 const PPG=new Map();function ppGlow(c){let p=PPG.get(c);if(p)return p;p=document.createElement('canvas');p.width=p.height=64;const q=p.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba('+c+',1)');g.addColorStop(1,'rgba('+c+',0)');q.fillStyle=g;q.fillRect(0,0,64,64);PPG.set(c,p);return p;}
-const rules=()=>DIFF[G.diff]||DIFF.normal;
+const rules=()=>(G&&G.R)||DIFF[G.diff]||DIFF.normal;
 /* ---------- endless horde: no nights, only waves, each bigger than the last ---------- */
 const HORDE={
   easy:{first:120,gap:60,note:'Two minutes to prepare, then a wave every 60 seconds. Softer hits and extra starting supplies.'},
@@ -1728,8 +1805,9 @@ function giveOrder(list,order,wx,wy){
   if(order==='hunt'&&list.length&&!foeNear(list[0],HUNT))toast('No dead within reach. They will set off when some appear.');
 }
 
+var PCXrng=null;
 function soldier(u,dt){
-  let t=ut(u),j=u.job;u.think-=dt;
+  let t=ut(u),j=u.job;u.think-=dt;if(PCXrng)t=PCXrng(u,t);
   if(u.type==='archer'&&(G.gear.archer.w||tech('bows')))t={...t,rng:t.rng+.3*G.gear.archer.w+(tech('bows')?.8:0)};
   if(u.order){DT=dt;ordered(u,t);return;}
   if(!u.anchor&&!j&&!u.path.length)u.anchor={x:u.x,y:u.y};          // wherever a fresh soldier first stands is his post
@@ -8445,6 +8523,13 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+{d:'2026-12-16',t:'update',h:'Plays like a PC game',b:'Move the camera with WASD, the arrow keys or the screen edge, and use hotkeys: B to build, A to attack, H to hold. Esc opens a pause menu with Settings, Save and quit, and Exit. The full key list is in How to play.'},
+{d:'2026-12-16',t:'update',h:'Controller support',b:'Play with an Xbox, PlayStation or Steam Deck controller. The left stick moves a pointer, the right stick moves the camera, and the D-pad moves through every menu.'},
+{d:'2026-12-16',t:'update',h:'A story campaign',b:'Five missions lead from a burning village to the walls of the Plague City. Find it under Story campaign on the title screen.'},
+{d:'2026-12-16',t:'update',h:'Marsh, hills and the frozen north',b:'Marshes slow everyone, archers on hills shoot further, and the far north lies under snow. New custom games let you pick the map size and seed.'},
+{d:'2026-12-16',t:'update',h:'Dawn report and a new score',b:'Each dawn grades your night from A+ to F. New music plays at dusk and when battle breaks out.'},
+{d:'2026-12-16',t:'update',h:'Custom games',b:'Choose your starting stores, horde strength, map size and seed, or play with no ward or an endless night.'},
+
 {d:'2026-12-16',t:'update',h:'Exit button on the PC version',b:'The PC version now has an Exit game button in the bottom corner of the title screen. It saves your game and closes the window.'},
 {d:'2026-12-16',t:'fix',h:'No butterflies in bad weather',b:'Butterflies now stay away in rain, snow and fog, so they no longer show up as stray white dashes.'},
 {d:'2026-12-16',t:'update',h:'Villager cap',b:'A town can now keep at most 40 villagers busy, so late games are no longer full of idle hands. Spare room goes to soldiers instead.'},
@@ -10114,6 +10199,590 @@ const b=document.createElement('button');b.type='button';b.id='texit';b.textCont
 b.onclick=()=>{try{save();}catch(e){}setTimeout(()=>window.close(),150);};t.append(b);
 const st=document.createElement('style');st.textContent='#texit{position:absolute;right:18px;bottom:16px;z-index:5;font:800 15px/1 var(--body);color:#f0e2c0;text-shadow:2px 2px 0 #120a04;padding:10px 18px;border:2px solid #120a04;border-radius:3px;cursor:pointer;background:linear-gradient(#8a6440,#6a4628 55%,#563820);box-shadow:inset 0 1px #c8965a,inset 0 -2px #2a1608,2px 3px 0 #0009}#texit:hover{filter:brightness(1.12)}#texit:active{transform:translateY(1px)}';document.head.append(st);
 })();
+/* ================= PCX: make it feel like a PC game ================= */
+/* keys and camera, an Esc pause menu, controllers, a story campaign, new land types,
+   a dawn report card, a score for day, dusk and battle, and custom games */
+const PCX=(()=>{
+const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const OPT=Object.assign({edge:true,score:true},LSg('ashen-pc',{}));
+const setOpt=(k,v)=>{OPT[k]=v;LSs('ashen-pc',OPT);};
+const ban=(a,b,c)=>{try{META.banner(a,b,c||'info');}catch(e){toast(a+(b?'. '+b:''));}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(tag,props,html)=>{const e=document.createElement(tag);if(props)Object.assign(e,props);if(html!=null)e.innerHTML=html;return e;};
+const field=$('field');
+/* a dialog of any kind is open over the field */
+const introOn=()=>{const i=$('intro');return !!i&&!i.hidden;};
+const modal=()=>!!document.querySelector('.veil:not([hidden])')||introOn();
+
+/* ---------- 5. land types: marsh, hills and the frozen north ---------- */
+const h32=(a,b,c)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)+Math.imul(c|0,2246822519)|0;
+  h=Math.imul(h^h>>>13,1274126177);h^=h>>>16;return(h>>>0)/4294967296;};
+function vn(x,y,s,k){const gx=x/s,gy=y/s,i=Math.floor(gx),j=Math.floor(gy),f=gx-i,q=gy-j,S=(G.seed|0)+k*977,
+  r=(a,b)=>h32(a,b,S),sf=f*f*(3-2*f),sq=q*q*(3-2*q);
+  return(r(i,j)*(1-sf)+r(i+1,j)*sf)*(1-sq)+(r(i,j+1)*(1-sf)+r(i+1,j+1)*sf)*sq;}
+const BIOMES=['Open land','Marsh','Hills','Frozen north'];
+function biome(sx,sy){
+  const L=G&&G.lt;if(!L||(!sx&&!sy))return 0;
+  if(sy<=-(L.north||3))return 3;
+  const ring=Math.max(Math.abs(sx),Math.abs(sy)),h=h32(sx,sy,(G.seed|0)+11);
+  const m=L.bias==='marsh'?(ring<2?.4:.55):(ring<2?.14:.22),hl=L.bias==='hills'?(ring<2?.45:.5):(ring<2?.2:.24);
+  return h<m?1:h<m+hl?2:0;
+}
+const KC=new Map();let kcG=null;
+/* 0 open, 1 marsh, 2 hill, 3 snow, 4 ice */
+function kind(x,y){
+  if(!G||!G.lt)return 0;if(kcG!==G){KC.clear();kcG=G;}
+  x=fl(x);y=fl(y);const key=x*131071+y;let v=KC.get(key);if(v!==undefined)return v;
+  const b=biome(fl(x/SEC),fl(y/SEC));v=0;
+  if(b===1)v=vn(x,y,3.2,5)*.7+vn(x,y,1.3,6)*.3>.47?1:0;
+  else if(b===2)v=vn(x,y,4,7)*.75+vn(x,y,1.5,8)*.25>.5?2:0;
+  else if(b===3)v=vn(x,y,3,9)>.68?4:3;
+  if(KC.size>150000)KC.clear();KC.set(key,v);return v;
+}
+const PACE=[1,.55,.85,.8,1],DEADPACE=[1,.55,.85,.7,.8];
+const _walk=walk;walk=function(u,dt){return _walk(u,dt*PACE[kind(u.x,u.y)]);};
+function deadInLand(){
+  for(const z of G.zom){const f=DEADPACE[kind(z.x,z.y)];if(f>=1)continue;
+    z.slowF=z.slow>0?Math.min(z.slowF??1,f):f;z.slow=Math.max(z.slow||0,.12);}
+}
+const isBow=u=>u.type==='archer';
+/* archers on a hill shoot further; called from soldier() */
+function rng(u,t){return isBow(u)&&kind(u.x,u.y)===2?{...t,rng:t.rng+2}:t;}
+/* painted into each land's ground image, so it costs nothing per frame */
+function overlay(c,lx,ly){
+  const g=c.getContext('2d'),P=c.width/SEC,B=P/8,sx=lx*SEC,sy=ly*SEC,own=!!G.own[lx+','+ly];
+  const r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));};
+  const bio=biome(lx,ly),HT=(x,y)=>vn(x,y,4,7)*.75+vn(x,y,1.5,8)*.25,e=1/8;
+  for(let ty=0;ty<SEC;ty++)for(let tx=0;tx<SEC;tx++){
+    const wx=sx+tx,wy=sy+ty,k=kind(wx,wy),X=tx*P,Y=ty*P,q=n=>h32(wx,wy,n+(G.seed|0));
+    if(bio===2){                                          // hills: lit north faces, shaded south faces, a dark foot and stones
+      for(let j=0;j<8;j++)for(let i=0;i<8;i++){const x=wx+i*e+e/2,y=wy+j*e+e/2,h=HT(x,y);if(h<.44)continue;
+        const sl=(HT(x,y+e)-HT(x,y-e))+(HT(x+e,y)-HT(x-e,y))*.6,lit=Math.max(-.4,Math.min(.4,sl*26));
+        const up=Math.min(1,(h-.44)*6);
+        if(lit>0)r(X+i*B,Y+j*B,B,B,'rgba(255,244,200,'+(lit*.9*up+.04*up).toFixed(3)+')');else r(X+i*B,Y+j*B,B,B,'rgba(26,18,6,'+(-lit*.9*up).toFixed(3)+')');
+        if(h>.5&&HT(x,y+e)<=.5)r(X+i*B,Y+j*B+B*.5,B,B*.7,'rgba(26,18,6,.35)');
+        if((h>.6&&h<.615)||(h>.7&&h<.712))r(X+i*B,Y+j*B,B,B,'rgba(60,44,18,.22)');}
+      if(k===2&&q(50)<.4){const px=X+B+q(51)*P*.6,py=Y+B+q(52)*P*.6;r(px,py,B*1.6,B*1.1,'#7a7468');r(px,py,B*1.1,B*.5,'#bdb6a6');r(px+B*.4,py+B*1.1,B*1.4,B*.4,'#3a3426');}
+      continue;}
+    if(!k)continue;
+    if(k===1){                                            // marsh: dark pools, mud rims, reeds
+      for(let j=0;j<8;j++)for(let i=0;i<8;i++){const v=vn(wx+i/8,wy+j/8,1.1,12);
+        if(v>.4)r(X+i*B,Y+j*B,B,B,v>.62?'#22424c':v>.53?'#2f5658':v>.46?'#46624a':'#5a5634');
+        if(v>.6&&h32(wx*8+i,wy*8+j,(G.seed|0)+5)<.12)r(X+i*B,Y+j*B,B*1.5,B*.5,'#7aa4a4');}
+      if(q(1)<.5)r(X+B*2+q(2)*B*3,Y+B*3+q(3)*B*2,B*1.5,B,'#4f8a3a');             // a lily pad
+      for(let n=0;n<3;n++)if(q(10+n)<.55){const px=X+q(20+n)*P*.85,py=Y+q(30+n)*P*.6+P*.2;
+        r(px,py,B*.5,B*2.2,'#6a8a3a');r(px+B*.5,py+B*.4,B*.5,B*1.8,'#4e6e2a');r(px,py-B*.6,B*.5,B*.8,'#a07838');}
+      if(q(40)<.08)r(X+P*.4,Y+P*.3,B*1.5,B*.5,'#d8d0b8');                          // old bones in the mire
+    }else if(k>=3){                                       // frozen north: snow and pale ice
+      for(let j=0;j<8;j++)for(let i=0;i<8;i++){const v=h32(wx*8+i,wy*8+j,(G.seed|0)+3),ice=k===4&&vn(wx+i/8,wy+j/8,.9,14)>.45;
+        if(ice)r(X+i*B,Y+j*B,B,B,v<.15?'#c8e6f6':v<.6?'#a8cee2':'#94bed6');
+        else r(X+i*B,Y+j*B,B,B,v<.05?'#58664e':v<.35?'#e8eef4':v<.75?'#dbe4ec':'#c6d2de');}
+      if(k===4&&q(63)<.5)r(X+B*2,Y+B*3,B*2.5,B*.5,'#eef8ff');
+      else if(q(60)<.3){const px=X+B+q(61)*P*.6,py=Y+B+q(62)*P*.6;r(px,py,B*2,B*.6,'#a8b8c8');r(px,py-B*.4,B*1.2,B*.5,'#ffffff');}
+    }
+  }
+}
+const _pl=paintLand;paintLand=function(lx,ly){const c=_pl(lx,ly);try{if(c&&G&&G.lt&&biome(lx,ly))overlay(c,lx,ly);}catch(e){}return c;};
+const LT_TIP={1:['Marshland','Everyone wades through the fen at half pace, and so do the dead.'],
+  2:['High ground','Archers standing on a hill shoot 2 tiles further.'],
+  3:['The frozen north','Snow slows your people a little, and the cold stiffens the dead even more.']};
+function landTips(){
+  if(!G.lt)return;const seen=G.ltSeen||(G.ltSeen={});
+  for(const u of G.units){let k=kind(u.x,u.y);if(k===4)k=3;if(!k||seen[k])continue;
+    if(k===2&&!G.units.some(o=>isBow(o)&&kind(o.x,o.y)===2)){continue;}
+    seen[k]=1;ban(LT_TIP[k][0],LT_TIP[k][1],'info');break;}
+}
+/* the city stands as far out as the chosen map size says */
+let MAPR=3;
+seedCity=function(){
+  if(G.city||G.won||endless())return;
+  for(let r=G.mapR||MAPR||3;r<14;r++){
+    const spots=[];
+    for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(Math.max(Math.abs(x),Math.abs(y))===r&&!G.own[x+','+y])spots.push([x,y]);
+    spots.sort(()=>Math.random()-.5);
+    for(const [x,y] of spots){
+      genLand(x,y);
+      const b=G.blds.find(b=>b.type==='nest'&&b.sec===x+','+y&&!b.fort);
+      if(!b)continue;
+      b.city=true;b.tier=2;b.woken=false;b.hp=b.max=rules().city;G.city=b.id;return;
+    }
+  }
+};
+
+/* ---------- 2 + 1. the Esc pause menu, with settings on a page of their own ---------- */
+const mm=$('menuMain'),setPage=el('div',{id:'menuSet',className:'stack',hidden:true});
+mm.after(setPage);
+const KEEPM=['mResume','mGoals','mChron','mHelp','mRestart','mTitle'];
+for(const e of [...mm.children])if(!KEEPM.includes(e.id))setPage.append(e);
+const edgeB=el('button',{id:'mEdge',type:'button'}),scoreB=el('button',{id:'mScore',type:'button'}),padInfo=el('p',{id:'mPad',className:'pcpad'});
+const optLabels=()=>{edgeB.textContent='Edge scrolling: '+(OPT.edge?'on':'off');scoreB.textContent='Music: '+(OPT.score?'full score':'simple');};
+edgeB.onclick=()=>{setOpt('edge',!OPT.edge);optLabels();};
+scoreB.onclick=()=>{setOpt('score',!OPT.score);optLabels();};
+setPage.append(edgeB,scoreB,padInfo);
+const setBack=el('button',{id:'mSetBack',type:'button',textContent:'Back'});setPage.append(setBack);
+optLabels();
+const bSet=el('button',{id:'mSettings',type:'button',textContent:'Settings'});
+$('mResume').after(bSet);
+$('mTitle').textContent='Save and quit to title';
+bSet.after($('mTitle'));
+const _toTitle=$('mTitle').onclick;
+$('mTitle').onclick=()=>{try{save();}catch(e){}_toTitle();toast('Game saved.');};
+const bExit=el('button',{id:'mExit',type:'button',textContent:'Exit game',className:'danger'});
+bExit.onclick=()=>{try{save();}catch(e){}if(window.ASHEN_DESKTOP)setTimeout(()=>window.close(),150);
+  else{$('menu').hidden=true;$('mTitle').onclick();toast('Your game is saved. You can close this tab.');}};
+mm.append(bExit);
+function openSet(){mm.hidden=true;$('menuGoals').hidden=true;$('menuSure').hidden=true;setPage.hidden=false;$('menuHead').textContent='Settings';
+  padInfo.innerHTML=padLine();bSet.blur();setPage.querySelector('button').focus({preventScroll:true});}
+bSet.onclick=openSet;
+const _menuPage=menuPage;menuPage=function(sure){setPage.hidden=true;_menuPage(sure);};
+setBack.onclick=()=>{menuPage(false);bSet.focus({preventScroll:true});};
+/* the title screen's settings get the same two switches */
+const _titlePanelS=titlePanel;titlePanel=function(which){
+  _titlePanelS(which);
+  if(which!=='set')return;
+  const st=$('tpBody').querySelector('.stack');if(!st)return;
+  for(const [src,k] of [[edgeB,'edge'],[scoreB,'score']]){const b=el('button',{type:'button',textContent:src.textContent});
+    b.onclick=()=>{src.onclick();b.textContent=src.textContent;};st.append(b);}
+  st.append(el('p',{className:'pcpad'},padLine()));
+};
+
+/* ---------- 1. keys: hotkeys, Esc for the menu, zoom, and edge scrolling ---------- */
+const stop=e=>{e.preventDefault();e.stopImmediatePropagation();};
+const clickOrder=o=>{const b=$('orders').querySelector('[data-order="'+o+'"]');if(b)b.click();};
+const BUILD_TABS=['Village','Works','Defence'];
+function openBuild(){
+  const tabs=[...$('tabs').children],names=tabs.map(b=>b.textContent);
+  const i=BUILD_TABS.indexOf(tab),nx=BUILD_TABS[(i+1)%BUILD_TABS.length];
+  cancel();const b=tabs[names.indexOf(i<0?'Village':nx)];if(b)b.click();
+  if($('app').classList.contains('nobar'))dockBar(false,true);
+  toast('Build: '+(i<0?'Village':nx)+'. Press B again for the next set.');
+}
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const tg=e.target;if(tg&&((tg.tagName==='INPUT'&&tg.type!=='range')||tg.tagName==='TEXTAREA'))return;
+  hideCursor();
+  if(titleOn||!G)return;
+  const k=e.key.toLowerCase();
+  if(e.key==='Escape'){
+    if(!$('menu').hidden){stop(e);if(!mm.hidden)closeMenu();else menuPage(false);return;}
+    if(modal())return;
+    if(place||aim||sel.length||box||boxMode)return;             // the game's own Esc clears these first
+    stop(e);openMenu();return;
+  }
+  if(modal()||e.repeat)return;
+  const f=fighters().length;
+  const act={a:f&&(()=>clickOrder('attack')),h:f&&(()=>clickOrder('hold')),g:f&&(()=>clickOrder('defend')),
+    t:f&&(()=>clickOrder('hunt')),x:f&&(()=>clickOrder('stop')),b:openBuild,q:()=>$('bArmy').click(),
+    f:()=>$('bHome').click(),home:()=>$('bHome').click(),'.':()=>$('bIdle').click(),i:()=>$('bIdle').click(),
+    p:togglePause,'=':()=>zoomAt(W/2,H/2,1.15),'+':()=>zoomAt(W/2,H/2,1.15),'-':()=>zoomAt(W/2,H/2,.87),
+    pageup:()=>zoomAt(W/2,H/2,1.15),pagedown:()=>zoomAt(W/2,H/2,.87),f1:()=>{openMenu();$('mHelp').click();}}[k];
+  if(act){stop(e);act();uiT=0;}
+},true);
+let mouse=null,edgeT=0;
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse={x:e.clientX,y:e.clientY};hideCursor();}},{passive:true});
+cv.addEventListener('pointerleave',()=>{mouse=null;});
+addEventListener('blur',()=>{mouse=null;});
+function edgeScroll(dt){
+  if(!OPT.edge||!mouse||titleOn||!G||modal()||drag||!document.hasFocus()){edgeT=0;return;}
+  const r=cv.getBoundingClientRect(),m=14,dx=mouse.x<r.left+m?-1:mouse.x>r.right-m?1:0,dy=mouse.y<r.top+m?-1:mouse.y>r.bottom-m?1:0;
+  if(!dx&&!dy){edgeT=0;return;}
+  edgeT+=dt;if(edgeT<.18)return;
+  const pan=22*dt*24/cam.z;cam.x+=dx*pan;cam.y+=dy*pan;
+}
+/* the keys go in How to play, both on the title and in the game */
+const KEYS_HTML='<li class="pckeys"><b>Keys:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows move the camera, or push the mouse to the edge of the screen. Mouse wheel, <kbd>+</kbd> and <kbd>-</kbd> zoom. '+
+  '<kbd>B</kbd> build (again for the next set), <kbd>Q</kbd> all soldiers, <kbd>F</kbd> find your keep, <kbd>I</kbd> idle villager. '+
+  'With soldiers chosen: <kbd>A</kbd> attack, <kbd>H</kbd> hold, <kbd>G</kbd> guard, <kbd>T</kbd> hunt, <kbd>X</kbd> stop. '+
+  '<kbd>1</kbd>–<kbd>4</kbd> pick a group (<kbd>Shift</kbd> to save one). <kbd>Space</kbd> or <kbd>P</kbd> pause, <kbd>Esc</kbd> menu, <kbd>F1</kbd> this help.</li>'+
+  '<li class="pckeys"><b>Controller</b> (Xbox, PlayStation, Steam Deck): left stick moves the pointer, right stick moves the camera. '+
+  '<kbd>A</kbd>/<kbd>✕</kbd> select or place (hold to box select), <kbd>X</kbd>/<kbd>□</kbd> send units there, <kbd>B</kbd>/<kbd>○</kbd> cancel, '+
+  '<kbd>Y</kbd>/<kbd>△</kbd> all soldiers, bumpers zoom, left trigger idle villager, right trigger your keep. '+
+  'The D-pad moves through the buttons, <kbd>Start</kbd> opens the menu, <kbd>View</kbd> pauses.</li>';
+$('how').insertAdjacentHTML('afterbegin',KEYS_HTML);
+
+/* ---------- 3. controllers: Xbox, PlayStation, Steam Deck (standard gamepad mapping) ---------- */
+const cur=el('div',{id:'pcCur',hidden:true});document.body.append(cur);
+let pad=null,prev=[],cx_=0,cy_=0,padA=false,padNav=false,navT=0,navDir='',lastPadT=0;
+const padName=id=>{id=(id||'').toLowerCase();return /054c|playstation|dualsense|dualshock|wireless controller/.test(id)?'PlayStation':/28de|steam|valve|deck/.test(id)?'Steam Deck':/045e|xbox|xinput/.test(id)?'Xbox':'Controller';};
+function padLine(){return pad?'Controller: '+padName(pad.id)+' connected.':'No controller found. Plug one in or press a button on it.';}
+addEventListener('gamepadconnected',e=>{pad=e.gamepad;ban('Controller connected',padName(pad.id)+'. Left stick moves the pointer, Start opens the menu.');
+  const r=cv.getBoundingClientRect();cx_=r.left+r.width/2;cy_=r.top+r.height/2;});
+addEventListener('gamepaddisconnected',()=>{pad=null;cur.hidden=true;toast('Controller disconnected.');});
+function hideCursor(){if(!cur.hidden)cur.hidden=true;if(padNav){padNav=false;document.body.classList.remove('padnav');}}
+const fakeUp=p=>{const r=cv.getBoundingClientRect();up({clientX:r.left+p.x,clientY:r.top+p.y,pointerId:-77,type:'pointerup',shiftKey:false});};
+const curLocal=()=>{const r=cv.getBoundingClientRect();return{x:cx_-r.left,y:cy_-r.top};};
+function padMove(){
+  const p=curLocal();cur.style.transform='translate('+Math.round(cx_)+'px,'+Math.round(cy_)+'px)';
+  if(aim==='fire')hover=toWorld(p.x,p.y);
+  if(place)setGhost(p);
+  if(!drag||!padA)return;
+  if(dist(p.x,p.y,drag.p.x,drag.p.y)>8)drag.moved=true;
+  if(drag.moved&&!place)box={a:drag.p,b:p};
+  drag.last=p;
+}
+/* the buttons a D-pad can reach right now */
+function navRoot(){
+  const vs=[...document.querySelectorAll('.veil:not([hidden])')];if(vs.length)return vs[vs.length-1];
+  if(titleOn)return $('tpanel').hidden?$('tmenu'):$('tpanel');
+  return $('app');
+}
+const seen_=e=>{if(e.disabled||e.closest('[hidden]'))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;};
+function navMove(dir){
+  const root=navRoot(),list=[...root.querySelectorAll('button,input,select,a[href],[tabindex="0"]')].filter(seen_);
+  if(!list.length)return;
+  padNav=true;document.body.classList.add('padnav');cur.hidden=true;
+  const a=document.activeElement;
+  if(!list.includes(a)){list[0].focus();return;}
+  if(a.type==='range'&&(dir==='l'||dir==='r')){a.value=+a.value+(dir==='r'?5:-5);a.dispatchEvent(new Event('input',{bubbles:true}));return;}
+  const ra=a.getBoundingClientRect(),ax=ra.left+ra.width/2,ay=ra.top+ra.height/2;let best=null,bs=1e9;
+  for(const b of list){if(b===a)continue;const rb=b.getBoundingClientRect(),bx=rb.left+rb.width/2,by=rb.top+rb.height/2,dx=bx-ax,dy=by-ay;
+    const main=dir==='u'?-dy:dir==='d'?dy:dir==='l'?-dx:dx,side=dir==='u'||dir==='d'?Math.abs(dx):Math.abs(dy);
+    if(main<=4)continue;const s=main+side*2.2;if(s<bs){bs=s;best=b;}}
+  if(best){best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'});}
+}
+function rumble(ms,s){try{const g=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);g&&g.vibrationActuator&&g.vibrationActuator.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:s*.6});}catch(e){}}
+function pollPad(dt){
+  const all=navigator.getGamepads?[...navigator.getGamepads()].filter(g=>g&&g.connected):[];
+  const g=all.find(g=>g.mapping==='standard')||all[0];if(!g){prev=[];return;}
+  pad=g;
+  const b=i=>!!(g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.5)),pr=i=>b(i)&&!prev[i],rl=i=>!b(i)&&prev[i];
+  const ax=i=>{const v=g.axes[i]||0;return Math.abs(v)<.2?0:(v-Math.sign(v)*.2)/.8;};
+  const lx=ax(0),ly=ax(1),rx=ax(2),ry=ax(3),any=g.buttons.some((x,i)=>b(i))||lx||ly||rx||ry;
+  if(any)lastPadT=performance.now();
+  const up_=b(12)||ly<-.6,dn=b(13)||ly>.6,lf=b(14)||lx<-.6,rt=b(15)||lx>.6;
+  const ui=modal()||titleOn;
+  /* the D-pad (and the stick in menus) steps through buttons, repeating while held */
+  const dpad=ui?(up_?'u':dn?'d':lf?'l':rt?'r':''):(b(12)?'u':b(13)?'d':b(14)?'l':b(15)?'r':'');
+  if(dpad){if(dpad!==navDir){navDir=dpad;navT=.38;navMove(dpad);}else if((navT-=dt)<=0){navT=.12;navMove(dpad);}}else navDir='';
+  if(introOn()&&(pr(0)||pr(1)||pr(9))){$('intro').click();prev=g.buttons.map((x,i)=>b(i));return;}
+  if(ui){
+    if(pr(0)){const a=document.activeElement;if(a&&a!==document.body&&seen_(a))a.click();else navMove('d');}
+    if(pr(1)){const a=document.activeElement||document.body;a.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+      if(!$('menu').hidden&&!mm.hidden&&a===document.body)closeMenu();}
+    if(pr(9)&&!titleOn){if(!$('menu').hidden)closeMenu();}
+    if(padA&&drag){padA=false;drag=null;box=null;}
+    prev=g.buttons.map((x,i)=>b(i));return;
+  }
+  /* in the field: a pointer on the left stick, the camera on the right */
+  if(lx||ly){if(padNav){padNav=false;document.body.classList.remove('padnav');document.activeElement&&document.activeElement.blur&&document.activeElement.blur();}
+    const r=cv.getBoundingClientRect();if(cur.hidden){cur.hidden=false;if(!cx_){cx_=r.left+r.width/2;cy_=r.top+r.height/2;}}
+    const m=Math.hypot(lx,ly),sp=(260+1100*m*m)*dt;cx_+=lx/(m||1)*sp*Math.min(1,m);cy_+=ly/(m||1)*sp*Math.min(1,m);
+    let ex=0,ey=0;if(cx_<r.left+4){cx_=r.left+4;ex=-1;}if(cx_>r.right-4){cx_=r.right-4;ex=1;}if(cy_<r.top+4){cy_=r.top+4;ey=-1;}if(cy_>r.bottom-4){cy_=r.bottom-4;ey=1;}
+    if(ex||ey){const pan=22*dt*24/cam.z;cam.x+=ex*pan*Math.abs(lx||1);cam.y+=ey*pan*Math.abs(ly||1);}
+    padMove();}
+  else if(!cur.hidden&&(rx||ry||place))padMove();
+  if(rx||ry){const pan=26*dt*24/cam.z;cam.x+=rx*pan;cam.y+=ry*pan;}
+  const p=curLocal(),cursorOn=!cur.hidden;
+  if(pr(0)){
+    if(padNav){const a=document.activeElement;if(a&&a!==document.body&&seen_(a))a.click();}
+    else if(cursorOn){
+      const hit=document.elementFromPoint(cx_,cy_);
+      if(hit&&hit!==cv&&hit.closest('button')){hit.closest('button').click();}
+      else{padA=true;drag={p,last:p,moved:false,touch:false,pan:false};
+        if(place){setGhost(p);if(BT[place].wall||BT[place].road||BT[place].trap)drag.from={...ghost};}}}
+    else{cur.hidden=false;const r=cv.getBoundingClientRect();cx_=r.left+r.width/2;cy_=r.top+r.height/2;padMove();}
+  }
+  if(rl(0)&&padA){padA=false;if(drag)fakeUp(p);}
+  if(pr(2)&&cursorOn){if(place)cancel();else if(aim&&aim!=='rally'){aim=null;uiT=0;}else{const w=toWorld(p.x,p.y);command(w.x,w.y);}}
+  if(pr(1)){if(padA){padA=false;drag=null;box=null;}if(place||aim||sel.length||boxMode)cancel();else if(padNav)hideCursor();}
+  if(pr(3))$('bArmy').click();
+  if(pr(4))zoomAt(cursorOn?p.x:W/2,cursorOn?p.y:H/2,.87);
+  if(pr(5))zoomAt(cursorOn?p.x:W/2,cursorOn?p.y:H/2,1.15);
+  if(b(4)&&prev[4]&&g.buttons[4])zoomAt(W/2,H/2,1-.5*dt);       // held bumpers keep zooming
+  if(b(5)&&prev[5]&&g.buttons[5])zoomAt(W/2,H/2,1+.5*dt);
+  if(pr(6))$('bIdle').click();
+  if(pr(7))$('bHome').click();
+  if(pr(8))togglePause();
+  if(pr(9))openMenu();
+  if(pr(10))openBuild();
+  prev=g.buttons.map((x,i)=>b(i));
+}
+
+/* ---------- 6. the dawn report card ---------- */
+const rep=el('div',{id:'pcRep',hidden:true});field.append(rep);let repT=null;
+const ownB=()=>G.blds.filter(b=>!neutral(b)&&!b.cw&&b.done);
+const keepHp=()=>{const k=G.blds.find(b=>b.type==='keep');return k?k.hp/k.max:0;};
+function snap(){G.rep={n:G.night,k:G.kills,u:G.units.map(u=>[u.id,u.type==='villager'&&!u.mil?1:0]),b:ownB().map(b=>b.id),kh:keepHp()};}
+const GRADES=[[95,'A+','Flawless. Not one of yours fell.'],[85,'A','A fine night. The walls held.'],[72,'B','A hard night, well fought.'],
+  [58,'C','You held, but it cost you.'],[40,'D','A grim night. Shore up before dusk.'],[-1e9,'F','A dreadful night. The Marches nearly took you.']];
+function report(){
+  const r=G.rep;if(!r||r.n!==G.night)return;G.rep=null;
+  const alive=new Set(G.units.map(u=>u.id)),bs=new Set(G.blds.map(b=>b.id));
+  let lv=0,ls=0;for(const [id,v] of r.u)if(!alive.has(id))v?lv++:ls++;
+  const lb=r.b.filter(id=>!bs.has(id)).length,kills=G.kills-r.k,kd=Math.max(0,Math.round((r.kh-keepHp())*100));
+  const score=100-ls*7-lv*10-lb*6-kd*.6+Math.min(8,kills/12),sc=ls+lv+lb||kd>2?Math.min(94,score):score,gr=GRADES.find(x=>sc>=x[0]);
+  const reps=G.reps||(G.reps=[]),best=!reps.length||GRADES.findIndex(x=>x[1]===gr[1])<Math.min(...reps.map(x=>GRADES.findIndex(y=>y[1]===x.g)));
+  reps.push({n:r.n,g:gr[1]});
+  const row=(k,v,bad)=>'<div class="'+(bad?'bad':'')+'"><span>'+k+'</span><b>'+v+'</b></div>';
+  rep.innerHTML='<button type="button" class="x" aria-label="Close report">×</button><h3>Dawn report<small>Night '+r.n+'</small></h3>'+
+    '<div class="seal g'+gr[1].replace('+','p')+'">'+gr[1]+'</div><p class="say">'+gr[2]+(best&&reps.length>1?' <em>Your best night yet!</em>':'')+'</p>'+
+    '<div class="rows">'+row('Dead put down',kills)+row('Soldiers lost',ls,ls)+row('Villagers lost',lv,lv)+row('Buildings lost',lb,lb)+row('Keep',kd?'−'+kd+'%':'unharmed',kd>10)+'</div>'+
+    '<div class="hist">'+reps.slice(-8).map(x=>'<i title="Night '+x.n+'">'+x.g+'</i>').join('')+'</div>';
+  rep.querySelector('.x').onclick=()=>{rep.hidden=true;};
+  rep.hidden=false;rep.classList.remove('in');void rep.offsetWidth;rep.classList.add('in');
+  clearTimeout(repT);repT=setTimeout(()=>{rep.hidden=true;},14000);
+}
+const _nightFallR=nightFall;nightFall=function(){_nightFallR();if(!G.over){snap();rumble(350,.5);}};
+const _dawnR=dawn;dawn=function(){_dawnR();try{report();}catch(e){glitch('report',e);}};
+
+/* ---------- 7. a score for day, dusk and battle ---------- */
+THEMES.dusk={step:.3,steps:8,chords:chords('Dm Bb F A Dm Gm Bb A'),
+  a:tune('A4:6 G4:2|F4:4 D4:4|C5:6 A4:2|E4:8|D5:4 C5:2 A4:2|Bb4:6 G4:2|F4:4 G4:2 E4:2|A4:8'),
+  play(b,i,bar,pass,t,dt){const ch=this.chords[bar],s=i%8;
+    if(!s){for(let k=0;k<3;k++)b.strings(t,chordTone(ch,k)+12,dt*7.8,.7);b.bass(t,ch[0]-12,dt*7.5,.8);b.low(t,.3);}
+    if(s%2===0)b.lute(t,chordTone(ch,[0,1,2,1][s/2])+12,.28);
+    if(s===4&&bar%2)b.tom(t,.2);
+    if(bar%4===3&&s===4)b.bell(t,74,.5);
+    for(const [at,n,len] of this.a[bar])if(at===s){if(pass%2)b.cello(t,n-12,len*dt,.75);else b.flute(t,n,len*dt,.65);}}};
+THEMES.battle={step:.15,steps:8,chords:chords('Dm Dm C C Bb Bb A A'),
+  a:tune('D5:3 C5:1 A4:4|F4:2 G4:2 A4:4|G4:3 F4:1 E4:4|C4:2 D4:2 E4:4|F4:3 G4:1 A4:4|Bb4:2 A4:2 G4:4|A4:3 G4:1 F4:2 E4:2|A4:8'),
+  play(b,i,bar,pass,t,dt){const ch=this.chords[bar],s=i%8;
+    b.cello(t,ch[0]-12+[0,0,12,0,0,12,0,7][s],dt*.7,s%2?.6:1);
+    if(s===0||s===4)b.low(t,.9);if(s===2||s===6)b.snare(t,.55);if(s===7&&bar%2)b.tom(t,.55);if(s%2)b.tambourine(t,.14);
+    if(!s&&bar%2===0){for(let k=0;k<3;k++)b.strings(t,chordTone(ch,k)+12,dt*15,.75);b.bass(t,ch[0]-12,dt*15);}
+    if(pass>0)for(const [at,n,len] of this.a[bar])if(at===s){b.horn(t,n,len*dt,.8);if(pass%2===0)b.strings(t,n+12,len*dt,.35);}
+    if(!s&&!bar)b.bell(t,62,.6);}};
+let battleT=-1e9,scanT=0;
+function fighting(){
+  let n=0;
+  for(const z of G.zom){if(z.hp<=0)continue;const r=z.home?4:7;
+    for(const u of G.units)if(Math.abs(u.x-z.x)<r&&Math.abs(u.y-z.y)<r){n++;break;}
+    if(n>=12)break;}
+  return n;
+}
+playMusic=function(){
+  const c=AUDIO.ctx;if(!c||!AUDIO.music||c.state!=='running')return;
+  if(!AUDIO.play)AUDIO.play=conductor(c,AUDIO.mus,AUDIO.noise);
+  let theme=titleOn||!G?'title':G.over?'night':G.zom.some(z=>z.kind==='boss')||(G.isNight&&G.night%4===0)?'blood':G.isNight||(endless()&&G.zom.some(z=>!z.home))?'night':'day';
+  if(OPT.score&&G&&!titleOn&&!G.over&&theme!=='blood'){
+    const now=performance.now();
+    if(now-scanT>1000){scanT=now;if(fighting()>=(theme==='night'?10:3))battleT=now;}
+    if(now-battleT<12000)theme='battle';
+    else if(theme==='day'&&!endless()&&G.clock<35)theme='dusk';
+  }
+  AUDIO.play(theme,.5);
+};
+
+/* ---------- 4 + 8. the story campaign and custom games ---------- */
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const seedOf=s=>{s=String(s).trim();if(/^\d+$/.test(s))return(+s)>>>0;let h=2166136261;for(const ch of s.toUpperCase()){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
+const gearDone=()=>Object.values(G.gear).some(g=>g&&(g.w||g.a))?1:0;
+const MISSIONS=[
+  {name:'The Last Harvest',seed:'HARVEST',place:'Ashford, the edge of the Marches',
+    brief:'The harvest was half in when the dead came out of the woods. Ashford is all that is left of the valley. Wall in the keep, feed your people, and live to see the third dawn.',
+    goals:[['See the third dawn',3,()=>G.night-(G.isNight?1:0)]],guide:true,
+    won:'Three nights, and Ashford still stands. Riders bring word of smoke in the eastern hills: someone else is alive out there.'},
+  {name:'Smoke in the Hills',seed:'HILLSMOKE',place:'The eastern hills',bias:'hills',res:120,
+    brief:'Smoke rises from the high ground. Survivors are holding out in a camp, but they will not last long alone. Rescue them and take back the land around them. Archers on a hill shoot further.',
+    goals:[['Rescue a survivor camp',1,()=>built('camp')],['Reclaim 2 lands',2,()=>landCount()]],
+    won:'The hill folk join you, and their scouts know the old road south. But the road runs through the drowned fen, and something walks there under the blood moon.'},
+  {name:'The Drowned Fen',seed:'FENLORD',place:'The drowned fen',bias:'marsh',res:180,extra:['sword','archer'],
+    brief:'The fen slows every step, the living and the dead alike. A lord of the dead rises with each blood moon. Raise a chapel to steady your people, then hold the fourth night and cut the lord down.',
+    goals:[['Build a chapel',1,()=>built('chapel')],['Slay a lord of the dead',1,()=>G.bosses||0]],
+    won:'The fen lord is ash. In its lair you find a map, marked with a single word in old blood: north.'},
+  {name:'The Frozen Road',seed:'FROSTROAD',place:'The road north',north:1,res:260,extra:['sword','archer','archer'],
+    brief:'Snow lies on every land to the north. The cold slows the dead even more than your people. Push out, reclaim five lands and forge arms worthy of the last march.',
+    goals:[['Reclaim 5 lands',5,()=>landCount()],['Forge a piece of gear',1,gearDone]],
+    won:'Your smiths have forged steel and the road is open. Beyond the last pass the Plague City waits, behind its rotten walls.'},
+  {name:'The Plague City',seed:'PLAGUEKING',place:'Before the walls of the Plague City',res:320,extra:['sword','sword','archer','knight'],
+    brief:'This is where the plague began. Break its ward by taking back the land, breach the walls, slay the Plague King and burn the city to the ground.',
+    goals:[['Burn the Plague City',1,()=>G.won?1:0]],
+    won:'The Plague City burns. For the first time in a year, the Marches are quiet. Your story is told.'}];
+const story=()=>LSg('ashen-story',{done:0});
+let PEND=null;
+const _ngP=newGame;newGame=function(){
+  const P=PEND;PEND=null;MAPR=P&&P.size||3;
+  const rnd=Math.random;if(P&&P.seed!=null)Math.random=mul(P.seed);
+  try{_ngP();}finally{Math.random=rnd;}
+  G.lt=P&&P.lands===false?null:{bias:P&&P.bias||null,north:P&&P.north||3};
+  G.mapR=MAPR;
+  if(!P)return;
+  if(P.story!=null){const M=MISSIONS[P.story];G.story={i:P.story,done:0};G.intro=0;if(!M.guide)G.guide=-1;
+    const k=M.res||0;G.w+=k;G.s+=k;G.f+=k;
+    (M.extra||[]).forEach((t,i)=>{const u=addUnit(t,5.5+i,7.5);u.anchor={x:u.x,y:u.y};});
+    setTimeout(()=>brief(P.story),350);}
+  if(P.cg){const c=P.cg,D=DIFF[G.diff];G.cg=c;G.intro=0;if(G.mode==='horde'||c.night)G.guide=-1;
+    const R=[.4,1,2,3.5][c.res];G.w=Math.round(G.w*R);G.s=Math.round(G.s*R);G.f=Math.round(G.f*R);
+    G.R={...D,horde:D.horde*HS[c.horde][0],ward:c.noward?0:D.ward};
+    if(c.night)G.clock=Math.min(G.clock,90);
+    setTimeout(()=>ban('Custom game',cgSummary(c),'warn'),500);}
+};
+function begin(P,mode){PEND=P;pickMode(mode);pickDiff(chosen);fresh=true;$('tpanel').hidden=true;leaveTitle();$('bStart').onclick();}
+function startMission(i){const M=MISSIONS[i];begin({story:i,seed:seedOf(M.seed),bias:M.bias,north:M.north,size:3},'campaign');}
+
+/* story and custom games keep their own saves, never over your real ones */
+const SKEY=()=>(G.story?'ashen-save-story':'ashen-save-custom')+slotSuffix();
+const _saveP=save;save=function(){
+  if(G&&(G.story||G.cg)){if(!G.time)return;try{if(G.over)localStorage.removeItem(SKEY());else localStorage.setItem(SKEY(),JSON.stringify({G,cam}));}catch(e){}return;}
+  _saveP();
+};
+const ownSave=k=>{const s=LSg(k+slotSuffix(),null);return s&&s.G&&!s.G.over&&s.G.time>0?s:null;};
+const KEEP=['ashen-save','ashen-save-horde','ashen-horde','ashen-best','ashen-score','ashen-last','ashen-fastest'].flatMap(k=>[k,k+'-slot2',k+'-slot3']);
+const _endP=end;end=function(won){
+  const mine=G.story||G.cg;let kept=null;
+  if(mine)try{kept=KEEP.map(k=>[k,localStorage.getItem(k)]);}catch(e){}
+  _endP(won);
+  if(kept)try{for(const [k,v] of kept)v==null?localStorage.removeItem(k):localStorage.setItem(k,v);localStorage.removeItem(SKEY());}catch(e){}
+};
+const _victoryP=victory;victory=function(){
+  const mine=G.story||G.cg;let kept=null;if(mine)try{kept=KEEP.map(k=>[k,localStorage.getItem(k)]);}catch(e){}
+  _victoryP();
+  if(kept)try{for(const [k,v] of kept)v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}
+  if(G.story&&G.story.i===4&&!G.story.done){G.story.done=1;LSs('ashen-story',{done:Math.max(story().done,5)});
+    setTimeout(()=>ban('The story is told','All five missions won. The Marches remember you.','info'),9000);}
+};
+/* the live game in the title's own Continue rows is only ever a normal game */
+const _resumableP=resumable;resumable=function(){
+  let out=_resumableP();
+  if(G&&(G.story||G.cg)){out=out.filter(r=>!r.live);for(const m of ['campaign','horde'])if(!out.some(r=>r.m===m)){const k=saved(m);if(k)out.push({m,live:false,n:k.G.night||0,d:k.G.diff});}}
+  return out;
+};
+const liveMine=which=>!!G&&!fresh&&!G.over&&G.time>0&&$('bStart').textContent==='Continue'&&!!G[which];
+function resumeMine(which){
+  if(liveMine(which)){leaveTitle();$('bStart').onclick();return;}
+  const k=ownSave(which==='story'?'ashen-save-story':'ashen-save-custom');if(!k)return;
+  save();restore(k);pickMode(G.mode||'campaign');pickDiff(G.diff);sel=[];place=null;ghost=null;fresh=false;
+  leaveTitle();$('veil').hidden=true;paused=false;$('bPause').textContent='Pause';uiT=0;
+}
+const goalsOf=M=>M.goals.map(([t,need,fn])=>{let v=0;try{v=Math.min(need,fn()||0);}catch(e){}return{t,need,v,ok:v>=need};});
+/* the briefing before each mission, and the card when it is won */
+const card=el('div',{className:'veil',id:'pcCard',hidden:true});card.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-labelledby="pcCardH"><p class="kick"></p><h1 id="pcCardH"></h1><p class="place"></p><p class="txt"></p><ul class="pcgoals"></ul><div class="stack"></div></div>';
+document.body.append(card);
+let cardWas=false;
+function showCard(kick,title,where,text,goals,btns){
+  cardWas=paused;paused=true;
+  card.querySelector('.kick').textContent=kick;card.querySelector('h1').textContent=title;card.querySelector('.place').textContent=where||'';
+  card.querySelector('.txt').textContent=text;card.querySelector('.pcgoals').innerHTML=(goals||[]).map(g=>'<li class="'+(g.ok?'ok':'')+'">'+esc(g.t)+'</li>').join('');
+  const st=card.querySelector('.stack');st.replaceChildren();
+  btns.forEach(([t,fn,cls],i)=>{const b=el('button',{type:'button',textContent:t});if(cls)b.className=cls;b.onclick=()=>{card.hidden=true;fn();};st.append(b);});
+  card.hidden=false;st.querySelector('button').focus({preventScroll:true});
+}
+function brief(i){const M=MISSIONS[i];
+  showCard('Mission '+(i+1)+' of 5',M.name,M.place,M.brief,goalsOf(M),[['Begin',()=>{paused=false;$('bPause').textContent='Pause';sfx('horn');},'main']]);}
+function missionTick(){
+  const S=G.story;if(!S||S.done||G.over||S.i===4||G.time<3)return;
+  const M=MISSIONS[S.i],gs=goalsOf(M);if(!gs.every(g=>g.ok))return;
+  S.done=1;const st=story();LSs('ashen-story',{done:Math.max(st.done,S.i+1)});sfx('fanfare');
+  const nx=MISSIONS[S.i+1];
+  showCard('Mission complete',M.name,'',M.won,gs,[
+    ['Next: '+nx.name,()=>{save();startNext(S.i+1);},'main'],
+    ['Keep playing this map',()=>{paused=cardWas;}],
+    ['Title screen',()=>{save();$('mTitle').onclick();}]]);
+}
+function startNext(i){fresh=true;startMission(i);}
+card.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();}});
+/* the mission's goals in the corner of the field */
+const obj=el('div',{id:'pcObj',hidden:true});field.append(obj);let objKey='';
+function objTick(){
+  const S=G&&!titleOn&&G.story;if(!S||G.over){obj.hidden=true;return;}
+  const M=MISSIONS[S.i],gs=goalsOf(M),key=S.i+gs.map(g=>g.v).join()+S.done;
+  obj.hidden=false;
+  const top=$('app').classList.contains('phone')?Math.round($('top').getBoundingClientRect().bottom-field.getBoundingClientRect().top+6):8;
+  obj.style.top=top+'px';
+  if(key===objKey)return;objKey=key;
+  obj.innerHTML='<b>Mission '+(S.i+1)+' · '+esc(M.name)+'</b>'+gs.map(g=>'<span class="'+(g.ok?'ok':'')+'">'+esc(g.t)+(g.need>1?' ('+g.v+'/'+g.need+')':'')+'</span>').join('');
+}
+
+/* custom game choices */
+const HS=[[.5,'Half'],[.75,'Lighter'],[1,'Normal'],[1.5,'Heavy'],[2,'Double']];
+const RES=['Scarce','Normal','Rich','Plenty'],SIZES=[[2,'Small'],[3,'Normal'],[5,'Large'],[7,'Huge']];
+const CG=Object.assign({mode:'campaign',res:1,horde:2,size:1,lands:true,noward:false,night:false,seed:''},LSg('ashen-custom',{}));
+function cgSummary(c){return [RES[c.res]+' stores',HS[c.horde][1]+' hordes',c.mode==='horde'?'':SIZES[c.size][1]+' map',c.lands?'':'no land types',c.noward?'no ward':'',c.night?'endless night':''].filter(Boolean).join(', ');}
+function customPanel(body){
+  $('tpHead').textContent='Custom game';
+  const seg=(label,key,opts,note)=>{const row=el('div',{className:'pcopt'});row.append(el('span',{className:'pcl',textContent:label}));
+    const g=el('div',{className:'pcseg'});g.setAttribute('role','group');g.setAttribute('aria-label',label);
+    opts.forEach(([v,t])=>{const b=el('button',{type:'button',textContent:t});const on=CG[key]===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+      b.onclick=()=>{CG[key]=v;LSs('ashen-custom',CG);const f=document.activeElement===b;customPanel(body);if(f){const nb=body.querySelector('[aria-label="'+label+'"] .on');nb&&nb.focus({preventScroll:true});}};g.append(b);});
+    row.append(g);if(note)row.append(el('small',{textContent:note}));body.append(row);};
+  body.replaceChildren();
+  body.append(el('p',{className:'pchint',textContent:'Set up a game your own way. Custom games keep their own save, so they never replace your campaign.'}));
+  seg('Mode','mode',[['campaign','Campaign'],['horde','Endless horde']]);
+  seg('Difficulty','_d',[['easy','Easy'],['normal','Normal'],['nightmare','Nightmare']]);
+  const d=body.querySelector('[aria-label="Difficulty"]');[...d.children].forEach(b=>{const v=b.textContent.toLowerCase();b.classList.toggle('on',chosen===v);b.setAttribute('aria-pressed',chosen===v);
+    b.onclick=()=>{pickDiff(v);customPanel(body);body.querySelector('[aria-label="Difficulty"] .on').focus({preventScroll:true});};});
+  seg('Starting stores','res',RES.map((t,i)=>[i,t]));
+  seg('Horde strength','horde',HS.map(([,t],i)=>[i,t]));
+  if(CG.mode!=='horde')seg('Map size','size',SIZES.map(([,t],i)=>[i,t]),'How far away the Plague City stands.');
+  seg('Land types','lands',[[true,'On'],[false,'Off']],'Marsh, hills and the frozen north.');
+  if(CG.mode!=='horde'){seg('The ward','noward',[[false,'Normal'],[true,'No ward']],'With no ward you can strike the Plague City at once.');
+    seg('Endless night','night',[[false,'Off'],[true,'On']],'After the first day the sun never rises. A new horde every minute, and villagers work by torchlight.');}
+  const sr=el('div',{className:'pcopt'});sr.append(el('span',{className:'pcl',textContent:'Map seed'}));
+  const si=el('input',{type:'text',value:CG.seed,placeholder:'Random',maxLength:24,spellcheck:false,autocomplete:'off'});si.setAttribute('aria-label','Map seed');
+  si.oninput=()=>{CG.seed=si.value;LSs('ashen-custom',CG);};
+  const rb=el('button',{type:'button',textContent:'Roll'});rb.onclick=()=>{si.value=CG.seed=String(Math.random()*1e6|0);LSs('ashen-custom',CG);};
+  const sw=el('div',{className:'pcseed'});sw.append(si,rb);sr.append(sw,el('small',{textContent:'The same seed always deals the same map. Share it with a friend.'}));body.append(sr);
+  const k=ownSave('ashen-save-custom'),st=el('div',{className:'stack'});
+  if(liveMine('cg')||k){const g=liveMine('cg')?G:k.G;const b=el('button',{type:'button',className:'',innerHTML:'Continue custom game<small>'+(g.mode==='horde'?'Wave ':'Night ')+Math.max(1,g.night||0)+' · '+esc(cgSummary(g.cg||{res:1,horde:2,size:1,lands:true}))+'</small>'});b.onclick=()=>resumeMine('cg');st.append(b);}
+  const go=el('button',{type:'button',className:'main',textContent:'Start custom game'});
+  go.onclick=()=>{const c={...CG};const seed=c.seed.trim()?seedOf(c.seed):(Math.random()*4294967295)>>>0;
+    begin({cg:{res:c.res,horde:c.horde,size:c.mode==='horde'?1:c.size,lands:c.lands,noward:c.mode!=='horde'&&c.noward,night:c.mode!=='horde'&&c.night,seed:c.seed.trim()||String(seed)},
+      seed,size:SIZES[c.mode==='horde'?1:c.size][0],lands:c.lands},c.mode);};
+  st.append(go);body.append(st);
+}
+function storyPanel(body){
+  $('tpHead').textContent='Story campaign';body.replaceChildren();
+  const done=story().done;
+  body.append(el('p',{className:'pchint',textContent:'Five missions across the Marches, from a burning village to the walls of the Plague City. Each one has its own map and goals. Win one to open the next.'}));
+  const k=ownSave('ashen-save-story'),live=liveMine('story'),g=live?G:k&&k.G;
+  const st=el('div',{className:'stack'});
+  if(g&&g.story){const b=el('button',{type:'button',className:'main',innerHTML:'Continue mission '+(g.story.i+1)+'<small>'+esc(MISSIONS[g.story.i].name)+' · night '+Math.max(1,g.night||0)+'</small>'});b.onclick=()=>resumeMine('story');st.append(b);}
+  body.append(st);
+  const ol=el('ol',{className:'pcmissions'});
+  MISSIONS.forEach((M,i)=>{const open=i<=done,li=el('li',{className:i<done?'won':open?'open':'lock'});
+    li.innerHTML='<div><b>'+(i+1)+'. '+esc(M.name)+'</b><span>'+(open?esc(M.goals.map(x=>x[0]).join(' · ')):'Win mission '+i+' to unlock')+'</span></div>';
+    if(open){const b=el('button',{type:'button',textContent:i<done?'Replay':'Play'});b.onclick=()=>startMission(i);li.append(b);}
+    else li.append(el('em',{textContent:'Locked'}));
+    ol.append(li);});
+  body.append(ol);
+  if(done>=5)body.append(el('p',{className:'pchint',textContent:'All five won. The story is told.'}));
+}
+const _titlePanelP=titlePanel;titlePanel=function(which){
+  if(which!=='story'&&which!=='custom')return _titlePanelP(which);
+  const body=$('tpBody');$('tpanel').hidden=false;$('tpanel').dataset.which=which;
+  which==='story'?storyPanel(body):customPanel(body);
+  const f=body.querySelector('button.main')||body.querySelector('button');if(f)f.focus({preventScroll:true});else $('tpBack').focus({preventScroll:true});
+};
+const _titleMenuP=titleMenu;titleMenu=function(focusKey){
+  _titleMenuP(focusKey);
+  const menu=$('tmenu');if(!menu)return;
+  const pair=el('div',{className:'tpair pcpair'}),done=story().done;
+  const mk=(key,html,fn)=>{const b=el('button',{type:'button',innerHTML:html});b.dataset.key=key;b.onclick=fn;pair.append(b);return b;};
+  mk('story','Story campaign<small>'+(done>=5?'All 5 missions won':'Mission '+(done+1)+' of 5')+'</small>',()=>titlePanel('story'));
+  mk('custom','Custom game<small>Your own rules</small>',()=>titlePanel('custom'));
+  const tp=menu.querySelectorAll('.tpair');menu.insertBefore(pair,tp[tp.length-1]||null);
+  if(focusKey==='story'||focusKey==='custom')pair.querySelector('[data-key="'+focusKey+'"]').focus({preventScroll:true});
+};
+const _closePanelP=closePanel;closePanel=function(){const w=$('tpanel').dataset.which;if(w==='story'||w==='custom'){$('tpanel').hidden=true;titleMenu(w);return;}_closePanelP();};
+$('tpBack').onclick=()=>closePanel();
+
+/* endless night: the sun never comes back, so the hordes keep coming and the work goes on by torchlight */
+const _stepP=step;step=function(dt){
+  if(G&&G.cg&&G.cg.night&&!endless()&&!G.over&&!G.pendingEvent&&G.isNight&&G.clock-dt<=0){
+    try{report();}catch(e){}G.clock=.001;nightFall();rollSky();torchWork();G.clock+=dt;}
+  _stepP(dt);
+};
+function torchWork(){for(const o of indoors().slice()){const b=ids.get(o.b);if(b){comeOut([o],b);resume(o.u);}}
+  for(const u of G.units)if(u.job&&u.job.k==='shelter')resume(u);}
+const _nfN=nightFall;nightFall=function(){_nfN();if(G.cg&&G.cg.night&&!endless()&&!G.over){torchWork();if(G.night===1)ban('Endless night','The sun will not rise again. Hold as long as you can.','blood');}};
+
+/* ---------- the clock that runs all of this ---------- */
+let acc=0;
+const _seP=stepExtras;stepExtras=function(dt){_seP(dt);if(!G||G.over)return;deadInLand();acc+=dt;if(acc<1)return;acc=0;
+  try{landTips();missionTick();}catch(e){glitch('pcx',e);}};
+let lastT=0;
+function tick(now){
+  requestAnimationFrame(tick);
+  const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;
+  try{pollPad(dt);edgeScroll(dt);objTick();}catch(e){glitch('pcx-input',e);}
+  if(!cur.hidden&&(titleOn||modal()))cur.hidden=true;
+}
+PCXrng=rng;
+requestAnimationFrame(tick);
+return{kind,biome,rng,MISSIONS,OPT,startMission,report,snap};
+})();
+
 artLabel();soundLabels();layout();document.fonts.load('20px "Marches Pixel"');
 window.claude?.hot?.snapshot(()=>({G,cam}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
