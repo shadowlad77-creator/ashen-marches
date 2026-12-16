@@ -24,4 +24,4 @@ Every change to the game on `main` makes GitHub build a new Windows installer an
 
 ## Updates for players
 
-The Windows app checks this repository's latest release each time it starts. If there's a newer version, it downloads it quietly and installs it when the player closes the game. This only works for other people once the repository is public; while it's private, the check quietly does nothing for them.
+The Windows app checks this repository's latest release each time it starts. If there's a newer version, it downloads it quietly, then a pop-up tells the player it's ready with two choices: "Restart now", or "Later" (it then installs when they close the game). This only works for other people once the repository is public; while it's private, the check quietly does nothing for them.

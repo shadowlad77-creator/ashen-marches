@@ -1,7 +1,8 @@
-const {app,BrowserWindow,Menu,shell}=require('electron');
+const {app,BrowserWindow,Menu,shell,dialog}=require('electron');
+let mainWin=null;
 const path=require('path');
 // Updates: on start, look for a newer release on GitHub, download it quietly,
-// and install it when the player closes the game (so the next start is the new version).
+// then ask the player whether to restart now or let it install when they close the game.
 function checkForUpdates(){
   if(!app.isPackaged)return;
   try{
@@ -9,11 +10,18 @@ function checkForUpdates(){
     autoUpdater.autoDownload=true;
     autoUpdater.autoInstallOnAppQuit=true;
     autoUpdater.on('error',()=>{}); // offline, or no release reachable: just play the installed version
+    autoUpdater.on('update-downloaded',info=>{
+      const opts={type:'info',title:'Ashen Marches',buttons:['Restart now','Later'],defaultId:0,cancelId:1,noLink:true,
+        message:'A new version of Ashen Marches ('+info.version+') is ready.',
+        detail:'Restart now to play it. If you\'re in the middle of a battle, pick Later: the update installs by itself when you close the game, and you\'ll have it next time.'};
+      const ask=(mainWin&&!mainWin.isDestroyed())?dialog.showMessageBox(mainWin,opts):dialog.showMessageBox(opts);
+      ask.then(r=>{if(r.response===0)autoUpdater.quitAndInstall(true,true);}).catch(()=>{});
+    });
     autoUpdater.checkForUpdates().catch(()=>{});
   }catch(e){}
 }
 function open(){
-  const win=new BrowserWindow({width:1280,height:800,minWidth:800,minHeight:500,backgroundColor:'#120a06',title:'Ashen Marches',
+  const win=mainWin=new BrowserWindow({width:1280,height:800,minWidth:800,minHeight:500,backgroundColor:'#120a06',title:'Ashen Marches',
     icon:path.join(__dirname,'build','icon.png'),autoHideMenuBar:true,
     webPreferences:{contextIsolation:true,sandbox:true,nodeIntegration:false,backgroundThrottling:false}});
   Menu.setApplicationMenu(null);
