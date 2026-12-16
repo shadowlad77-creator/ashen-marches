@@ -24,8 +24,7 @@
     },
     "win": {
       "target": "nsis",
-      "icon": "build/icon.png",
-      "signAndEditExecutable": false
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,
@@ -39,7 +38,8 @@
       "target": "AppImage",
       "icon": "build/icon.png",
       "category": "Game"
-    }
+    },
+    "publish": null
   },
   "devDependencies": {
     "electron": "^45.7.0",

@@ -1,0 +1,66 @@
+# Builds the Windows installer and a no-install zip every time the game changes,
+# and posts them as a GitHub Release you can download.
+name: Build Windows version
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - fonts.css
+      - fonts/**
+      - desktop/**
+      - .github/workflows/windows.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Put the game into the app
+        shell: bash
+        run: |
+          mkdir -p desktop/game
+          cp index.html fonts.css desktop/game/
+          cp -r fonts desktop/game/
+
+      - name: Build the installer
+        shell: bash
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --win nsis --x64 --publish never \
+            -c.extraMetadata.version=1.0.${{ github.run_number }}
+
+      - name: Make the no-install zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "port/Ashen Marches" | Out-Null
+          Copy-Item index.html "port/Ashen Marches/Play Ashen Marches.html"
+          Copy-Item fonts.css "port/Ashen Marches/"
+          Copy-Item -Recurse fonts "port/Ashen Marches/fonts"
+          Compress-Archive -Path "port/Ashen Marches" -DestinationPath "desktop/dist/Ashen-Marches-Portable.zip"
+
+      - name: Post the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=1.0.${{ github.run_number }}
+          gh release create "v$v" \
+            desktop/dist/Ashen-Marches-Setup-$v.exe \
+            desktop/dist/Ashen-Marches-Portable.zip \
+            --title "Ashen Marches $v" \
+            --notes "Windows installer and no-install zip, built from commit ${GITHUB_SHA::7}. Windows may say \"Windows protected your PC\": click More info, then Run anyway." \
+            --latest

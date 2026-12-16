@@ -17,3 +17,7 @@ The `desktop/` folder holds the files for the Windows versions:
 - `desktop/package.json`, `main.js`, `installer.nsi`: a full Electron app (about 117 MB). Run `python3 make_game.py`, then `npx electron-builder --win nsis --x64`, then `makensis installer.nsi`.
 
 Saves are kept in the browser (or app) on each device.
+
+## Automatic Windows builds
+
+Every change to the game on `main` makes GitHub build a new Windows installer and a no-install zip (see `.github/workflows/windows.yml`). They appear under **Releases** on the repository page. You can also start a build by hand from the **Actions** tab: pick "Build Windows version", then **Run workflow**.
