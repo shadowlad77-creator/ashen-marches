@@ -458,6 +458,173 @@ body.padnav :focus{outline:3px solid #ffd25a!important;outline-offset:2px;box-sh
 #tpanel .updv b{color:#ffd25a}
 #tpanel button.updgo{background:linear-gradient(#b8261c,#8a1a12 60%,#6a1008)!important;color:#fff4d8!important;font-weight:800}
 </style>
+<style>
+/* ONE MORE NIGHT: the Long March, War room, relic drafts, near misses */
+#omCard{z-index:30}
+#omCard .card{max-width:560px}
+#omCard .kick{margin:0;font:800 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#d8a040}
+#omCard h1{margin:6px 0 4px}
+#omCard .txt{line-height:1.45;margin:6px 0}
+#omCard .sub{font-size:13px;opacity:.85;margin:4px 0 10px}
+#omCard .opts{display:grid;gap:8px;margin-top:12px}
+#omCard .opts.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#omCard .opts button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:10px 12px;margin:0;min-height:44px}
+#omCard .opts button b{font-size:16px}
+#omCard .opts button span{font:600 13px/1.3 var(--body);opacity:.9;white-space:normal}
+#omCard .opts button em{font:800 11px/1 var(--body);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
+#omCard .opts button.relic{border-width:2px;border-style:solid}
+#omCard .opts button.r-c{border-color:#c8c0a8}#omCard .opts button.r-c em{color:#e8e0c8}
+#omCard .opts button.r-r{border-color:#5aa0ff;box-shadow:0 0 12px #5aa0ff66,inset 0 0 0 1px #5aa0ff}#omCard .opts button.r-r em{color:#8ac0ff}
+#omCard .opts button.r-x{border-color:#c04ad8;box-shadow:0 0 14px #c04ad877,inset 0 0 0 1px #c04ad8;background:linear-gradient(#3a1a44,#24102c)}#omCard .opts button.r-x em{color:#e08af0}
+#omCard .opts button.ghost{grid-column:1/-1;align-items:center;min-height:36px;padding:6px 12px;opacity:.85;background:#2a1a10}
+#omCard .opts button.ghost b{font-size:14px}
+
+/* the title buttons */
+#title .tmenu button.omNew::before{content:'NEW';position:absolute;right:14px;top:-9px;font:11px/1 var(--pix);padding:3px 6px;background:#b01814;color:#fff0d8;border:2px solid #120a04;transform:rotate(6deg);z-index:1}
+#omTitle{margin:0 auto 8px;text-align:center;font:800 14px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#ffd25a;text-shadow:2px 2px 0 #120a04}
+
+/* the wide panels */
+#tpanel.omWide .card{max-width:760px;width:calc(100vw - 24px)}
+#tpBody .omCur{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+#tpBody .omCur div{background:#2a1a0e;border:2px solid #120a04;border-radius:3px;padding:6px 8px;font:600 12px/1.2 var(--body);color:#d8c8a0;text-align:center}
+#tpBody .omCur b{display:block;font:800 18px/1.1 var(--body);color:#ffd25a}
+#tpBody .omHint{font-size:14px;line-height:1.45;margin:6px 0}
+#tpBody .omEmpty{opacity:.75;font-style:italic}
+#tpBody .omRun{font-size:13px;opacity:.85;margin:8px 0}
+#tpBody h3{margin:14px 0 6px;font-size:16px}
+#tpBody h3 small{font-weight:600;opacity:.7;font-size:12px}
+#tpBody i.bar{display:block;box-sizing:border-box;padding:0;border:0;width:auto;height:6px;background:#1a0e06;border-radius:3px;margin-top:5px;overflow:hidden}
+#tpBody i.bar u{margin:0;padding:0;display:block;height:100%;background:linear-gradient(90deg,#c8801a,#ffd25a);text-decoration:none}
+#tpBody button.ghost{background:#2a1a10;opacity:.85}
+#tpBody button.small{font-size:13px;padding:6px 12px;margin-top:6px}
+
+/* the march map */
+#tpBody .omMapW{overflow-x:auto;margin:8px 0 4px}
+#tpBody .omMap{position:relative;min-width:640px;height:230px;margin:0;background:radial-gradient(ellipse at 50% 60%,#4a3a24,#2a1c10);border:3px solid #120a04;border-radius:4px;overflow:hidden;
+  box-shadow:inset 0 0 30px #000a}
+#tpBody .omLines{position:absolute;inset:10px 0;width:100%;height:calc(100% - 20px)}
+#tpBody .omLines line{stroke:#8a6a44;stroke-width:3;stroke-dasharray:6 6;opacity:.55}
+#tpBody .omLines line.on{stroke:#ffd25a;stroke-dasharray:none;opacity:1}
+#tpBody .omLines line.gone{opacity:.15}
+#tpBody .omNode{position:absolute;transform:translate(-50%,-50%);margin:0;width:64px;min-height:0;height:58px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font:800 11px/1.05 var(--body);border:2px solid #120a04;border-radius:6px;background:#3a2614;color:#f0e2c0;box-shadow:2px 2px 0 #0008}
+#tpBody .omNode i{width:22px;height:22px;display:block;border-radius:50%;background:#8a7a5a;box-shadow:inset 0 -3px #0004}
+#tpBody .omNode .ic-battle,#tpBody .omNode .ic-barrow{background:#b02a20}
+#tpBody .omNode .ic-elite{background:#7a2aa8;box-shadow:0 0 8px #c050ff}
+#tpBody .omNode .ic-shrine{background:#5aa0ff}
+#tpBody .omNode .ic-camp{background:#e8a038}
+#tpBody .omNode.n-barrow{width:78px;background:#2a1018}
+#tpBody .omNode.can{border-color:#ffd25a;animation:omPulse 1.4s ease-in-out infinite;cursor:pointer}
+#tpBody .omNode.mine{border-color:#ffd25a;background:#5a3a18}
+#tpBody .omNode.gone,#tpBody .omNode.later{opacity:.55}
+#tpBody .omNode.gone{opacity:.25}
+#tpBody .omNode:disabled{cursor:default}
+@keyframes omPulse{50%{box-shadow:0 0 0 3px #ffd25a66,2px 2px 0 #0008;transform:translate(-50%,-50%) scale(1.06)}}
+
+/* the war room */
+#tpBody .omTabs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+#tpBody .omTabs button{flex:1 1 auto;margin:0;padding:7px 10px;font-size:13px;min-height:36px}
+#tpBody .omTabs button.on{background:#8a1a18;color:#fff0d8;border-color:#ffd25a}
+#tpBody .omCons{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#tpBody .omCons li{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#2a1a0e;border:2px solid #120a04;border-radius:3px}
+#tpBody .omCons li div{flex:1;min-width:0}
+#tpBody .omCons li b{display:block}
+#tpBody .omCons li span{display:block;font-size:12px;opacity:.8;margin-top:2px}
+#tpBody .omCons li em{font:800 12px/1 var(--body);font-style:normal;color:#8ad070}
+#tpBody .omCons li.done{opacity:.7}
+#tpBody .omCons li.done b{text-decoration:line-through}
+#tpBody .omCons.wk li{border-color:#c8901a;background:#34200c}
+#tpBody .omRoadNow{padding:8px 10px;background:#2a1a0e;border:2px solid #120a04;border-radius:3px}
+#tpBody .omRoadNow b{display:block}
+#tpBody .omRoadNow span{font-size:12px;opacity:.85}
+#tpBody .omRoad{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 8px;margin-top:6px;scroll-behavior:smooth}
+#tpBody .omRoad .st{flex:0 0 84px;min-height:84px;padding:6px;background:#241608;border:2px solid #120a04;border-radius:4px;font:600 11px/1.25 var(--body);color:#d8c8a0;display:flex;flex-direction:column;gap:3px}
+#tpBody .omRoad .st i{font:800 16px/1 var(--body);font-style:normal;color:#a89068}
+#tpBody .omRoad .st small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#d8a040}
+#tpBody .omRoad .st.cos{background:#3a2410;border-color:#6a4628}
+#tpBody .omRoad .st.got{background:#3a5a24;border-color:#6a9a3a;color:#f0f8e0}
+#tpBody .omRoad .st.got i{color:#d8f0a0}
+#tpBody .omRoad .st.next{border-color:#ffd25a;box-shadow:0 0 0 2px #ffd25a55}
+#tpBody .omHall{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#tpBody .omHall li{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#2a1a0e;border:2px solid #120a04;border-radius:3px}
+#tpBody .omHall li.on{border-color:#ffd25a;background:#3a2810}
+#tpBody .omHall .pic{position:relative;width:46px;height:46px;flex:none;background:#1a0e06;border:2px solid #6a4628;border-radius:3px;overflow:hidden}
+#tpBody .omHall .pic img{width:100%;height:100%;object-fit:contain}
+#tpBody .omHall .pic em{position:absolute;right:0;bottom:0;font:800 11px/1 var(--body);font-style:normal;background:#ffd25a;color:#2a1a0e;padding:2px 4px}
+#tpBody .omHall .pic.t-knight{background:#1a2440}#tpBody .omHall .pic.t-archer{background:#1c2c14}#tpBody .omHall .pic.t-priest{background:#3a3018}
+#tpBody .omHall .who{flex:1;min-width:0}
+#tpBody .omHall .who b{display:block}
+#tpBody .omHall .who span{display:block;font-size:12px;opacity:.85}
+#tpBody .omHall .scars i{display:inline-block;width:10px;height:4px;margin-right:3px;background:#4a3a2a;transform:rotate(-30deg)}
+#tpBody .omHall .scars i.s{background:#d83a2a}
+#tpBody .omHall li button{margin:0;padding:7px 12px;flex:none;font-size:13px}
+#tpBody .omHall li button.on{background:#3a6a24;border-color:#ffd25a}
+#tpBody canvas.omBas{position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-width:100%;image-rendering:pixelated;border:3px solid #120a04;border-radius:4px;display:block;margin:6px 0}
+#tpBody .omBasL{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px}
+#tpBody .omBasL li{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#2a1a0e;border:2px solid #120a04;border-radius:3px}
+#tpBody .omBasL li div{flex:1;min-width:0}
+#tpBody .omBasL li b{display:block}
+#tpBody .omBasL li b small{color:#ffd25a;letter-spacing:.1em}
+#tpBody .omBasL li span{display:block;font-size:12px;opacity:.85}
+#tpBody .omBasL li span.lv{color:#e8d8a8;opacity:1;margin-top:2px}
+#tpBody .omBasL li button{margin:0;padding:6px 10px;font-size:13px;flex:none}
+#tpBody .omBasL li button small{display:block;font-size:11px;opacity:.85}
+#tpBody .omBasL li em{font-style:normal;color:#8ad070;font-weight:800;font-size:12px}
+#tpBody .omBeasts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px}
+#tpBody .omBeasts li{display:flex;gap:10px;padding:8px 10px;background:#2a1a0e;border:2px solid #120a04;border-radius:3px}
+#tpBody .omBeasts li.lock{opacity:.5}
+#tpBody .omBeasts li.t3{border-color:#c8901a}
+#tpBody .omBeasts .pic{width:52px;height:52px;flex:none;background:#14100c;border:2px solid #4a3a2a;border-radius:3px;overflow:hidden}
+#tpBody .omBeasts .pic img{width:100%;height:100%;object-fit:contain}
+#tpBody .omBeasts li div:last-child{flex:1;min-width:0}
+#tpBody .omBeasts b{display:block}
+#tpBody .omBeasts span{display:block;font-size:12px;opacity:.85;line-height:1.3}
+#tpBody .omBeasts span.tip{color:#e8c070;opacity:1}
+#tpBody .omBeasts span.cnt{margin-top:3px;font-weight:800}
+#tpBody .omChap{margin:0 0 6px}
+#tpBody .omChap .bonus{font-size:13px;margin:0 0 6px;color:#e8c070}
+#tpBody .omChap.done h3{color:#8ad070}
+#tpBody .omChap ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#tpBody .omChap li{padding:7px 10px;background:#ece0c0;color:#3a2410;border-radius:2px;box-shadow:2px 2px 0 #0006}
+#tpBody .omChap li b{display:block}
+#tpBody .omChap li span{display:block;font-size:13px;font-style:italic;line-height:1.35}
+#tpBody .omChap li.lock{background:#3a2a1a;color:#a89068}
+#tpBody .omLooks{display:flex;flex-wrap:wrap;gap:5px}
+#tpBody .omLooks button{margin:0;padding:6px 10px;font-size:13px;display:flex;align-items:center;gap:6px;min-height:34px}
+#tpBody .omLooks button i{width:16px;height:16px;border:2px solid #120a04;border-radius:2px;display:inline-block}
+#tpBody .omLooks button.on{border-color:#ffd25a;background:#5a3a18}
+#tpBody .omLooks button.lock{opacity:.4}
+
+/* the march and relic strip in play */
+#omHud{position:absolute;left:50%;transform:translateX(-50%);top:8px;text-align:center;z-index:2;max-width:min(260px,46%);padding:6px 9px;pointer-events:auto;color:#f0e2c0;
+  background:#140c06d0;border:2px solid #120a04;box-shadow:inset 0 0 0 1px #6a4628,2px 3px 0 #0007;border-radius:3px;font:600 12px/1.3 var(--body)}
+#omHud b{display:block;color:#ffd25a;font-weight:800}
+#omHud i.bar{display:block;box-sizing:border-box;padding:0;border:0;width:auto;height:5px;background:#000;border-radius:3px;margin-top:3px;overflow:hidden}
+#omHud i.bar u{margin:0;padding:0;display:block;height:100%;background:#ffd25a}
+#omHud .gems{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;margin-top:4px}
+#omHud .gems i{width:12px;height:12px;transform:rotate(45deg);border:2px solid #120a04;background:#c8c0a8;cursor:help}
+#omHud .gems i.g-r{background:#5aa0ff}
+#omHud .gems i.g-x{background:#c04ad8}
+#omHud .gems i:only-child{margin:2px}
+
+/* near misses and one more night */
+#lead .omNear{margin-top:10px;text-align:left}
+#lead .omNear .why{font-weight:800;color:#ffb0a0}
+#lead .omNear .earn{font-size:13px;color:#e8c070;margin:4px 0}
+#lead .omNear h3{margin:10px 0 4px;font-size:15px;color:#ffd25a}
+#lead .omNear .nm{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px;margin:5px 0}
+#lead .omNear .nm b{font-weight:800}
+#lead .omNear .nm i{grid-column:1/-1;display:block;height:7px;background:#1a0e06;border-radius:4px;overflow:hidden}
+#lead .omNear .nm i u{display:block;height:100%;background:linear-gradient(90deg,#b02a20,#ff8a4a);text-decoration:none}
+#bMore,#sgMore{display:block;width:100%;margin:12px 0 6px;padding:14px 16px;font-size:22px;font-weight:800;color:#fff0d8;background:linear-gradient(#c02018,#7a0e0a);
+  border:3px solid #120a04;box-shadow:0 0 0 2px #ffd25a,0 6px 18px #0009;animation:omMore 1.8s ease-in-out infinite}
+#bMore small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:2px}
+@keyframes omMore{50%{box-shadow:0 0 0 2px #ffd25a,0 0 22px #ff5a3a,0 6px 18px #0009}}
+#sgEnd .omSg{font-size:13px;color:#e8c070;margin:8px 0}
+@media (max-width:560px){#tpBody .omCur{grid-template-columns:repeat(2,1fr)}#tpBody .omNode{width:50px;height:50px;font-size:10px}#tpBody .omNode i{width:16px;height:16px}#tpBody .omMap{height:210px}}
+#omHud.ph{left:8px;transform:none;text-align:left;font-size:11px;max-width:44%;padding:4px 7px}
+#omHud.ph .gems{justify-content:flex-start}
+</style>
 </head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. A Great Siege mode pits thousands of soldiers against the dead pouring from a mountain gate. Plays with touch or mouse.">
@@ -5091,7 +5258,7 @@ Object.assign(EL_BASE,{h_aldric:'priest',h_marta:'sword',h_wynn:'archer',h_gorm:
 function torchStick(x,y){seg(x+3,y+24,x-5,y-62,6,7,'#6a4422');seg(x+2,y+20,x-4,y-58,2.4,2.6,'#9a6a3a',0);cx.fillStyle='#2a1c10';cx.beginPath();cx.ellipse(x-5,y-64,8,11,-.1,0,7);cx.fill();cx.strokeStyle='#120a06';cx.lineWidth=1.6;cx.stroke();}
 for(const k of ['sword','guard','heavy','crusader','knight'])if(CAST[k]){CAST['t_'+k]=CAST[k].map(v=>Object.assign({},v,{torch:1,noshield:1}));if(k!=='knight')EL_BASE['t_'+k]=EL_BASE[k]||k;}
 CAST.climber=CAST.runner;CAST.breaker=CAST.brute;DK.climber=DK.runner;DK.breaker=DK.brute;
-return{frame,tick,CAST,DK,NF,PPT,building,wild,paintLand,BH,ORE_C};
+return{frame,tick,CAST,DK,NF,PPT,building,wild,paintLand,BH,ORE_C,FR};
 })();
 /* ---------- the realistic look (the classic pixel art stays, behind a switch in the menu) ---------- */
 for(const k in BT)ART.BH[k]=BT[k].s;
@@ -8535,6 +8702,7 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+{d:'2026-12-18',t:'update',h:'One more night',b:'The Long March (a run of battles with boons and relics), the Hall of Heroes, your own Bastion to build up, daily and weekly contracts, the Ash Road season track, a bestiary and lore book, and end screens that show how close you came. Find them under The Long March and War room.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: PC controls',b:'With a mouse, left-drag draws a selection box, left-click picks a regiment and right-click sends them. WASD or the arrow keys move the camera. Select all is now E and Shield wall is Q.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: the long night',b:'Storms, fog and lightning roll over the valley, fires light the dark, and the fallen stay where they lie. Regiments earn ranks, raiders strike between assaults, you can wall the camp, chase objectives for a medal, and read the battle\'s chronicle at the end. The Maw also reads the battle: hold too easily and the next assault grows, struggle and a relief column comes.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: war in earnest',b:'Fortify the valley before each assault, spend renown between them, and face spitters, armoured dead, bloaters and burrowers. The Gravelord now fights in three phases. Champions lead your regiments, morale can break, the war horn rallies, catapults and priests join the fight, and there are three new battlefields, an endless mode and honours that carry over to your campaign.'},
@@ -12410,6 +12578,895 @@ U.onState(s=>{const was=st.state;st=s||{state:'none'};
     if(!titleOn)try{META.banner('Update ready','Version '+st.version+' installs when you close the game, or restart from the title screen.','info');}catch(e){}}
 });
 U.ready();
+})();
+
+/* ================= ONE MORE NIGHT: the Long March, the Hall of Heroes, the Last Bastion, contracts, the Ash Road,
+   the bestiary and lore book, near-miss end screens and relic drafts ================= */
+const ONEMORE=(()=>{
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+          set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const btn=(html,fn,cls)=>{const b=mk('button',cls,html);b.type='button';b.onclick=fn;return b;};
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);};
+const weekNo=()=>Math.floor((dayNo()+3)/7);          // weeks start on Monday
+const fmt=n=>Math.round(n).toLocaleString();
+const pct=(a,b)=>Math.max(0,Math.min(100,Math.round(100*a/b)));
+const sfxS=k=>{try{sfx(k);}catch(e){}};
+const ban=(t,s,k)=>{try{META.banner(t,s,k);}catch(e){}};
+const pop=(t,s,k)=>{try{META.pop(t,s,k);}catch(e){}};
+
+/* ---------- everything kept between games lives in one record ---------- */
+const KEY='ashen-glory';
+const S=Object.assign({v:1,stone:0,shards:0,bas:{},hall:[],take:[],ash:{s:0,xp:0,got:0},
+  own:{banner:['plain'],tint:['plain'],keep:['plain'],title:['none']},cos:{banner:'plain',tint:'plain',keep:'plain',title:'none'},
+  kills:{},lore:{},chap:{},con:{},march:null,mbest:0,mruns:0,mwins:0,stats:{}},LS.get(KEY,{}));
+for(const k of ['banner','tint','keep','title'])if(!S.own[k])S.own[k]=[k==='title'?'none':'plain'];
+let dirty=0;const put=()=>{dirty=0;LS.set(KEY,S);};
+setInterval(()=>{if(dirty)put();},2000);
+const addRen=n=>{if(n>0)LS.set('ashen-renown',(+LS.get('ashen-renown',0)||0)+Math.round(n));};
+
+/* ---------- looks you can earn: banners, armour tints, keep styles and titles ---------- */
+const COS={
+  banner:{plain:['House colours','#8a1a18','#d8a040','bar'],ember:['Ember','#c8401a','#ffd25a','flame'],wolf:['Grey wolf','#4a5058','#e0d8c8','chevron'],
+    raven:['Raven','#1c1624','#b0b0c0','bird'],sun:['Dawn sun','#e8b030','#8a1a18','sun'],ashlord:['Lord of Ash','#2a2626','#e86a2a','skull'],
+    oath:['Oathsworn','#1c3c7c','#e8e0d0','cross'],thorn:['Thornwall','#2c5c2c','#d8b048','tower'],blood:['Blood moon','#5a0c10','#ff6a4a','sun'],pilgrim:['Pilgrim','#e8e0d0','#8a1a18','cross']},
+  tint:{plain:['As issued',null],crimson:['Crimson','#8e1c1e','#5a1014'],forest:['Forest','#2e5c2e','#1c3c1c'],royal:['Royal blue','#2a4cb0','#1a2c6a'],
+    bone:['Bone white','#d8d0b8','#7a7262'],black:['Black','#2a2830','#141218'],gold:['Gilt','#c89a30','#6a4a14'],violet:['Violet','#5a2a8a','#2e1648']},
+  keep:{plain:['Bare stone'],banners:['War banners'],braziers:['Braziers'],gilded:['Gilded'],blackstone:['Black stone']},
+  title:{none:['No title'],ashwalker:['Ashwalker'],gravewarden:['Grave Warden'],nightkeeper:['Keeper of the Night'],lordbane:['Lordbane'],
+    marshal:['Marshal of the Marches'],pyre:['Pyrelord'],ashlord:['Lord of the Ash Road'],marcher:['Who Marched to the Barrow'],
+    scholar:['Keeper of the Lore'],sworn:['The Oathsworn'],bastion:['Master of the Bastion']}};
+const COSN={banner:'banner',tint:'armour tint',keep:'keep style',title:'title'};
+function giveCos(type,id,quiet){
+  if(!COS[type]||!COS[type][id]||S.own[type].includes(id))return false;
+  S.own[type].push(id);dirty=1;
+  if(!quiet)pop('New '+COSN[type]+': '+COS[type][id][0],'Wear it from the War room.','boon');
+  return true;
+}
+
+/* ---------- 5. the Ash Road: a 50-step season track that every way of playing moves you along ---------- */
+const EPOCH=Date.UTC(2026,11,1)/864e5,SEASON=28,STEP=300,STEPS=50;
+const SEASONS=['the Ash Moon','the Frost Graves','the Red Thaw','the Rotting Spring','the Long Light','the Bone Harvest'];
+const seasonNo=()=>Math.max(1,Math.floor((dayNo()-EPOCH)/SEASON)+1);
+const seasonName=n=>'Season '+n+': '+SEASONS[(n-1)%SEASONS.length];
+const seasonLeft=()=>SEASON-((dayNo()-EPOCH)%SEASON+SEASON)%SEASON;
+const ROADCOS={3:['banner','ember'],5:['title','ashwalker'],7:['tint','crimson'],10:['keep','banners'],12:['banner','wolf'],15:['title','gravewarden'],
+  17:['tint','forest'],20:['title','nightkeeper'],22:['banner','raven'],25:['keep','braziers'],27:['tint','royal'],30:['title','lordbane'],32:['banner','sun'],
+  35:['title','marshal'],37:['tint','bone'],40:['keep','gilded'],42:['banner','ashlord'],45:['title','pyre'],47:['tint','black'],50:['keep','blackstone']};
+function roadReward(i){
+  const c=ROADCOS[i];if(c)return{cos:c,label:COS[c[0]][c[1]][0],kind:COSN[c[0]]};
+  if(i%8===0)return{shards:1,label:'1 relic shard',kind:'relic shard'};
+  return i%2?{ren:40,label:'40 renown',kind:'renown'}:{stone:30,label:'30 stone',kind:'stone'};
+}
+function roadSeason(){const n=seasonNo();if(S.ash.s!==n){S.ash={s:n,xp:0,got:0};dirty=1;}}
+function addXp(n){
+  if(!(n>0))return;roadSeason();S.ash.xp+=n;dirty=1;
+  while(S.ash.got<STEPS&&S.ash.xp>=(S.ash.got+1)*STEP){
+    const i=++S.ash.got,r=roadReward(i);
+    if(r.ren)addRen(r.ren);if(r.stone)S.stone+=r.stone;if(r.shards)S.shards+=r.shards;
+    if(r.cos)giveCos(r.cos[0],r.cos[1],true);
+    pop('Ash Road step '+i,r.label+(r.cos?' ('+r.kind+')':''),'boon');
+    if(i===STEPS)giveCos('title','ashlord',true);
+  }
+}
+
+/* ---------- 4. contracts: three a day, one a week ---------- */
+const CONS={
+  kill:['Put down {n} dead','kill',[150,300],1500],runner:['Put down {n} runners','k_runner',[25,50]],brute:['Put down {n} brutes','k_brute',[8,15]],
+  spitter:['Put down {n} spitters','k_spitter',[6,12]],bloater:['Pop {n} bloaters','k_bloater',[5,10]],night:['Survive {n} nights','night',[3,6],15],
+  wave:['Beat {n} horde waves','wave',[4,8],25],land:['Reclaim {n} lands','land',[2,4],12],build:['Raise {n} buildings','build',[10,20]],
+  lord:['Slay {n} lords of the dead','boss',[1,2],4],march:['Win {n} Long March battles','march',[1,2],6],siegek:['Slay {n} dead in the Great Siege','siegek',[400,900],3000],
+  relic:['Draft {n} relics','relic',[1,2]],herolv:['Level up heroes {n} times','herolv',[2,4]]};
+const WEEKLY=['kill','night','wave','land','lord','march','siegek'];
+const WEEK_COS=[['banner','oath'],['tint','gold'],['banner','thorn'],['tint','violet'],['banner','blood'],['title','sworn'],['banner','pilgrim']];
+const conText=c=>CONS[c.id][0].replace('{n}',fmt(c.need)).replace('lords of the dead',c.need===1?'lord of the dead':'lords of the dead').replace('Win 1 Long March battles','Win a Long March battle');
+function conRefresh(){
+  const d=dayNo(),w=weekNo(),C=S.con;
+  if(C.day!==d){const r=mul(d*7919+13),ids=Object.keys(CONS),pick=[];
+    while(pick.length<3){const id=ids[r()*ids.length|0];if(!pick.includes(id))pick.push(id);}
+    C.day=d;C.d=pick.map(id=>{const t=CONS[id][2];return{id,need:t[r()<.5?0:1],have:0,done:0};});dirty=1;}
+  if(C.week!==w){const id=WEEKLY[w%WEEKLY.length];C.week=w;C.w={id,need:CONS[id][3],have:0,done:0,cos:WEEK_COS[w%WEEK_COS.length]};dirty=1;}
+}
+function conDone(c,weekly){
+  c.done=1;dirty=1;
+  if(weekly){addRen(300);S.shards+=1;const [t,id]=c.cos;const gave=giveCos(t,id,true);addXp(600);
+    pop('Weekly contract done!','+300 renown, +1 relic shard'+(gave?', '+COS[t][id][0]+' '+COSN[t]:'')+', +600 Ash Road','boon');sfxS('fanfare');}
+  else{addRen(60);S.stone+=25;addXp(150);pop('Contract done: '+conText(c),'+60 renown, +25 stone, +150 Ash Road','deed');}
+}
+
+/* ---------- every deed in any mode flows through here: contracts, the Ash Road, lore ---------- */
+const XPV={kill:1,night:25,wave:15,land:30,boss:60,build:3,march:120,siegek:.2,siegewin:300,relic:20,herolv:15};
+function note(stat,n=1){
+  if(!(n>0))return;
+  S.stats[stat]=(S.stats[stat]||0)+n;dirty=1;
+  if(XPV[stat])addXp(XPV[stat]*n);
+  conRefresh();const C=S.con;
+  for(const c of C.d||[])if(!c.done&&CONS[c.id][1]===stat){c.have=Math.min(c.need,c.have+n);if(c.have>=c.need)conDone(c,false);}
+  const w=C.w;if(w&&!w.done&&CONS[w.id][1]===stat){w.have=Math.min(w.need,w.have+n);if(w.have>=w.need)conDone(w,true);}
+}
+const conUnseen=()=>{conRefresh();return (S.con.d||[]).filter(c=>c.done).length;};
+
+/* ---------- 6. the bestiary: every kind of dead, and what you learn by putting enough of them down ---------- */
+const BEAST={
+  walker:['Walker','The dead of the Marches: farmers, monks, soldiers. Slow, but they never stop.','They come in numbers. Walls and archers win.',[1,50,300]],
+  runner:['Runner','The freshly turned. Their legs still remember how to run.','They outpace the rest of the horde. Keep spears close to the archers.',[1,30,150]],
+  brute:['Brute','Bloated with plague until the bones crack. A wall to the swords.','Hit hard and slow. Knights and fire.',[1,10,60]],
+  spitter:['Spitter','It retches burning bile from beyond a sword\'s reach.','Archers first. Never let them stand at your walls.',[1,8,40]],
+  bloater:['Bloater','A walking sack of plague. When it bursts, the ground itself sickens.','Pop it far away with arrows.',[1,8,40]],
+  screamer:['Screamer','Its cry wakes every dead thing that can hear it.','Kill it before it screams twice.',[1,6,30]],
+  climber:['Climber','Thin and long-fingered. Walls are only a ladder to it.','Towers and archers on the walls.',[1,8,40]],
+  breaker:['Breaker','A ram of dead flesh, bred to break gates.','Do not let it reach the gate. Ballistas.',[1,5,25]],
+  gravelord:['The Gravelord','The first lord of the dead, crowned in grave-dirt.','Its slam hurts everything close by. Spread out.',[1,3,8]],
+  rotmother:['The Rotmother','She sheds bloaters as she walks.','Pop her children far from your walls.',[1,3,8]],
+  howler:['The Howler','Fast and thin, its scream sends the dead mad.','Kill it quickly, before the frenzy.',[1,3,8]],
+  warden:['The Bone Warden','It raises fresh dead around itself.','Reach it and end it.',[1,3,8]],
+  titan:['The Siege Titan','A tower of the dead that smashes walls.','Keep it at range.',[1,3,8]],
+  deadlord:['A Dead Lord','The lord of a dead stronghold, guarding a relic.','Slay it before you pull down its walls.',[1,3,6]],
+  king:['The Plague King','Where the plague began.','Break the ward, breach the walls, slay him and burn his city.',[1,2,3]]};
+const MASTERY=.08;
+const tierOf=k=>{const t=BEAST[k][3],n=S.kills[k]||0;return n>=t[2]?3:n>=t[1]?2:n>=t[0]?1:0;};
+const zKey=z=>z.king?'king':z.lord?'deadlord':z.kind==='boss'?(z.btype&&BEAST[z.btype]?z.btype:'gravelord'):BEAST[z.kind]?z.kind:null;
+function killed(z){
+  const k=zKey(z);if(!k)return;const was=tierOf(k);S.kills[k]=(S.kills[k]||0)+1;dirty=1;
+  if(z.kind&&z.kind!=='boss'&&z.kind!=='walker')note('k_'+z.kind);
+  if(LORE[k]&&k!=='king'&&LORE[k][0]===1)lore(k);
+  const now=tierOf(k);
+  if(now>was){const B=BEAST[k];
+    if(now===1)pop('Bestiary: '+B[0],'A new page in the bestiary.','deed');
+    else if(now===2)pop('Bestiary: '+B[0]+' studied','You learn its ways. Read it in the War room.','deed');
+    else pop('Mastered: '+B[0],'Your side does 8% more harm to it, for good.','boon');}
+}
+
+/* ---------- the lore book: pages found by playing, chapters that give a lasting bonus ---------- */
+const CHAPTERS=[
+  ['I','The Coming of the Plague','Start every game with 50 more food and wood.'],
+  ['II','Lords of the Dead','Lords of the dead take 10% more harm.'],
+  ['III','The Old Kingdom','Your walls, gates and towers are 10% stronger.'],
+  ['IV','The Long March','Start every Long March with a common relic.'],
+  ['V','Heroes of the Marches','Heroes from the Hall have 10% more health.']];
+const LORE={
+  first:[0,'The first night','We barred the gate at dusk and listened to them scratch at the timber until dawn. In the morning we buried our own, and burned theirs.'],
+  blood:[0,'The red moon','The old women say the blood moon is the plague\'s heartbeat. Every fourth night it beats, and the dead come in a flood.'],
+  land:[0,'Taking back the land','When the grave pit burns, the grass comes back within a week. The land remembers who it belongs to.'],
+  camp:[0,'Survivors','They had held out in a barn for forty days, eating seed corn. They wept when they saw our banner.'],
+  gravelord:[1,'The Gravelord','It wore a crown of grave-dirt and roots. When it fell, every dead thing in the valley stopped, just for a breath.'],
+  rotmother:[1,'The Rotmother','Her children burst like puffballs. The priests say she was a midwife once.'],
+  howler:[1,'The Howler','You hear it before you see it, and then everything that is dead begins to run.'],
+  warden:[1,'The Bone Warden','It does not fight. It only raises, and raises, until someone reaches it.'],
+  titan:[1,'The Siege Titan','It wears a gate as a shield. We know whose gate it was.'],
+  king:[2,'The crown','A king was crowned in the keep tonight. The dead seemed to know. They came harder.'],
+  fort:[2,'The dead strongholds','The dead build nothing, yet their lords hold the old castles. Inside we found relics of the kingdom.'],
+  city:[2,'The Plague City','It was the jewel of the Marches. Now it is ash, and good riddance.'],
+  siege:[2,'The Maw','The earth split open in the valley, and the dead poured out like water from a broken dam. We held.'],
+  march1:[3,'The road out','We left the keep with what we could carry. A march is a hungry thing.'],
+  elite:[3,'A lord on the road','The dead lords hunt marching columns. They smell the fear of a camp that cannot wall itself in.'],
+  cursed:[3,'A cursed relic','The thing whispered at night. It made our blades sharper, and asked for something in return.'],
+  barrow:[3,'The Black Barrow','At the end of the road lay the barrow of the first king of the Marches. The plague had made it a nest.'],
+  hall:[4,'The Hall of Heroes','We carved their names over the hearth: the ones who came back, and the ones who did not.'],
+  lv5:[4,'A legend grows','Children play at being them now. That is how you know a hero is real.'],
+  scar:[4,'Scars','Every scar is a night someone did not die. The hall keeps count.'],
+  titled:[4,'A name earned','A title is not given in the Marches. The dead give it to you.']};
+const LHINT={first:'Survive a night',blood:'Survive a blood moon',land:'Reclaim a land',camp:'Rescue a survivor camp',gravelord:'Slay the Gravelord',rotmother:'Slay the Rotmother',howler:'Slay the Howler',warden:'Slay the Bone Warden',titan:'Slay the Siege Titan',king:'Crown a king',fort:'Take a dead stronghold',city:'Burn the Plague City',siege:'Fight the Great Siege',march1:'Begin a Long March',elite:'Win a battle on the lord\'s road',cursed:'Take a cursed relic',barrow:'Win the Long March',hall:'A hero joins the Hall',lv5:'A Hall hero reaches level 5',scar:'A Hall hero is scarred',titled:'A Hall hero earns a title'};
+const chapterOf=i=>Object.keys(LORE).filter(k=>LORE[k][0]===i);
+function lore(id){
+  if(!LORE[id]||S.lore[id])return;S.lore[id]=dayNo();dirty=1;
+  pop('Lore found: '+LORE[id][1],'A page for the lore book in the War room.','deed');
+  const ch=LORE[id][0];
+  if(!S.chap[ch]&&chapterOf(ch).every(k=>S.lore[k])){S.chap[ch]=1;
+    setTimeout(()=>{ban('Chapter '+CHAPTERS[ch][0]+' complete','“'+CHAPTERS[ch][1]+'”. '+CHAPTERS[ch][2],'info');sfxS('fanfare');},1200);
+    if(Object.keys(S.chap).length===CHAPTERS.length)giveCos('title','scholar');}
+}
+const chap=i=>!!S.chap[i];
+
+/* ---------- 3. the Last Bastion: your home fortress, built up between games ---------- */
+const BAS={
+  hall:['Great Hall','Take more heroes from the Hall to war, and they are tougher.',['Take 2 heroes, +5% hero health','+10% hero health','Take 3 heroes, +15% hero health']],
+  granary:['Granary','Start every game with more food.',['+60 food','+120 food','+200 food']],
+  yard:['Timber yard','Start every game with more wood and stone.',['+50 wood and stone','+100 wood and stone','+160 wood and stone']],
+  barracks:['Barracks','More soldiers at the start of every game.',['+1 swordsman','+1 archer as well','+1 knight as well']],
+  forge:['War forge','Your side hits harder in every game.',['+4% harm','+8% harm','+12% harm']],
+  chapel:['Chapel of Ash','Your people take less harm in every game.',['-4% harm taken','-8% harm taken','-12% harm taken']],
+  vault:['Relic vault','Better relic drafts.',['One reroll in every draft','Four relics to choose from','Start every game with a common relic']],
+  table:['War table','The Long March goes easier.',['A free boon at the start of every march','One boon reroll after every battle','March battles start with 150 more of everything']]};
+const BCOST=[[100,0],[250,1],[500,3]];
+const bl=k=>S.bas[k]||0;
+const slots=()=>bl('hall')>=3?3:bl('hall')>=1?2:1;
+function upgrade(k){
+  const L=bl(k);if(L>=3)return;const [st,sh]=BCOST[L];
+  if(S.stone<st||S.shards<sh)return;
+  S.stone-=st;S.shards-=sh;S.bas[k]=L+1;dirty=1;put();sfxS('rank');
+  ban(BAS[k][0]+' raised to level '+(L+1),BAS[k][2][L],'info');
+  if(Object.keys(BAS).every(b=>bl(b)>=3))giveCos('title','bastion');
+}
+
+/* ---------- 8. relics: drafted one of three, common, rare or cursed ---------- */
+const RELIC={
+  whet:['c','Whetstone','Your side hits 10% harder.',{dealt:.1}],
+  oak:['c','Oak shields','Your people take 10% less harm.',{taken:-.1}],
+  mortar:['c','Ash mortar','New buildings are 15% stronger.',{bhp:.15}],
+  seed:['c','Seed grain','A little food comes in all the time.',{food:.5}],
+  axe:['c',"Woodsman's axe",'A little wood comes in all the time.',{wood:.5}],
+  dice:['c','Bone dice','Every kill brings back a little wood.',{plw:1}],
+  flask:['c',"Pilgrim's flask",'Your wounded slowly heal, wherever they are.',{regen:.6}],
+  saint:['r',"Saint's finger",'The dead have 15% less health.',{zhp:-.15}],
+  chest:['r','War chest','300 wood, stone and food now, and at the start of every march battle.',{chest:300}],
+  bell:['r',"Saint's bell",'Towers and engines hit 20% harder.',{base:'bell'}],
+  mill:['r','Blessed millstone','Farms give 25% more food.',{base:'millstone'}],
+  hammer:['r',"Master smith's hammer",'Gear costs a fifth less.',{base:'hammer'}],
+  lion:['r','Lionheart','Your heroes take 30% less harm.',{hero:-.3}],
+  reliq:['r','Holy reliquary','Holy Fire returns a third sooner.',{base:'reliquary'}],
+  hunger:['x','The Hungering Blade','Your side hits 35% harder. Your food slowly rots away.',{dealt:.35,food:-1.2}],
+  thorns:['x','Crown of thorns','Your people take 30% less harm. Your buildings are 25% weaker.',{taken:-.3,bhp:-.25}],
+  grave:['x','Gravebound bell','Every kill brings back wood and stone. The dead have 25% more health.',{plw:2,pls:2,zhp:.25}],
+  mirror:['x','Black mirror','Draft another relic at once. The dead hit 20% harder.',{zdmg:.2,extra:1}],
+  rot:['x','Rotting crown','Lords of the dead have half their health. One in four dead comes running.',{lordhp:-.5,run:.25}]};
+const RAR={c:['Common','#c8c0a8'],r:['Rare','#5aa0ff'],x:['Cursed','#c04ad8']};
+const owned=()=>(G&&G.omr)||[];
+
+/* ---------- the Long March's boons ---------- */
+const BOON={
+  steel:['Sharpened steel','Your side hits 15% harder.',{perk:'arms'}],
+  will:['Iron will','Your soldiers take 15% less harm.',{perk:'will'}],
+  walls:['Hardened walls','Walls, gates and towers take 20% less harm.',{perk:'walls'}],
+  masons:['Stonemasons','Buildings mend by 30% with every wave.',{perk:'masons'}],
+  plenty:['Bountiful land','Wave rewards are 30% bigger.',{perk:'plenty'}],
+  levy:['The levy','Three more swordsmen at the start of every battle.',{units:['sword','sword','sword']}],
+  bows:['Longbowmen','Two more archers at the start of every battle.',{units:['archer','archer']}],
+  riders:['Outriders','A knight rides with you into every battle.',{units:['knight']}],
+  stores:['Full wagons','Every battle starts with 150 more wood, stone and food.',{res:150}],
+  hands:['Many hands','Two more villagers at the start of every battle.',{units:['villager','villager']}],
+  vets:['Hardened men','Your starting soldiers are veterans.',{vets:1}],
+  priest:['Field chaplain','A priest marches with you into every battle.',{units:['priest']}]};
+
+/* ---------- all the bonuses at once, worked out again only when something changes ---------- */
+let fxG=null,fxV=-1,fxC=null,fxVer=0;
+const bump=()=>{fxVer++;};
+function fx(){
+  if(fxG===G&&fxV===fxVer&&fxC)return fxC;
+  const F={dealt:.04*bl('forge'),taken:-.04*bl('chapel'),bhp:chap(2)?.1:0,food:0,wood:0,plw:0,pls:0,regen:0,zhp:0,zdmg:0,hero:0,lordhp:0,run:0,lord:chap(1)?.1:0};
+  for(const id of owned()){const e=RELIC[id]&&RELIC[id][3];if(!e)continue;for(const k in e)if(typeof e[k]==='number'&&k in F)F[k]+=e[k];}
+  fxG=G;fxV=fxVer;fxC=F;return F;
+}
+const wallish=b=>BT[b.type]&&(BT[b.type].wall||BT[b.type].range||b.type==='keep');
+
+/* ---------- 2. the Hall of Heroes ---------- */
+const HALLMAX=12;
+const hLv=k=>1+[3,7,12,18,26,35,45,60,80].filter(t=>(k||0)>=t).length;
+function titlesOf(h){const t=[];
+  if(h.kills>=300)t.push('the Ashen');else if(h.kills>=100)t.push('Gravedigger');
+  if(h.games>=5)t.push('the Unbroken');if(h.scars>=2)t.push('the Scarred');if(h.lords>=1)t.push('Lordslayer');return t;}
+const hallName=h=>h.name+(titlesOf(h)[0]?', '+titlesOf(h)[0]:'');
+const hallOf=id=>S.hall.find(h=>h.id===id);
+function heroUnit(h){const u=ids.get(h.id);return u&&G.units.includes(u)?u:null;}
+// a hero earns a place in the Hall at level 3, and their record keeps growing while they live
+function hallSync(final){
+  if(!G||!G.heroes)return;
+  for(const h of G.heroes){
+    const u=heroUnit(h),rec=h.hall?hallOf(h.hall):null;
+    if(rec){if(u){const was=hLv(rec.kills),wasT=titlesOf(rec).length;rec.kills=Math.max(rec.kills,u.kills||0);
+        if(hLv(rec.kills)>was){note('herolv',hLv(rec.kills)-was);if(hLv(rec.kills)>=5)lore('lv5');}
+        if(titlesOf(rec).length>wasT){lore('titled');pop(rec.name+' is now '+titlesOf(rec).slice(-1)[0],'A title earned in the Hall of Heroes.','hero');}}
+      if(final&&!h.counted){h.counted=1;rec.games=(rec.games||0)+1;}dirty=1;continue;}
+    if(h.dead||!u)continue;
+    const L=hLv(u.kills);
+    if(L>h.seenL){if(h.seenL)note('herolv',L-h.seenL);h.seenL=L;}else if(!h.seenL)h.seenL=L;
+    if(L<3)continue;
+    const nr={id:'h'+Date.now().toString(36)+(Math.random()*1e4|0),name:h.name,type:u.type,el:u.el||null,rec:h.rec||null,kills:u.kills||0,games:final?1:0,scars:0,lords:0,since:dayNo()};
+    if(S.hall.filter(x=>!x.gone).length>=HALLMAX){const low=S.hall.filter(x=>!x.gone).sort((a,b)=>a.kills-b.kills)[0];if(low.kills>=nr.kills)continue;low.gone=1;S.take=S.take.filter(t=>t!==low.id);}
+    S.hall.push(nr);h.hall=nr.id;if(final)h.counted=1;dirty=1;lore('hall');
+    pop(h.name+' joins the Hall of Heroes','Take them to war again from the War room.','hero');
+  }
+}
+// a hero from the Hall who falls is carried home with a scar; three scars and they hang up their sword
+function hallFell(h){
+  const rec=hallOf(h.hall);if(!rec||h.scarred)return;h.scarred=1;rec.scars=(rec.scars||0)+1;dirty=1;lore('scar');
+  if(rec.scars>=3){rec.gone=1;rec.retired=dayNo();S.take=S.take.filter(t=>t!==rec.id);
+    setTimeout(()=>ban(rec.name+' retires','Three scars. Their name stays over the hearth in the Hall.','blood'),2600);}
+  else setTimeout(()=>ban(rec.name+' is carried from the field','They will live, with a scar to show for it ('+rec.scars+' of 3).','warn'),2600);
+  if(G.om&&G.om.march)G.om.lost=(G.om.lost||[]).concat(rec.id);
+}
+function bringHeroes(list){
+  const k=theKeep();if(!k)return;const c=centre(k);let i=0;
+  for(const id of list){const rec=hallOf(id);if(!rec||rec.gone)continue;
+    const x=c.x-1.5+i*1.5,y=c.y+2.6;let u;
+    if(rec.rec&&typeof HIRE==='object'&&HIRE.ROSTER[rec.rec]&&!(G.heroes||[]).some(h=>h.rec===rec.rec))u=HIRE.spawnHero(rec.rec,x,y,true);
+    else{u=addUnit(rec.type,x,y,rec.el||undefined);u.hero=1;(G.heroes||(G.heroes=[])).push({id:u.id,name:rec.name,type:rec.type,lv:1});}
+    if(!u)continue;
+    const h=G.heroes.find(h=>h.id===u.id);h.name=rec.name;h.hall=rec.id;
+    u.kills=Math.min(rec.kills,80);const boost=1+.05*Math.min(3,bl('hall'))+(chap(4)?.1:0);
+    u.max=Math.round(maxHp(u.type,u)*(rec.rec?1.5:1)*(1+.1*(hLv(u.kills)-1))*boost);u.hp=u.max;i++;}
+  if(i)setTimeout(()=>ban(i>1?'Heroes from the Hall ride with you':'A hero from the Hall rides with you',list.map(id=>hallOf(id)).filter(r=>r&&!r.gone).map(r=>r.name).join(' and '),'info'),900);
+}
+
+/* ---------- 1. the Long March: a run of short battles across the Marches ---------- */
+const NODE={battle:['Battle','Hold for a few waves.'],elite:['Lord\'s road','A lord of the dead leads the last wave. Win a relic.'],
+  shrine:['Shrine','No fight. Draft a relic.'],camp:['Camp','Rest: heal a hero, stock up, or cast off a curse.'],barrow:['The Black Barrow','The last battle. Two lords.']};
+const ROWS=8,WAVES=[3,3,4,4,5,5,6],LANDS=[null,null,'hills','hills','marsh','marsh',null,null];
+const PLACES=['Ashford Bridge','The Gallows Road','Highmoor','Cairn Hill','The Drowned Fen','Reedmere','The Frozen Pass','The Black Barrow'];
+function newRun(diff){
+  const seed=(Math.random()*4294967295)>>>0,r=mul(seed),rows=[];
+  for(let i=0;i<ROWS;i++){
+    if(i===ROWS-1){rows.push(['barrow']);continue;}
+    if(i===0){rows.push(['battle','battle']);continue;}
+    const n=2+(r()<.6?1:0),row=[];
+    for(let j=0;j<n;j++){const x=r();row.push(x<.45?'battle':x<.65?'elite':x<.83?'shrine':'camp');}
+    if(!row.includes('battle')&&!row.includes('elite'))row[0]='battle';
+    rows.push(row);}
+  return{seed,diff,rows,at:-1,pick:[],boons:{},relics:[],lost:[],take:S.take.filter(id=>{const h=hallOf(id);return h&&!h.gone;}).slice(0,slots()),
+    supply:0,rerolls:0,started:dayNo(),wins:0};
+}
+const run=()=>S.march;
+const nodeAt=(R,i)=>R.rows[i][R.pick[i]];
+function nextChoices(R){const i=R.at+1;return i<ROWS?R.rows[i].map((t,j)=>({t,j,i})):[];}
+function startRun(){
+  const R=newRun(chosen);S.march=R;S.mruns=(S.mruns||0)+1;dirty=1;
+  if(bl('table')>=1)R.freeBoon=1;
+  if(chap(3)){const c=draftPool(1,['c'],[])[0];if(c)R.relics.push(c);}
+  put();lore('march1');titlePanel('march');
+}
+function chooseNode(i,j){
+  const R=run();if(!R||i!==R.at+1)return;R.pick[i]=j;dirty=1;put();
+  const t=R.rows[i][j];
+  if(t==='shrine'){R.at=i;put();draft({road:1,after:()=>titlePanel('march'),title:'A wayside shrine',text:'Candles still burn before the saint. Something has been left here for you.'});return;}
+  if(t==='camp'){R.at=i;put();campCard();return;}
+  startBattle(i,t);
+}
+let MPEND=null;
+function startBattle(i,t){
+  const R=run();MPEND={row:i,type:t};
+  pickMode('horde');pickDiff(R.diff);fresh=true;$('tpanel').hidden=true;leaveTitle();$('bStart').onclick();
+}
+const target=(row,type)=>type==='barrow'?8:WAVES[row]+(type==='elite'?1:0);
+// start-of-battle army: the run's boons, its relics and the heroes it brought
+function marchSetup(P){
+  const R=run();if(!R)return;
+  G.om=Object.assign(G.om||{},{march:1,row:P.row,type:P.type,need:target(P.row,P.type),place:PLACES[P.row]});
+  G.guide=-1;G.intro=0;G.clock=Math.min(G.clock,70);
+  G.lt={bias:LANDS[P.row],north:P.row>=6?1:3};
+  const k=theKeep(),c=k?centre(k):{x:MID,y:MID};let n=0;
+  const add=(t,vet)=>{const u=addUnit(t,c.x-3+(n%6),c.y+3.2+(n/6|0));n++;if(vet&&t!=='villager'){u.kills=3;u.hp=u.max=maxHp(t,u);}if(t==='villager')gatherNearest(u,n%2?1:2);return u;};
+  for(const [id,v] of Object.entries(R.boons)){const b=BOON[id];if(!b)continue;const e=b[2];
+    if(e.perk)(G.perks||(G.perks={}))[e.perk]=(G.perks[e.perk]||0)+v;
+    if(e.units)for(let s=0;s<v;s++)for(const t of e.units)add(t);
+    if(e.res){G.w+=e.res*v;G.s+=e.res*v;G.f+=e.res*v;}}
+  if(R.boons.vets)for(const u of G.units)if(u.type!=='villager'&&!u.kills){u.kills=3;u.hp=u.max=maxHp(u.type,u);}
+  if(R.supply){G.w+=R.supply;G.s+=R.supply;G.f+=R.supply;R.supply=0;}
+  if(bl('table')>=3){G.w+=150;G.s+=150;G.f+=150;}
+  G.omr=(G.omr||[]).concat(R.relics.filter(id=>RELIC[id]&&!(G.omr||[]).includes(id)));
+  setTimeout(()=>marchBrief(),400);
+}
+function marchBrief(){
+  const R=run(),O=G.om,nd=NODE[O.type];
+  card('The Long March · stop '+(O.row+1)+' of '+ROWS,O.place,nd[0]+'. '+(O.type==='barrow'?'Hold eight waves. Lords lead the fourth and the eighth.':'Hold '+O.need+' waves'+(O.type==='elite'?', the last one led by a lord of the dead.':'.')),
+    boonLine(R),[['March on',()=>{paused=false;$('bPause').textContent='Pause';sfxS('horn');},'main']]);
+}
+const boonLine=R=>{const b=Object.entries(R.boons).map(([id,v])=>BOON[id][0]+(v>1?' x'+v:'')),r=R.relics.map(id=>RELIC[id][1]);
+  return (b.length?'Boons: '+b.join(', ')+'. ':'')+(r.length?'Relics: '+r.join(', ')+'.':'')+(R.take.length?' Heroes: '+R.take.map(id=>hallOf(id)).filter(Boolean).map(h=>h.name).join(', ')+'.':'');};
+function battleWon(){
+  const R=run(),O=G.om;if(!R||O.done)return;O.done=1;
+  paused=true;sfxS('fanfare');
+  R.at=O.row;R.wins=(R.wins||0)+1;dirty=1;
+  const st=40+O.row*10;S.stone+=st;note('march');if(O.type==='elite'){S.shards+=1;lore('elite');}
+  hallSync(true);
+  const last=O.type==='barrow';
+  if(last){marchDone(true);return;}
+  put();
+  const offerBoon=()=>boonPick(R,()=>{if(O.type==='elite')draft({road:1,after:leave,title:'The lord\'s hoard',text:'Among the bones of the lord lies a relic of the old kingdom.'});else leave();});
+  card('Stop '+(O.row+1)+' of '+ROWS+' · '+O.place,'Battle won','The dead are broken here. The column rests, counts its wounded, and looks to the road. +'+st+' stone'+(O.type==='elite'?', +1 relic shard':'')+'.',
+    '',[['Choose a boon',offerBoon,'main']]);
+}
+function leave(){
+  const R=run();try{localStorage.removeItem(MSAVE);}catch(e){}
+  G.over='won';fresh=true;paused=true;$('menu').hidden=true;
+  show('Ashen Marches','','Start',true);$('how').hidden=true;showTitle();titlePanel('march');
+  if(R)put();
+}
+function marchDone(won){
+  const R=run();if(!R)return;
+  const reached=R.at+1;S.mbest=Math.max(S.mbest||0,won?ROWS:reached);
+  if(won){S.mwins=(S.mwins||0)+1;S.stone+=300;S.shards+=3;addRen(400);addXp(1500);lore('barrow');giveCos('title','marcher');}
+  S.march=null;dirty=1;put();
+  if(won)card('The Black Barrow','The march is won','The barrow of the first king burns, and the road behind you is quiet. Songs will be sung about this column. +300 stone, +3 relic shards, +400 renown, +1500 Ash Road.','',
+    [['Back to the war room',leave,'main']]);
+}
+// a battle is lost when the keep falls: the run ends for good, but what was earned on the road stays earned
+function marchLost(){
+  const R=run();if(!R)return null;const reached=R.at+1;
+  S.mbest=Math.max(S.mbest||0,reached);S.march=null;dirty=1;put();
+  return 'The Long March ends at '+PLACES[Math.min(ROWS-1,reached)]+' (stop '+(reached+1)+' of '+ROWS+'). Stone, shards and Ash Road steps earned on the way are yours to keep.';
+}
+function boonPick(R,then){
+  const r=Math.random,ids=Object.keys(BOON),roll=()=>ids.slice().sort(()=>r()-.5).slice(0,3);let opts=roll(),rerolls=bl('table')>=2?1:0;
+  const showIt=()=>card('The Long March','Choose a boon','Boons last for the whole march, and stack.',
+    '',opts.map(id=>[BOON[id][0]+(R.boons[id]?' (x'+(R.boons[id]+1)+')':''),()=>{R.boons[id]=(R.boons[id]||0)+1;dirty=1;put();then();},'',BOON[id][1]]).concat(rerolls?[['Reroll ('+rerolls+' left)',()=>{rerolls--;opts=roll();showIt();},'ghost']]:[]));
+  showIt();
+}
+function campCard(){
+  const R=run(),lost=(R.lost||[]).filter(id=>{const h=hallOf(id);return h&&!h.gone;}),curse=R.relics.filter(id=>RELIC[id][0]==='x');
+  const opts=[];
+  if(lost.length)opts.push(['Tend the wounded',()=>{R.lost=R.lost.filter(id=>id!==lost[0]);done();},'',hallOf(lost[0]).name+' can fight again on this march.']);
+  opts.push(['Stock the wagons',()=>{R.supply=(R.supply||0)+250;done();},'','The next battle starts with 250 more wood, stone and food.']);
+  if(curse.length)opts.push(['Cast off a curse',()=>{R.relics=R.relics.filter(id=>id!==curse[0]);done();},'','Throw the '+RELIC[curse[0]][1]+' into the fire.']);
+  opts.push(['Drill the men',()=>{R.boons.vets=(R.boons.vets||0)+1;done();},'',BOON.vets[1]]);
+  function done(){dirty=1;put();titlePanel('march');}
+  card('Stop '+(R.at+1)+' of '+ROWS,'A camp on the road','Fires, hot food and a night without the dead at the gate. Spend it well.','',opts);
+}
+
+/* ---------- relic drafts ---------- */
+function draftPool(n,rar,held){
+  const have=new Set(held||owned());
+  const out=[];let guard=0;
+  while(out.length<n&&guard++<200){
+    const x=Math.random(),want=rar?rar[Math.random()*rar.length|0]:x<.15?'x':x<.45?'r':'c';
+    const pool=Object.keys(RELIC).filter(k=>RELIC[k][0]===want&&!have.has(k)&&!out.includes(k));
+    if(pool.length)out.push(pool[Math.random()*pool.length|0]);}
+  return out;
+}
+function applyRelicNow(id,quiet){
+  const e=RELIC[id][3];
+  if(e.base&&G){if(!(G.relics||(G.relics=[])).includes(e.base))G.relics.push(e.base);}
+  if(e.chest&&G&&!quiet){G.w+=e.chest;G.s+=e.chest;G.f+=e.chest;}
+  bump();
+}
+function takeRelic(id,road){
+  const R=run();
+  if(road){if(R&&!R.relics.includes(id))R.relics.push(id);}
+  else if(G&&!G.over){(G.omr||(G.omr=[])).push(id);applyRelicNow(id,false);if(G.om&&G.om.march&&R&&!R.relics.includes(id))R.relics.push(id);}
+  note('relic');if(RELIC[id][0]==='x')lore('cursed');dirty=1;put();
+}
+function draft(o){
+  const held=()=>o.road?(run()?run().relics:[]):owned();
+  const n=bl('vault')>=2?4:3;let opts=draftPool(n,null,held()),rerolls=bl('vault')>=1?1:0;
+  const showIt=()=>card('Relic draft',o.title||'Choose a relic',o.text||'','',
+    opts.map(id=>{const R=RELIC[id];return[R[1],()=>{takeRelic(id,o.road);if(R[3].extra)setTimeout(()=>draft({road:o.road,after:o.after,title:'The black mirror',text:'Another relic, for a price already paid.'}),60);else o.after&&o.after();},'relic r-'+R[0],R[2],RAR[R[0]][0]];})
+      .concat(rerolls?[['Reroll ('+rerolls+' left)',()=>{rerolls--;opts=draftPool(n,null,held());showIt();},'ghost']]:[])
+      .concat([['Leave them. Take 1 relic shard',()=>{S.shards+=1;dirty=1;put();o.after&&o.after();},'ghost']]),true);
+  if(!opts.length){S.shards+=1;o.after&&o.after();return;}
+  showIt();
+}
+
+/* ---------- one card for briefings, boons, drafts and camps ---------- */
+const cardEl=mk('div','veil');cardEl.id='omCard';cardEl.hidden=true;
+cardEl.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-labelledby="omH"><p class="kick"></p><h1 id="omH"></h1><p class="txt"></p><p class="sub"></p><div class="opts"></div></div>';
+document.body.append(cardEl);
+let cardPaused=false;
+function card(kick,title,text,sub,opts,grid){
+  if(cardEl.hidden)cardPaused=paused;paused=true;
+  const host=titleOn?$('title'):document.body;if(cardEl.parentElement!==host)host.append(cardEl);cardEl.inert=false;
+  cardEl.querySelector('.kick').textContent=kick;cardEl.querySelector('h1').textContent=title;
+  cardEl.querySelector('.txt').textContent=text||'';cardEl.querySelector('.txt').hidden=!text;
+  cardEl.querySelector('.sub').textContent=sub||'';cardEl.querySelector('.sub').hidden=!sub;
+  const box=cardEl.querySelector('.opts');box.replaceChildren();box.className='opts'+(grid||opts.some(o=>o[3])?' grid':'');
+  for(const [label,fn,cls,desc,tag] of opts){
+    const b=btn('<b>'+esc(label)+'</b>'+(tag?'<em>'+esc(tag)+'</em>':'')+(desc?'<span>'+esc(desc)+'</span>':''),()=>{cardEl.hidden=true;paused=cardPaused;fn();},cls||'');
+    box.append(b);}
+  cardEl.hidden=false;const f=box.querySelector('button:not(.ghost)')||box.querySelector('button');f&&f.focus({preventScroll:true});
+}
+cardEl.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();}});
+// a lord slain in any game is a chance at a relic
+let draftDue=0;
+function draftTick(){
+  if(!draftDue||!G||G.over||titleOn||!cardEl.hidden||!$('veil').hidden||($('event')&&!$('event').hidden)||G.pendingEvent)return;
+  draftDue--;draft({title:'Spoils of the lord',text:'The lord of the dead is ash. Among its bones, something of the old kingdom still shines.',after:()=>{}});
+}
+
+/* ---------- wrapping the game's own functions ---------- */
+const MSAVE='ashen-save-march';
+const _ng=newGame;
+newGame=function(){
+  const P=MPEND;MPEND=null;
+  _ng.apply(this,arguments);
+  try{
+    G.om={};G.omr=[];
+    // the Bastion and the lore book help every game
+    G.f+=[0,60,120,200][bl('granary')]+(chap(0)?50:0);G.w+=[0,50,100,160][bl('yard')]+(chap(0)?50:0);G.s+=[0,50,100,160][bl('yard')];
+    const k=theKeep(),c=k?centre(k):{x:MID,y:MID};
+    if(bl('barracks')>=1)addUnit('sword',c.x+2.5,c.y+2.5);if(bl('barracks')>=2)addUnit('archer',c.x+3.5,c.y+2.5);if(bl('barracks')>=3)addUnit('knight',c.x+3,c.y+3.5);
+    if(bl('vault')>=3&&!P){const c=draftPool(1,['c'],[])[0];if(c)G.omr.push(c);}
+    if(P){marchSetup(P);bringHeroes(run().take.filter(id=>!(run().lost||[]).includes(id)));}
+    else bringHeroes(S.take.slice(0,slots()));
+    for(const id of G.omr)applyRelicNow(id,false);
+    G.oms=baseline();bump();
+  }catch(e){console.error(e);}
+};
+// the march keeps its own save, never over your other games
+const _save=save;
+save=function(){
+  if(G&&G.om&&G.om.march){if(!G.time)return;try{if(G.over)localStorage.removeItem(MSAVE);else localStorage.setItem(MSAVE,JSON.stringify({G,cam}));}catch(e){}return;}
+  _save();
+};
+const marchSave=()=>{const k=LS.get(MSAVE,null);return k&&k.G&&!k.G.over&&k.G.time>0&&k.G.om&&k.G.om.march?k:null;};
+const KEEPK=['ashen-save','ashen-save-horde','ashen-horde','ashen-best','ashen-score','ashen-last','ashen-fastest'].flatMap(k=>[k,k+'-slot2',k+'-slot3']);
+const _resumable=resumable;
+resumable=function(){
+  let out=_resumable();
+  if(G&&G.om&&G.om.march){out=out.filter(r=>!r.live);for(const m of ['campaign','horde'])if(!out.some(r=>r.m===m)){const k=saved(m);if(k)out.push({m,live:false,n:k.G.night||0,d:k.G.diff});}}
+  return out;
+};
+const liveMarch=()=>!!G&&!fresh&&!G.over&&G.time>0&&$('bStart').textContent==='Continue'&&!!(G.om&&G.om.march);
+function resumeMarch(){
+  if(liveMarch()){leaveTitle();$('bStart').onclick();return;}
+  const k=marchSave();if(!k)return;
+  save();restore(k);pickMode('horde');pickDiff(G.diff);sel=[];place=null;ghost=null;fresh=false;
+  leaveTitle();$('veil').hidden=true;paused=false;$('bPause').textContent='Pause';uiT=0;bump();
+}
+// the keep falls
+const _end=end;
+end=function(won){
+  const g=G,march=!!(g&&g.om&&g.om.march);let kept=null,why=null;
+  if(march)try{kept=KEEPK.map(k=>[k,localStorage.getItem(k)]);}catch(e){}
+  try{settle(won);}catch(e){console.error(e);}
+  _end(won);
+  if(kept)try{for(const [k,v] of kept)v==null?localStorage.removeItem(k):localStorage.setItem(k,v);localStorage.removeItem(MSAVE);}catch(e){}
+  if(march&&!won)why=marchLost();
+  setTimeout(()=>{try{nearMiss(g,why);}catch(e){console.error(e);}},250);
+};
+const _victory=victory;
+victory=function(){_victory();try{settle(true);}catch(e){}};
+// put a game's record into the Hall, the contracts and the Bastion's stone
+function settle(won){
+  if(!G||G.omSettled)return;G.omSettled=1;tally();hallSync(true);
+  const ld=landCount(),st=Math.round((endless()?(G.paid||0)*3:G.night*4)+ld*6+(G.bosses||0)*15+G.kills/25+(won?150:0));
+  S.stone+=st;G.omStone=st;dirty=1;put();
+}
+// tally what changed since the last look: kills, nights, waves, lands, lords and buildings
+const baseline=()=>({k:G.kills||0,n:endless()?0:Math.max(0,G.night-(G.isNight?1:0)),w:G.paid||0,l:landCount(),b:G.bosses||0,bd:G.blds.filter(b=>!neutral(b)&&b.done).length,dawn:G.night});
+function tally(){
+  const o=G.oms||(G.oms=baseline()),F=fx();
+  for(const z of G.zom)if(z.kind==='boss'&&!z.omL&&z.hp>0){z.omL=1;const m=1+F.zhp+F.lordhp;if(m!==1)z.hp=z.max=Math.max(1,Math.round(z.max*m));}
+  const k=G.kills-o.k;if(k>0){note('kill',k);if(F.plw)G.w+=k*F.plw;if(F.pls)G.s+=k*F.pls;}o.k=G.kills;
+  const nights=endless()?0:Math.max(0,G.night-(G.isNight?1:0));if(nights>o.n){note('night',nights-o.n);o.n=nights;}
+  if(endless()&&(G.paid||0)>o.w){note('wave',G.paid-o.w);o.w=G.paid;}
+  const l=landCount();if(l>o.l){note('land',l-o.l);o.l=l;}
+  const b=G.bosses||0;if(b>o.b){note('boss',b-o.b);o.b=b;}
+  const bd=G.blds.filter(b=>!neutral(b)&&b.done).length;if(bd>o.bd){if(G.time>5)note('build',bd-o.bd);o.bd=bd;}
+  // lore found in play
+  if(nights>=1)lore('first');if(nights>=4)lore('blood');if(l>=1)lore('land');if((G.camps||[]).length&&G.blds.some(b=>b.type==='stranded'&&!neutral(b)))lore('camp');
+  try{if(theKing())lore('king');}catch(e){}if((G.taken||0)>=1)lore('fort');if(G.won)lore('city');
+  for(const h of G.heroes||[])if(h.dead&&h.hall&&!h.scarred)hallFell(h);
+}
+const _hurt=hurt;
+hurt=function(t,dmg){
+  if(G&&!G.over){const F=fx();
+    if(t.kind){let m=1+F.dealt;const k=zKey(t);if(k&&tierOf(k)>=3)m+=MASTERY;if(t.kind==='boss')m+=F.lord;dmg*=m;}
+    else if(UT[t.type]){dmg*=Math.max(.2,1+F.taken+F.zdmg+(t.hero&&F.hero?F.hero:0));}
+    else if(BT[t.type]&&!neutral(t))dmg*=1+F.zdmg;}
+  return _hurt(t,dmg);
+};
+const _addZom=addZom;
+addZom=function(kind,x,y){
+  const F=G&&G.time?fx():null;
+  if(F&&F.run&&kind==='walker'&&Math.random()<F.run)kind='runner';
+  const z=_addZom(kind,x,y);
+  if(F&&z&&kind!=='boss'&&F.zhp){z.hp=z.max=Math.max(1,Math.round(z.max*(1+F.zhp)));}
+  return z;
+};
+const _addBld=addBld;
+addBld=function(type,x,y,done){
+  const b=_addBld(type,x,y,done);if(!b||!G||!G.time||neutral(b))return b;
+  const F=fx();let m=1+F.bhp;if(F.bhp&&!wallish(b))m=1+Math.min(F.bhp,(owned().includes('thorns')?-.25:0)+(owned().includes('mortar')?.15:0));
+  if(m!==1){b.hp*=m;b.max=Math.round(b.max*m);}
+  return b;
+};
+const _top=topple;
+topple=function(e,kind){const r=_top(e,kind);try{if(e&&e.kind&&!e.omc&&G&&!titleOn){e.omc=1;killed(e);}}catch(x){}return r;};
+const _bossSlain=bossSlain;
+bossSlain=function(z){_bossSlain(z);try{if(!z.king){S.shards+=1;dirty=1;if(!(G.om&&G.om.march&&G.om.type!=='elite'&&G.om.type!=='barrow'))draftDue++;}}catch(e){}};
+const _nextWave=nextWave;
+nextWave=function(){
+  _nextWave();
+  const O=G.om;if(!O||!O.march)return;
+  // a lord leads the last wave on the lord's road, and the fourth and the eighth at the barrow
+  if((O.type==='elite'&&G.night===O.need)||(O.type==='barrow'&&(G.night===4||G.night===8))){
+    const nest=G.blds.find(b=>b.type==='nest'&&b.hp>0&&!G.own[b.sec]);
+    if(nest&&!bossAt(G.night))(G.pending||(G.pending=[])).push({nest:nest.id,kind:'boss',btype:BOSS_ORDER[(O.row+G.night)%BOSS_ORDER.length],left:6});
+    ban('A lord leads them','Wave '+G.night+' of '+O.need,'blood');}
+};
+const _waveDone=waveDone;
+waveDone=function(){
+  const was=G.paid||0;_waveDone();
+  const O=G.om;if(O&&O.march&&(G.paid||0)>was){if(G.pendingEvent==='perk')G.pendingEvent=null;   // the march has its own boons
+    if(G.paid>=O.need)setTimeout(()=>{if(G&&G.om===O&&!G.over)battleWon();},1400);
+    else ban('Wave '+G.paid+' of '+O.need+' beaten','Hold on','info');}
+};
+// the clock: tallies, trickles, healing, drafts
+let acc=0,acc2=0;
+const _step=step;
+step=function(dt){
+  _step(dt);
+  if(!G||G.over||titleOn||!G.time)return;
+  const F=fx();
+  if(F.food)G.f=Math.max(0,G.f+F.food*dt);if(F.wood)G.w+=F.wood*dt;
+  if(F.regen&&(acc2+=dt)>=.5){for(const u of G.units)if(u.hp<u.max)u.hp=Math.min(u.max,u.hp+F.regen*acc2);acc2=0;}
+  if((acc+=dt)<1)return;acc=0;
+  try{tally();if(!G.isNight&&G.oms&&G.oms.dawn!==G.night){G.oms.dawn=G.night;hallSync(false);}draftTick();}catch(e){console.error(e);}
+};
+const _restore=restore;restore=function(d){_restore(d);bump();};
+
+/* ---------- the HUD: march progress and the relics you carry ---------- */
+const hud=mk('div','');hud.id='omHud';hud.hidden=true;(document.getElementById('field')||document.body).append(hud);
+let hudKey='';
+function hudTick(){
+  const show_=G&&!titleOn&&!G.over&&(G.om&&G.om.march||owned().length);
+  if(!show_){hud.hidden=true;return;}hud.hidden=false;
+  const O=G.om||{},key=(O.march?O.row+'|'+(G.paid||0):'')+'|'+owned().join();
+  const ph=$('app')&&$('app').classList.contains('phone')&&$('top');hud.classList.toggle('ph',!!ph);
+  const top=ph?Math.round($('top').getBoundingClientRect().bottom-hud.parentElement.getBoundingClientRect().top+48):8;hud.style.top=top+'px';
+  if(key===hudKey)return;hudKey=key;
+  hud.innerHTML=(O.march?'<b>Long March · '+esc(O.place)+'</b><span>Waves '+Math.min(G.paid||0,O.need)+' of '+O.need+'</span><i class="bar"><u style="width:'+pct(G.paid||0,O.need)+'%"></u></i>':'')+
+    (owned().length?'<div class="gems">'+owned().map(id=>'<i class="g-'+RELIC[id][0]+'" title="'+esc(RELIC[id][1]+': '+RELIC[id][2])+'"></i>').join('')+'</div>':'');
+}
+setInterval(()=>{try{hudTick();}catch(e){}},400);
+
+/* ---------- 7. near misses on the end screen, and one more night ---------- */
+function nearMiss(g,why){
+  const lead=$('lead');if(!lead||$('veil').hidden)return;
+  const list=[];const add=(t,have,need)=>{if(need>0&&have<need&&have/need>=.4)list.push({t,have,need,r:have/need});};
+  const hor=g.mode==='horde',reach=hor?(g.paid||0):g.night;
+  let best=0;try{best=hor?(+((JSON.parse(localStorage.getItem('ashen-horde'))||{})[g.diff])||0):(+localStorage.getItem('ashen-best')||0);}catch(e){}
+  if(best>reach){add((hor?'Wave ':'Night ')+best+', your best',reach,best);const o=list[list.length-1];if(o&&o.need===best)o.r+=.3;}
+  if(!hor){const nb=Math.ceil((reach+1)/4)*4;if(nb-reach<=2)add('The next blood moon (night '+nb+')',reach,nb);}
+  for(const [n,t] of [[100,'Gravedigger: 100 dead in a game'],[500,'Ash and bone: 500 dead in a game'],[2000,'Plaguebane: 2,000 dead in a game']])add(t,g.kills,n);
+  conRefresh();for(const c of (S.con.d||[]).concat(S.con.w?[S.con.w]:[]))if(!c.done)add('Contract: '+conText(c),c.have,c.need);
+  roadSeason();if(S.ash.got<STEPS){const r=roadReward(S.ash.got+1);add('Ash Road step '+(S.ash.got+1)+': '+r.label,S.ash.xp-S.ash.got*STEP,STEP);}
+  for(const k in BEAST){const T=tierOf(k);if(T>=1&&T<3)add('Bestiary: master the '+BEAST[k][0].replace(/^The /,''),S.kills[k]||0,BEAST[k][3][T]);}
+  const cheap=Object.keys(BAS).filter(k=>bl(k)<3).map(k=>({k,c:BCOST[bl(k)]})).filter(o=>o.c[1]<=S.shards).sort((a,b)=>a.c[0]-b.c[0])[0];
+  if(cheap)add('Bastion: '+BAS[cheap.k][0]+' level '+(bl(cheap.k)+1),S.stone,cheap.c[0]);
+  list.sort((a,b)=>b.r-a.r);
+  const box=mk('div','omNear');
+  box.innerHTML=(why?'<p class="why">'+esc(why)+'</p>':'')+(g.omStone?'<p class="earn">+'+g.omStone+' stone for the Bastion'+(S.ash.got<STEPS?' · Ash Road step '+S.ash.got+' of '+STEPS:'')+'</p>':'')+
+    (list.length?'<h3>So close</h3>'+list.slice(0,3).map(o=>'<div class="nm"><span>'+esc(o.t)+'</span><b>'+fmt(o.have)+' / '+fmt(o.need)+'</b><i><u style="width:'+pct(o.have,o.need)+'%"></u></i></div>').join(''):'');
+  lead.append(box);
+  // the big button
+  let b=$('bMore');if(!b){b=btn('One more night',()=>{},'');b.id='bMore';$('bStart').before(b);}
+  b.hidden=false;b.innerHTML=g.om&&g.om.march?'Begin a new march<small>The road is waiting</small>':'One more night<small>'+(hor?'Endless horde':'New campaign')+' · '+({easy:'Easy',normal:'Normal',nightmare:'Nightmare'}[g.diff]||'Normal')+'</small>';
+  b.onclick=()=>{b.hidden=true;sfxS('horn');
+    if(g.om&&g.om.march){fresh=true;$('veil').hidden=true;show('Ashen Marches','','Start',true);$('how').hidden=true;showTitle();startRun();return;}
+    pickMode(g.mode||'campaign');pickDiff(g.diff);fresh=true;$('bStart').onclick();};
+  setTimeout(()=>b.focus({preventScroll:true}),100);
+}
+const _bStart=$('bStart').onclick;$('bStart').onclick=function(){const b=$('bMore');if(b)b.hidden=true;return _bStart.apply(this,arguments);};
+const _show=show;show=function(){const b=$('bMore');if(b)b.hidden=true;return _show.apply(this,arguments);};
+
+/* ---------- the Great Siege counts too: kills, wins, Hall heroes and one more night ---------- */
+let sgB=null,sgK=0,sgDone=false;
+setInterval(()=>{try{
+  if(typeof SIEGE!=='object')return;const B=SIEGE.B;
+  if(B!==sgB){sgB=B;sgK=0;sgDone=false;
+    if(B){lore('siege');const hs=S.take.map(hallOf).filter(h=>h&&!h.gone).slice(0,slots());
+      if(hs.length){const bonus=hs.reduce((a,h)=>a+30+10*hLv(h.kills),0);B.renown=(B.renown||0)+bonus;
+        setTimeout(()=>{const t=$('sgToast');if(t){t.textContent=hs.map(h=>h.name).join(' and ')+' ride'+(hs.length>1?'':'s')+' with you: +'+bonus+' renown for the camp.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4500);}},4000);}}}
+  if(!B)return;
+  if(B.kills>sgK){note('siegek',B.kills-sgK);sgK=B.kills;}
+  if(B.over&&!sgDone){sgDone=true;if(B.won){note('siegewin');S.stone+=120;}else S.stone+=Math.round(B.kills/60);dirty=1;put();
+    setTimeout(()=>{const e=$('sgEnd');if(!e||e.hidden)return;let m=e.querySelector('.omSg');if(!m){m=mk('div','omSg');($('sgStats')||e.firstElementChild).after(m);}
+      roadSeason();const r=roadReward(Math.min(STEPS,S.ash.got+1));
+      m.innerHTML='<p>'+(B.won?'+120':'+'+Math.round(B.kills/60))+' stone for the Bastion. Ash Road: step '+S.ash.got+' of '+STEPS+(S.ash.got<STEPS?', next: '+esc(r.label):'')+'.</p>';
+      let mb=e.querySelector('#sgMore');if(!mb&&$('sgAgain')){mb=btn('One more night',()=>$('sgAgain').click(),'');mb.id='sgMore';$('sgAgain').before(mb);}},3000);}
+}catch(e){}},500);
+
+/* ---------- armour tints and the keep's banner and style ---------- */
+const TINTED=['sword','heavy','crusader','knight','guard','t_sword','t_heavy','t_crusader','t_knight','t_guard'];
+const ORIG=new Map();
+function applyTint(){
+  if(typeof ART!=='object'||!ART.CAST)return;const T=COS.tint[S.cos.tint];
+  for(const k of TINTED){const list=ART.CAST[k];if(!list)continue;
+    list.forEach((v,i)=>{const key=k+i;if(!ORIG.has(key))ORIG.set(key,{shield:v.shield,tab:v.tab,capc:v.capc,cloak:v.cloak,penc:v.penc});
+      const o=ORIG.get(key);for(const f in o)v[f]=o[f];
+      if(T&&T[1]){if(o.shield)v.shield=T[1];if(o.tab)v.tab=T[1];if(o.capc)v.capc=T[1];if(o.penc)v.penc=T[1];if(typeof o.cloak==='string')v.cloak=T[2];}});}
+  try{ART.FR&&ART.FR.clear();}catch(e){}
+}
+applyTint();
+// a banner on the keep, in your colours, and the style you have chosen
+function drawKeep(){
+  if(!G||titleOn)return;const k=theKeep();if(!k)return;
+  const bn=COS.banner[S.cos.banner]||COS.banner.plain,style=S.cos.keep;
+  if(S.cos.banner==='plain'&&style==='plain')return;
+  const s=BT.keep.s,z=cam.z,sx=(k.x+s/2-cam.x)*z+W/2,sy=(k.y+s/2-cam.y)*z+H/2;
+  if(sx<-z*4||sx>W+z*4||sy<-z*6||sy>H+z*4)return;
+  cx.setTransform(DPR,0,0,DPR,0,0);const t=performance.now()/1000;
+  const flag=(x,y,h,w)=>{cx.fillStyle='#2a1a0e';cx.fillRect(x-z*.03,y-h,Math.max(1.5,z*.06),h);
+    const wv=Math.sin(t*3+x)*w*.08;cx.fillStyle=bn[1];cx.beginPath();cx.moveTo(x,y-h);cx.lineTo(x+w,y-h+w*.1+wv);cx.lineTo(x+w*.85,y-h+w*.35+wv);cx.lineTo(x+w,y-h+w*.6+wv);cx.lineTo(x,y-h+w*.55);cx.closePath();cx.fill();
+    cx.fillStyle=bn[2];const cxm=x+w*.42,cym=y-h+w*.3+wv*.5,r=w*.13;
+    if(bn[3]==='cross'){cx.fillRect(cxm-r*.3,cym-r,r*.6,r*2);cx.fillRect(cxm-r,cym-r*.3,r*2,r*.6);}
+    else if(bn[3]==='sun'||bn[3]==='skull'){cx.beginPath();cx.arc(cxm,cym,r,0,7);cx.fill();if(bn[3]==='skull'){cx.fillStyle=bn[1];cx.fillRect(cxm-r*.5,cym-r*.2,r*.35,r*.35);cx.fillRect(cxm+r*.15,cym-r*.2,r*.35,r*.35);}}
+    else if(bn[3]==='bar')cx.fillRect(x,cym-r*.4,w*.9,r*.8);
+    else{cx.beginPath();cx.moveTo(cxm-r,cym+r*.6);cx.lineTo(cxm,cym-r);cx.lineTo(cxm+r,cym+r*.6);cx.closePath();cx.fill();}};
+  if(S.cos.banner!=='plain')flag(sx+z*.15,sy-z*1.55,z*1.35,z*.9);
+  if(style==='banners'||style==='gilded'){for(const d of [-1,1]){const x=sx+d*z*1.25,y=sy-z*.55,w=z*.42,h=z*.95;
+      cx.fillStyle=style==='gilded'?'#e8b830':'#2a1a0e';cx.fillRect(x-w/2-z*.04,y-h,w+z*.08,Math.max(1,z*.05));
+      cx.fillStyle=bn[1];cx.beginPath();cx.moveTo(x-w/2,y-h);cx.lineTo(x+w/2,y-h);cx.lineTo(x+w/2,y);cx.lineTo(x,y-w*.35);cx.lineTo(x-w/2,y);cx.closePath();cx.fill();
+      cx.fillStyle=bn[2];cx.fillRect(x-w*.12,y-h*.8,w*.24,h*.45);}}
+  if(style==='gilded'){cx.strokeStyle='#ffd25a';cx.globalAlpha=.55+.2*Math.sin(t*2);cx.lineWidth=Math.max(1,z*.06);cx.strokeRect(sx-z*1.45,sy-z*1.45,z*2.9,z*2.9);cx.globalAlpha=1;}
+  if(style==='braziers'||style==='blackstone'){for(const [dx,dy] of [[-1.55,1.4],[1.55,1.4],[-1.55,-1.2],[1.55,-1.2]]){const x=sx+dx*z,y=sy+dy*z;
+      cx.fillStyle='#2a2420';cx.fillRect(x-z*.14,y-z*.12,z*.28,z*.2);
+      const g=cx.createRadialGradient(x,y-z*.25,0,x,y-z*.25,z*.9);g.addColorStop(0,style==='blackstone'?'#ff4a2a88':'#ffb04a88');g.addColorStop(1,'#ff600000');
+      cx.fillStyle=g;cx.fillRect(x-z,y-z*1.2,z*2,z*2);cx.fillStyle=style==='blackstone'?'#ff5a3a':'#ffc04a';
+      const f=z*(.16+.05*Math.sin(t*9+dx*5));cx.beginPath();cx.moveTo(x-f*.7,y-z*.12);cx.quadraticCurveTo(x,y-z*.12-f*2.4,x+f*.7,y-z*.12);cx.fill();}}
+  if(style==='blackstone'){cx.globalCompositeOperation='multiply';cx.fillStyle='#4a4250';cx.fillRect(sx-z*1.5,sy-z*2.6,z*3,z*4.1);cx.globalCompositeOperation='source-over';}
+}
+const _draw=draw;draw=function(){_draw.apply(this,arguments);try{drawKeep();}catch(e){}};
+
+/* ---------- the title: a Long March button and the War room ---------- */
+const _titleMenu=titleMenu;
+titleMenu=function(focusKey){
+  _titleMenu(focusKey);const menu=$('tmenu');if(!menu)return;
+  const pair=mk('div','tpair ompair'),R=run();conRefresh();roadSeason();
+  const m=btn('The Long March<small>'+(R?'Stop '+(R.at+2)+' of '+ROWS:S.mbest?'Best: stop '+S.mbest+' of '+ROWS:'A run of battles')+'</small>',()=>titlePanel('march'),'hot');m.dataset.key='march';
+  const done=(S.con.d||[]).filter(c=>c.done).length;
+  const w=btn('War room<small>Contracts '+done+'/3 · Road '+S.ash.got+'/'+STEPS+'</small>',()=>titlePanel('war'),'');w.dataset.key='war';
+  if(done<3&&S.seenDay!==dayNo())w.classList.add('omNew');
+  pair.append(m,w);
+  const pc=menu.querySelector('.pcpair');if(pc)pc.after(pair);else{const tp=menu.querySelectorAll('.tpair');menu.insertBefore(pair,tp[tp.length-1]||null);}
+  if(S.cos.title!=='none'){let t=$('omTitle');if(!t){t=mk('p','');t.id='omTitle';menu.before(t);}t.textContent=COS.title[S.cos.title][0];t.hidden=false;}
+  else if($('omTitle'))$('omTitle').hidden=true;
+  if(focusKey==='march'||focusKey==='war')pair.querySelector('[data-key="'+focusKey+'"]').focus({preventScroll:true});
+};
+let warTab='contracts';
+const _titlePanel=titlePanel;
+titlePanel=function(which){
+  if(which!=='march'&&which!=='war')return _titlePanel(which);
+  const body=$('tpBody');$('tpanel').hidden=false;$('tpanel').dataset.which=which;body.replaceChildren();
+  $('tpanel').classList.add('omWide');
+  if(which==='march')marchPanel(body);else warPanel(body);
+  const f=body.querySelector('button.main')||body.querySelector('button');if(f)f.focus({preventScroll:true});else $('tpBack').focus({preventScroll:true});
+};
+const _closePanel=closePanel;
+closePanel=function(){const w=$('tpanel').dataset.which;$('tpanel').classList.remove('omWide');if(w==='march'||w==='war'){$('tpanel').hidden=true;titleMenu(w);return;}_closePanel();};
+$('tpBack').onclick=()=>closePanel();
+
+/* the Long March panel: the road ahead, drawn as a map */
+function marchPanel(body){
+  $('tpHead').textContent='The Long March';const R=run();
+  const cur=mk('div','omCur');
+  cur.innerHTML='<div><b>'+fmt(S.stone)+'</b>stone</div><div><b>'+S.shards+'</b>relic shards</div><div><b>'+(S.mwins||0)+'</b>marches won</div><div><b>'+(S.mbest?S.mbest+' / '+ROWS:'—')+'</b>furthest</div>';
+  body.append(cur);
+  if(!R){
+    body.append(mk('p','omHint','Lead a column across the Marches: eight stops of short battles, shrines and camps, ending at the Black Barrow. Win a battle, choose a boon. Lords guard relics. If the keep falls, the march is over for good, but the stone, shards and Ash Road steps you earned on the road are yours to keep.'));
+    const hs=S.take.map(hallOf).filter(h=>h&&!h.gone).slice(0,slots());
+    body.append(mk('p','omHint',hs.length?'Heroes going with you: '+esc(hs.map(h=>h.name).join(', '))+'. Change them in the War room, under Hall of Heroes.':'No heroes from the Hall are going with you. Heroes who reach level 3 in any game join the Hall.'));
+    body.append(mk('p','omHint','Difficulty: '+({easy:'Easy',normal:'Normal',nightmare:'Nightmare'}[chosen])+' (set it on the title screen).'));
+    const st=mk('div','stack');st.append(btn('Begin the march',startRun,'main'));body.append(st);return;}
+  // the map
+  const map=mk('div','omMap'),W_=ROWS*92,svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg');
+  svg.setAttribute('viewBox','0 0 '+W_+' 210');svg.setAttribute('class','omLines');map.append(svg);
+  const pos=(i,j,n)=>[46+i*92,105+(j-(n-1)/2)*62];
+  const nx=R.at+1;
+  for(let i=0;i<ROWS-1;i++)R.rows[i].forEach((t,j)=>{const a=pos(i,j,R.rows[i].length);
+    R.rows[i+1].forEach((u,k)=>{const b=pos(i+1,k,R.rows[i+1].length),on=(i<=R.at&&R.pick[i]===j&&(i+1<=R.at?R.pick[i+1]===k:i+1===nx)),
+      ln=document.createElementNS(svgNS,'line');ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]);
+      ln.setAttribute('class',on?'on':i<R.at||(i===R.at&&R.pick[i]!==j)?'gone':'');svg.append(ln);});});
+  R.rows.forEach((row,i)=>row.forEach((t,j)=>{const [x,y]=pos(i,j,row.length),past=i<=R.at,mine=past&&R.pick[i]===j,can=i===nx;
+    const b=btn('<i class="ic-'+t+'"></i><span>'+NODE[t][0]+'</span>',()=>{if(can)chooseNode(i,j);},'omNode n-'+t+(mine?' mine':'')+(past&&!mine?' gone':'')+(can?' can':'')+(i>nx?' later':''));
+    b.style.left=(x/W_*100)+'%';b.style.top=(y/210*100)+'%';b.disabled=!can;b.title=NODE[t][0]+': '+NODE[t][1]+(t==='battle'||t==='elite'||t==='barrow'?' Waves: '+target(i,t)+'.':'');
+    b.setAttribute('aria-label',(can?'Go to ':'')+NODE[t][0]+', stop '+(i+1)+(can?'. '+NODE[t][1]:''));map.append(b);}));
+  body.append(mk('p','omHint',nx<ROWS?'<b>Stop '+(nx+1)+' of '+ROWS+': '+esc(PLACES[nx])+'.</b> Pick where the column goes next.':''));
+  const mw=mk('div','omMapW');mw.append(map);body.append(mw);
+  setTimeout(()=>{const c=map.querySelector('.can');if(c)mw.scrollLeft=c.offsetLeft-mw.clientWidth/2;},0);
+  const k=marchSave(),live=liveMarch();
+  const st=mk('div','stack');
+  if(live||k){const g=live?G:k.G;st.append(btn('Continue the battle<small>'+esc(g.om.place)+' · wave '+Math.max(1,g.night||0)+' of '+g.om.need+'</small>',resumeMarch,'main'));}
+  if(R.freeBoon&&!(live||k)){st.append(btn('Claim your free boon<small>From the War table</small>',()=>{R.freeBoon=0;dirty=1;boonPick(R,()=>titlePanel('march'));},''));}
+  body.append(st);
+  body.append(mk('p','omRun',esc(boonLine(R))||'No boons or relics yet.'));
+  const ab=btn('Abandon this march',()=>{if(ab.dataset.arm){S.march=null;dirty=1;put();try{localStorage.removeItem(MSAVE);}catch(e){}titlePanel('march');}else{ab.dataset.arm=1;ab.textContent='Press again to abandon';}},'ghost small');
+  body.append(ab);
+}
+
+/* the War room: contracts, the Ash Road, the Hall of Heroes, the Bastion, the bestiary and lore, and your looks */
+const TABS=[['contracts','Contracts'],['road','Ash Road'],['hall','Hall of Heroes'],['bastion','Bastion'],['beasts','Bestiary'],['lore','Lore'],['looks','Looks']];
+function warPanel(body){
+  $('tpHead').textContent='War room';conRefresh();roadSeason();S.seenDay=dayNo();dirty=1;
+  const cur=mk('div','omCur');
+  cur.innerHTML='<div><b>'+fmt(+LS.get('ashen-renown',0)||0)+'</b>renown</div><div><b>'+fmt(S.stone)+'</b>stone</div><div><b>'+S.shards+'</b>relic shards</div><div><b>'+S.ash.got+' / '+STEPS+'</b>Ash Road</div>';
+  body.append(cur);
+  const tabs=mk('div','omTabs');tabs.setAttribute('role','tablist');
+  for(const [id,label] of TABS){const b=btn(label,()=>{warTab=id;titlePanel('war');body.querySelector('.omTabs [data-t="'+id+'"]')?.focus({preventScroll:true});},warTab===id?'on':'');b.dataset.t=id;b.setAttribute('role','tab');b.setAttribute('aria-selected',warTab===id);tabs.append(b);}
+  body.append(tabs);
+  const pane=mk('div','omPane');body.append(pane);
+  ({contracts:paneContracts,road:paneRoad,hall:paneHall,bastion:paneBastion,beasts:paneBeasts,lore:paneLore,looks:paneLooks})[warTab](pane);
+}
+const PICS=new Map();
+function pic(kind){const key=(REAL?'r':'c')+kind;if(PICS.has(key))return PICS.get(key);let u='';
+  try{const img=REAL&&typeof artPortrait==='function'?artPortrait(kind,0):unitSprite(kind,0,false,0);if(img&&img.toDataURL)u=img.toDataURL();}catch(e){}
+  PICS.set(key,u);return u;}
+const bar=(a,b)=>'<i class="bar"><u style="width:'+pct(a,b)+'%"></u></i>';
+function paneContracts(p){
+  const C=S.con,left=Math.ceil((86400000-(Date.now()-new Date().setHours(0,0,0,0)))/3600000);
+  p.append(mk('p','omHint','Three new contracts every day, and one for the whole week. They count in every way of playing. Rewards are paid the moment you finish.'));
+  const ul=mk('ul','omCons');
+  for(const c of C.d||[])ul.append(mk('li',c.done?'done':'','<div><b>'+esc(conText(c))+'</b><span>'+fmt(c.have)+' / '+fmt(c.need)+' · 60 renown, 25 stone, 150 Ash Road</span>'+bar(c.have,c.need)+'</div>'+(c.done?'<em>Done</em>':'')));
+  p.append(mk('h3','','Today <small>new ones in '+left+'h</small>'));p.append(ul);
+  const w=C.w;if(w){const [t,id]=w.cos;p.append(mk('h3','','This week'));
+    const u2=mk('ul','omCons wk');u2.append(mk('li',w.done?'done':'','<div><b>'+esc(conText(w))+'</b><span>'+fmt(w.have)+' / '+fmt(w.need)+' · 300 renown, 1 relic shard, 600 Ash Road and the '+esc(COS[t][id][0])+' '+COSN[t]+'</span>'+bar(w.have,w.need)+'</div>'+(w.done?'<em>Done</em>':'')));p.append(u2);}
+}
+function paneRoad(p){
+  roadSeason();const into=S.ash.xp-S.ash.got*STEP;
+  p.append(mk('p','omHint','<b>'+esc(seasonName(S.ash.s))+'</b> · '+seasonLeft()+' days left. Everything you do in any mode moves you along the road: kills, nights, waves, lands, lords, battles and contracts. When the season ends the road starts again, and you keep everything you won.'));
+  p.append(mk('div','omRoadNow','<b>Step '+S.ash.got+' of '+STEPS+'</b>'+(S.ash.got<STEPS?'<span>'+into+' / '+STEP+' to step '+(S.ash.got+1)+'</span>'+bar(into,STEP):'<span>The road is walked. Lord of the Ash Road.</span>')));
+  const road=mk('div','omRoad');
+  for(let i=1;i<=STEPS;i++){const r=roadReward(i),got=i<=S.ash.got;
+    road.append(mk('div','st'+(got?' got':'')+(r.cos?' cos k-'+r.cos[0]:'')+(i===S.ash.got+1?' next':''),'<i>'+i+'</i><span>'+esc(r.label)+'</span>'+(r.cos?'<small>'+r.kind+'</small>':'')));}
+  p.append(road);
+  setTimeout(()=>{const n=road.querySelector('.next')||road.querySelector('.st:last-child');if(n)road.scrollLeft=n.offsetLeft-road.clientWidth/2;},0);
+}
+function paneHall(p){
+  const list=S.hall.filter(h=>!h.gone).sort((a,b)=>b.kills-a.kills),gone=S.hall.filter(h=>h.gone&&h.retired);
+  p.append(mk('p','omHint','Heroes who reach level 3 in any game join the Hall, and keep their level, scars and titles. Take '+(slots()>1?'up to '+slots():'one')+' to war: they join any new game, the Long March and the Great Siege'+(slots()<3?' (the Great Hall in the Bastion lets you take more)':'')+'. A Hall hero who falls comes home with a scar. Three scars and they retire.'));
+  if(!list.length){p.append(mk('p','omEmpty','The Hall is empty. Keep a hero alive to level 3.'));}
+  const ul=mk('ul','omHall');
+  for(const h of list){const on=S.take.includes(h.id),L=hLv(h.kills),T=titlesOf(h);
+    const li=mk('li',on?'on':'');let pu=REAL&&h.rec?pic('h_'+h.rec):'';if(!pu)pu=pic(h.el||h.type);const pc=pu?'<img alt="" src="'+pu+'">':'';
+    li.innerHTML='<div class="pic t-'+h.type+'">'+pc+'<em>'+L+'</em></div><div class="who"><b>'+esc(h.name)+'</b><span>'+(T.length?esc(T.join(' · '))+' · ':'')+'Level '+L+' · '+fmt(h.kills)+' kills · '+(h.games||0)+' games</span>'+
+      '<span class="scars">'+[0,1,2].map(i=>'<i class="'+(i<(h.scars||0)?'s':'')+'"></i>').join('')+(h.scars?' '+h.scars+' of 3 scars':' No scars')+'</span></div>';
+    const b=btn(on?'Going to war':'Take to war',()=>{if(on)S.take=S.take.filter(x=>x!==h.id);else{S.take=S.take.filter(x=>{const r=hallOf(x);return r&&!r.gone;});if(S.take.length>=slots())S.take.shift();S.take.push(h.id);}dirty=1;put();titlePanel('war');},on?'on':'');
+    b.setAttribute('aria-pressed',on);li.append(b);ul.append(li);}
+  p.append(ul);
+  if(gone.length)p.append(mk('p','omHint','Over the hearth: '+esc(gone.map(h=>h.name).join(', '))+'.'));
+}
+function paneBastion(p){
+  p.append(mk('p','omHint','Your home fortress. Stone comes from every game you play: nights, waves, lands, lords and battles. Relic shards come from lords, drafts you pass on, contracts and the Ash Road. Every level is yours for good.'));
+  const cv=document.createElement('canvas');cv.className='omBas';cv.width=480;cv.height=120;drawBastion(cv);p.append(cv);
+  const ul=mk('ul','omBasL');
+  for(const [k,[n,d,lv]] of Object.entries(BAS)){const L=bl(k),c=BCOST[L],can=L<3&&S.stone>=c[0]&&S.shards>=c[1];
+    const li=mk('li','','<div><b>'+esc(n)+' <small>'+'◆'.repeat(L)+'◇'.repeat(3-L)+'</small></b><span>'+esc(d)+'</span><span class="lv">'+(L?'Now: '+esc(lv[L-1]):'Not built')+(L<3?' · Next: '+esc(lv[L]):'')+'</span></div>');
+    if(L<3){const b=btn((L?'Raise':'Build')+'<small>'+c[0]+' stone'+(c[1]?' · '+c[1]+' shard'+(c[1]>1?'s':''):'')+'</small>',()=>{upgrade(k);titlePanel('war');},can?'main':'');b.disabled=!can;li.append(b);}
+    else li.append(mk('em','','Complete'));ul.append(li);}
+  p.append(ul);
+}
+function drawBastion(cv){
+  const g=cv.getContext('2d'),bn=COS.banner[S.cos.banner]||COS.banner.plain;
+  const sky=g.createLinearGradient(0,0,0,120);sky.addColorStop(0,'#1a1030');sky.addColorStop(1,'#5a2a30');g.fillStyle=sky;g.fillRect(0,0,480,120);
+  g.fillStyle='#d84a3a';g.beginPath();g.arc(420,26,12,0,7);g.fill();
+  g.fillStyle='#2a3a1c';g.fillRect(0,100,480,20);
+  const stone=S.cos.keep==='blackstone'?['#3a3640','#2a2630','#1a1820']:['#8a8478','#6a6458','#4a4438'];
+  const block=(x,w,h,c)=>{g.fillStyle=c[0];g.fillRect(x,100-h,w,h);g.fillStyle=c[1];for(let yy=100-h+6;yy<100;yy+=6)g.fillRect(x,yy,w,1);for(let xx=x+2;xx<x+w;xx+=4)g.fillRect(xx,100-h,2,3);g.fillStyle=c[2];g.fillRect(x+w-2,100-h,2,h);};
+  // walls, then each building by its level
+  block(30,420,18+bl('yard')*3,stone);
+  const B=[['granary',56],['yard',106],['barracks',156],['hall',218],['forge',282],['chapel',332],['vault',382],['table',432]];
+  for(const [k,x] of B){const L=bl(k);if(!L){g.fillStyle='#3a2a1a';g.fillRect(x,92,18,8);continue;}
+    const h=24+L*10,w=k==='hall'?36:18;block(x-(w-18)/2,w,h,stone);
+    g.fillStyle=k==='chapel'?'#c8b070':k==='forge'?'#ff8a3a':'#ffd25a';g.fillRect(x+7,100-h+8,4,5);
+    if(k==='chapel'){g.fillStyle='#e8d8a0';g.fillRect(x+8,100-h-8,2,8);g.fillRect(x+5,100-h-6,8,2);}
+    if(k==='forge'){g.fillStyle='#5a5048';g.fillRect(x+12,100-h-6,4,6);}
+    if(L>=2){g.fillStyle='#2a1a0e';g.fillRect(x+w/2-1-(w-18)/2,100-h-14,1,14);g.fillStyle=bn[1];g.fillRect(x+w/2-(w-18)/2,100-h-14,8,5);}
+    if(L>=3&&S.cos.keep==='gilded'){g.fillStyle='#ffd25a';g.fillRect(x-(w-18)/2,100-h,w,2);}}
+  if(S.cos.keep==='braziers'||S.cos.keep==='blackstone')for(const x of [34,442]){g.fillStyle=S.cos.keep==='blackstone'?'#ff5a3a':'#ffb04a';g.fillRect(x,100-22-bl('yard')*3,4,4);}
+  g.fillStyle='#e8d8b0';g.font='10px monospace';g.fillText('THE LAST BASTION',8,12);
+}
+function paneBeasts(p){
+  p.append(mk('p','omHint','Every kind of dead you put down fills a page. Put enough down and you learn its ways. Master one, and your side does 8% more harm to it for good.'));
+  const ul=mk('ul','omBeasts');
+  for(const [k,[n,a,b,t]] of Object.entries(BEAST)){const T=tierOf(k),c=S.kills[k]||0;
+    const li=mk('li',T?'t'+T:'lock');const pu=T?pic(['gravelord','rotmother','howler','warden','titan','deadlord','king'].includes(k)?'boss':k):'';
+    li.innerHTML='<div class="pic">'+(pu?'<img alt="" src="'+pu+'">':'')+'</div><div><b>'+(T?esc(n):'???')+'</b><span>'+(T>=2?esc(a):T?'Put down '+t[1]+' to learn more.':'Not yet met.')+'</span>'+(T>=2?'<span class="tip">'+esc(b)+'</span>':'')+
+      '<span class="cnt">'+fmt(c)+(T<3?' / '+t[T]:' · Mastered')+'</span>'+bar(c,t[Math.min(2,T)])+'</div>';
+    ul.append(li);}
+  p.append(ul);
+}
+function paneLore(p){
+  p.append(mk('p','omHint','Pages are found by playing: nights survived, lords slain, the Long March, the Hall. Finish a chapter for a lasting bonus.'));
+  CHAPTERS.forEach(([num,name,bonus],i)=>{const ks=chapterOf(i),got=ks.filter(k=>S.lore[k]).length;
+    const sec=mk('section','omChap'+(S.chap[i]?' done':''),'<h3>Chapter '+num+': '+esc(name)+' <small>'+got+' of '+ks.length+'</small></h3><p class="bonus">'+(S.chap[i]?'Complete: ':'Complete it: ')+esc(bonus)+'</p>');
+    const ul=mk('ul','');for(const k of ks){const L=LORE[k];ul.append(mk('li',S.lore[k]?'':'lock',S.lore[k]?'<b>'+esc(L[1])+'</b><span>'+esc(L[2])+'</span>':'<b>A missing page</b><span>'+esc(LHINT[k]||'')+'</span>'));}
+    sec.append(ul);p.append(sec);});
+}
+function paneLooks(p){
+  p.append(mk('p','omHint','Looks won on the Ash Road, from weekly contracts and from great deeds. Armour tints show on swordsmen and knights in the realistic look.'));
+  for(const type of ['title','banner','tint','keep']){
+    p.append(mk('h3','',{title:'Title',banner:'Banner',tint:'Armour tint',keep:'Keep style'}[type]));
+    const row=mk('div','omLooks');
+    for(const [id,v] of Object.entries(COS[type])){const own=S.own[type].includes(id),on=S.cos[type]===id;
+      const sw=type==='banner'?'<i style="background:linear-gradient(90deg,'+v[1]+' 60%,'+v[2]+' 60%)"></i>':type==='tint'&&v[1]?'<i style="background:'+v[1]+'"></i>':'';
+      const b=btn(sw+esc(v[0]),()=>{if(!own)return;S.cos[type]=id;dirty=1;put();if(type==='tint')applyTint();titlePanel('war');},on?'on':own?'':'lock');
+      b.disabled=!own;b.setAttribute('aria-pressed',on);if(!own)b.title='Not yet won';row.append(b);}
+    p.append(row);}
+}
+
+/* the share card and the end of a game carry your title */
+return {S,note,lore,draft,fx,startRun,put,addXp,giveCos,BEAST,RELIC,run};
 })();
 
 artLabel();soundLabels();layout();document.fonts.load('20px "Marches Pixel"');
