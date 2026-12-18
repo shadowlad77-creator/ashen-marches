@@ -8535,6 +8535,7 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+{d:'2026-12-18',t:'update',h:'The Great Siege: boarded up',b:'The Siege screens now look like a barricade in fine detail: weathered planks with grain and knots, hammered iron nails weeping rust, claw gouges, wet blood that drips from the top bar, and orders nailed up on parchment.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: a new look',b:'Every soldier and corpse in the Siege has been redrawn with finer detail and a four-step walk, with blood, sparks and dust in the fighting. The regiment bar now shows portraits and strength bars, and the orders and top bar have icons in the game\'s wood and gold style.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: tactics and box select',b:'Drag a box to pick several regiments (right-drag with a mouse, or tap Box). Swordsmen can form a shield wall, archers can volley a spot you pick, regiments can switch between Line, Deep and Wide, knights wheel away and charge again, and striking the dead from the side hurts more.'},
 {d:'2026-12-16',t:'update',h:'The Great Siege: the Maw',b:'The Gate of the Dead is gone. The dead now boil up out of the Maw, a vast plague pit, over a blighted valley that darkens from dusk to a blood moon across the three assaults.'},
@@ -11514,6 +11515,80 @@ const STY=`
 #siege [data-ic=skull]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a9 9 0 0 0-9 9c0 3 1.4 5 3 6v4h3v-2h2v2h2v-2h2v2h3v-4c1.6-1 3-3 3-6a9 9 0 0 0-9-9zM8 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm8 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'/%3E%3C/svg%3E")}
 #siege [data-ic=tent]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3l10 17H2zM12 9l-4 11h8z'/%3E%3C/svg%3E")}
 #siege [data-ic=us]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l8 3v6c0 5.5-3.5 9.5-8 11-4.5-1.5-8-5.5-8-11V5zM11 6v4H7v2h4v6h2v-6h4v-2h-4V6z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+
+/* ---------- the Siege boarded up like a barricade: planks, nails and old blood ---------- */
+#siege{background:#0c0604}
+#siege .stop,#siege .sbot{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cg fill='%236a0808' opacity='0.75'%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Ccircle cx='50.2' cy='75.7' r='3.5'/%3E%3Ccircle cx='93.1' cy='73.0' r='1.7'/%3E%3Ccircle cx='93.4' cy='70.2' r='0.8'/%3E%3Ccircle cx='42.9' cy='66.1' r='1.5'/%3E%3Ccircle cx='17.1' cy='77.7' r='0.7'/%3E%3Ccircle cx='66.8' cy='91.9' r='2.8'/%3E%3Ccircle cx='32.1' cy='48.3' r='3.8'/%3E%3Ccircle cx='107.4' cy='71.4' r='0.9'/%3E%3Ccircle cx='72.7' cy='73.0' r='2.3'/%3E%3Ccircle cx='69.2' cy='43.1' r='3.2'/%3E%3Ccircle cx='40.3' cy='41.3' r='2.5'/%3E%3Ccircle cx='76.9' cy='65.6' r='1.9'/%3E%3Ccircle cx='46.1' cy='36.3' r='1.7'/%3E%3Ccircle cx='31.0' cy='46.2' r='1.6'/%3E%3Ccircle cx='71.8' cy='26.7' r='1.1'/%3E%3Ccircle cx='27.4' cy='46.9' r='3.0'/%3E%3Ccircle cx='56.4' cy='38.4' r='4.2'/%3E%3Ccircle cx='83.8' cy='77.5' r='3.1'/%3E%3Cpath d='M51.6 60h4.0v32.2a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M48.9 60h4.0v36.7a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M66.3 60h4.0v34.3a2.0 2.0 0 0 1-4.0 0z'/%3E%3C/g%3E%3C/svg%3E") right 80px top -46px/150px 160px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cg fill='%235a0606' opacity='0.6'%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Ccircle cx='76.9' cy='46.5' r='3.5'/%3E%3Ccircle cx='30.2' cy='44.0' r='2.0'/%3E%3Ccircle cx='88.0' cy='24.5' r='1.0'/%3E%3Ccircle cx='53.6' cy='51.5' r='4.4'/%3E%3Ccircle cx='27.0' cy='25.1' r='1.3'/%3E%3Ccircle cx='54.2' cy='81.2' r='3.2'/%3E%3Ccircle cx='90.3' cy='63.5' r='1.4'/%3E%3Ccircle cx='69.1' cy='66.6' r='4.7'/%3E%3Ccircle cx='74.3' cy='72.1' r='2.6'/%3E%3Ccircle cx='69.1' cy='52.3' r='3.2'/%3E%3Ccircle cx='12.6' cy='47.9' r='1.7'/%3E%3Ccircle cx='74.6' cy='46.5' r='2.6'/%3E%3Cpath d='M56.6 60h4.0v42.1a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M71.0 60h4.0v23.8a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M52.2 60h4.0v25.8a2.0 2.0 0 0 1-4.0 0z'/%3E%3C/g%3E%3C/svg%3E") left 38% top -30px/90px 100px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg stroke='%23d8b080' stroke-width='3' stroke-linecap='round' fill='none' opacity='.28'%3E%3Cpath d='M10 6 Q22 30 18 54'/%3E%3Cpath d='M22 4 Q34 28 31 56'/%3E%3Cpath d='M34 6 Q45 28 44 50'/%3E%3C/g%3E%3C/svg%3E") left 46% bottom 0/52px 52px no-repeat,repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 9px),repeating-linear-gradient(180deg,#4a2e18 0 3px,#3e2614 3px 31px,#2e1c0e 31px 33px,#0c0604 33px 36px),#3e2614}
+#siege .sbot{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cg fill='%236a0808' opacity='0.75'%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Ccircle cx='50.2' cy='75.7' r='3.5'/%3E%3Ccircle cx='93.1' cy='73.0' r='1.7'/%3E%3Ccircle cx='93.4' cy='70.2' r='0.8'/%3E%3Ccircle cx='42.9' cy='66.1' r='1.5'/%3E%3Ccircle cx='17.1' cy='77.7' r='0.7'/%3E%3Ccircle cx='66.8' cy='91.9' r='2.8'/%3E%3Ccircle cx='32.1' cy='48.3' r='3.8'/%3E%3Ccircle cx='107.4' cy='71.4' r='0.9'/%3E%3Ccircle cx='72.7' cy='73.0' r='2.3'/%3E%3Ccircle cx='69.2' cy='43.1' r='3.2'/%3E%3Ccircle cx='40.3' cy='41.3' r='2.5'/%3E%3Ccircle cx='76.9' cy='65.6' r='1.9'/%3E%3Ccircle cx='46.1' cy='36.3' r='1.7'/%3E%3Ccircle cx='31.0' cy='46.2' r='1.6'/%3E%3Ccircle cx='71.8' cy='26.7' r='1.1'/%3E%3Ccircle cx='27.4' cy='46.9' r='3.0'/%3E%3Ccircle cx='56.4' cy='38.4' r='4.2'/%3E%3Ccircle cx='83.8' cy='77.5' r='3.1'/%3E%3Cpath d='M51.6 60h4.0v32.2a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M48.9 60h4.0v36.7a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M66.3 60h4.0v34.3a2.0 2.0 0 0 1-4.0 0z'/%3E%3C/g%3E%3C/svg%3E") left -30px bottom -60px/170px 180px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cg fill='%237a0a0a' opacity='0.55'%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3Ccircle cx='63.2' cy='83.8' r='2.7'/%3E%3Ccircle cx='59.5' cy='65.3' r='3.4'/%3E%3Ccircle cx='36.9' cy='79.9' r='3.5'/%3E%3Ccircle cx='48.4' cy='36.6' r='2.7'/%3E%3Ccircle cx='55.9' cy='53.6' r='5.6'/%3E%3Ccircle cx='69.0' cy='21.6' r='1.8'/%3E%3Ccircle cx='39.9' cy='72.9' r='1.3'/%3E%3Ccircle cx='53.7' cy='54.4' r='1.6'/%3E%3Ccircle cx='63.7' cy='71.0' r='2.7'/%3E%3Ccircle cx='66.1' cy='61.7' r='2.1'/%3E%3Cpath d='M50.4 60h4.0v29.1a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M48.6 60h4.0v41.9a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M62.7 60h4.0v23.7a2.0 2.0 0 0 1-4.0 0z'/%3E%3C/g%3E%3C/svg%3E") right 12% top -24px/80px 90px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg stroke='%23d8b080' stroke-width='3' stroke-linecap='round' fill='none' opacity='.28'%3E%3Cpath d='M10 6 Q22 30 18 54'/%3E%3Cpath d='M22 4 Q34 28 31 56'/%3E%3Cpath d='M34 6 Q45 28 44 50'/%3E%3C/g%3E%3C/svg%3E") right 4px top 4px/60px 60px no-repeat,repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 9px),repeating-linear-gradient(180deg,#4a2e18 0 3px,#3e2614 3px 31px,#2e1c0e 31px 33px,#0c0604 33px 36px),#3e2614}
+#siege .stop:before,#siege .sbot:before{display:none}
+#siege .stop{border-bottom:4px solid #0c0604;box-shadow:inset 0 -3px #5a4030}
+#siege .stop:after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;margin-top:4px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 22'%3E%3Cpath fill='%235a0808' d='M0 0h240v3H0z M4.0 3h3.3v8.2a1.6 1.6 0 0 1-3.3 0z M20.5 3h2.9v14.2a1.4 1.4 0 0 1-2.9 0z M49.3 3h3.9v9.8a1.9 1.9 0 0 1-3.9 0z M60.9 3h2.8v8.1a1.4 1.4 0 0 1-2.8 0z M75.0 3h5.0v5.9a2.5 2.5 0 0 1-5.0 0z M86.4 3h5.4v10.3a2.7 2.7 0 0 1-5.4 0z M100.7 3h4.1v4.3a2.1 2.1 0 0 1-4.1 0z M121.4 3h5.4v14.4a2.7 2.7 0 0 1-5.4 0z M146.8 3h3.3v8.4a1.6 1.6 0 0 1-3.3 0z M159.4 3h4.8v10.4a2.4 2.4 0 0 1-4.8 0z M185.8 3h3.5v6.7a1.7 1.7 0 0 1-3.5 0z M211.5 3h5.5v14.2a2.7 2.7 0 0 1-5.5 0z'/%3E%3C/svg%3E") 0 0/240px 22px repeat-x;opacity:.9}
+#siege .sbot{border-top:4px solid #0c0604;box-shadow:inset 0 3px #5a4030}
+#siege .sbot:after{content:"";position:absolute;left:0;right:0;top:-1px;height:8px;pointer-events:none;background:radial-gradient(circle at 50% 4px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px) 0 0/64px 8px repeat-x;z-index:2}
+/* every button a plank nailed at both ends */
+#siege button,.real #siege button{border-radius:0;border:2px solid #120a04;clip-path:polygon(0 3px,3px 0,calc(100% - 5px) 0,100% 4px,100% calc(100% - 2px),calc(100% - 3px) 100%,4px 100%,0 calc(100% - 4px));color:#f0e2c0;text-shadow:2px 2px 0 #120a04;
+  background:radial-gradient(circle at 8px 50%,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 8px) 50%,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),repeating-linear-gradient(180deg,transparent 0 9px,#00000014 9px 10px),linear-gradient(#7e5a38,#62422a 55%,#4e3220);box-shadow:inset 0 2px #a8805a,inset 0 -3px #3a2414}
+#siege button:hover{filter:brightness(1.15)}
+#siege button:focus-visible{outline:3px solid #ffd25a;outline-offset:-3px}
+#siege .ords button,.real #siege .ords button{padding-left:16px;padding-right:16px}
+/* the blood-daubed buttons: To battle, Fight again, Charge, and picked choices */
+#siege .card2 .go button.main,#siege button.on,#siege .ords button[data-ic=charge]{color:#ffe0c8;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cg fill='%237a0a0a' opacity='0.55'%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3Ccircle cx='63.2' cy='83.8' r='2.7'/%3E%3Ccircle cx='59.5' cy='65.3' r='3.4'/%3E%3Ccircle cx='36.9' cy='79.9' r='3.5'/%3E%3Ccircle cx='48.4' cy='36.6' r='2.7'/%3E%3Ccircle cx='55.9' cy='53.6' r='5.6'/%3E%3Ccircle cx='69.0' cy='21.6' r='1.8'/%3E%3Ccircle cx='39.9' cy='72.9' r='1.3'/%3E%3Ccircle cx='53.7' cy='54.4' r='1.6'/%3E%3Ccircle cx='63.7' cy='71.0' r='2.7'/%3E%3Ccircle cx='66.1' cy='61.7' r='2.1'/%3E%3Cpath d='M50.4 60h4.0v29.1a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M48.6 60h4.0v41.9a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M62.7 60h4.0v23.7a2.0 2.0 0 0 1-4.0 0z'/%3E%3C/g%3E%3C/svg%3E") right -8px top -10px/46px 50px no-repeat,radial-gradient(circle at 8px 50%,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 8px) 50%,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),linear-gradient(#a81c16,#7a0e0c 60%,#5a0808);box-shadow:inset 0 2px #d8443a,inset 0 -3px #3a0404}
+#siege .card2 .go button.main{clip-path:none;position:relative;margin-bottom:12px;box-shadow:inset 0 2px #d8443a,inset 0 -3px #3a0404,0 0 22px #c0201866}
+#siege .card2 .go button.main:after{content:"";position:absolute;left:6px;right:6px;top:100%;height:16px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath fill='%236a0a0a' d='M0 0h120v3H0z M4.0 3h5.0v12.9a2.5 2.5 0 0 1-5.0 0z M19.5 3h4.1v8.3a2.0 2.0 0 0 1-4.1 0z M30.1 3h2.6v7.4a1.3 1.3 0 0 1-2.6 0z M43.9 3h4.6v15.5a2.3 2.3 0 0 1-4.6 0z M63.4 3h5.3v15.9a2.7 2.7 0 0 1-5.3 0z M93.8 3h3.6v6.6a1.8 1.8 0 0 1-3.6 0z M108.0 3h3.1v6.5a1.5 1.5 0 0 1-3.1 0z'/%3E%3C/svg%3E") 0 0/120px 22px repeat-x}
+#siege .ords button[data-ic=charge]:before{color:#ffd0c0}
+#siege .ords button.fire,.real #siege .ords button.fire{background:radial-gradient(circle at 8px 50%,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 8px) 50%,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),repeating-linear-gradient(-45deg,#0000 0 10px,#00000018 10px 20px),linear-gradient(#d0501c,#8a2a0c);box-shadow:inset 0 2px #ffb070,inset 0 -3px #4a1206}
+#siege .ords button.armedB,#siege .ords button.fire.armed{background:radial-gradient(circle at 8px 50%,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 8px) 50%,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),linear-gradient(#ffe08a,#e0a830);color:#2a1406;text-shadow:none}
+#siege .stop .ctl button{padding-left:12px;padding-right:12px}
+/* the regiment bar: a board for each regiment, pinned at the corners */
+#siege .regs button,.real #siege .regs button{border-radius:0;clip-path:polygon(0 3px,3px 0,calc(100% - 5px) 0,100% 4px,100% calc(100% - 2px),calc(100% - 3px) 100%,4px 100%,0 calc(100% - 4px));border:2px solid #120a04;border-left:6px solid var(--rc);
+  background:radial-gradient(circle at 6px 6px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 6px) 6px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),repeating-linear-gradient(180deg,transparent 0 9px,#00000014 9px 10px),linear-gradient(#7e5a38,#62422a 55%,#4e3220);box-shadow:inset 0 2px #a8805a,inset 0 -3px #3a2414}
+#siege .regs button:nth-child(3n+1){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cg fill='%237a0a0a' opacity='0.55'%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3Ccircle cx='63.2' cy='83.8' r='2.7'/%3E%3Ccircle cx='59.5' cy='65.3' r='3.4'/%3E%3Ccircle cx='36.9' cy='79.9' r='3.5'/%3E%3Ccircle cx='48.4' cy='36.6' r='2.7'/%3E%3Ccircle cx='55.9' cy='53.6' r='5.6'/%3E%3Ccircle cx='69.0' cy='21.6' r='1.8'/%3E%3Ccircle cx='39.9' cy='72.9' r='1.3'/%3E%3Ccircle cx='53.7' cy='54.4' r='1.6'/%3E%3Ccircle cx='63.7' cy='71.0' r='2.7'/%3E%3Ccircle cx='66.1' cy='61.7' r='2.1'/%3E%3Cpath d='M50.4 60h4.0v29.1a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M48.6 60h4.0v41.9a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M62.7 60h4.0v23.7a2.0 2.0 0 0 1-4.0 0z'/%3E%3C/g%3E%3C/svg%3E") right -14px bottom -20px/50px 56px no-repeat,radial-gradient(circle at 6px 6px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 6px) 6px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),repeating-linear-gradient(180deg,transparent 0 9px,#00000014 9px 10px),linear-gradient(#7e5a38,#62422a 55%,#4e3220)}
+#siege .regs button.sel,.real #siege .regs button.sel{clip-path:none;background:radial-gradient(circle at 6px 6px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 6px) 6px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),linear-gradient(#a8843a,#6a4a18);box-shadow:0 0 0 2px #ffd25a,0 0 12px #ffd25a88,inset 0 1px #ffe08a}
+#siege .regs button .pt{border-radius:0;background:radial-gradient(#4a3a2a,#1a1008);box-shadow:inset 0 0 0 1px #8a6a4a,inset 0 0 8px #000}
+#siege .regs button .st{border:1px solid #0c0604;background:#2a0606}
+/* the tally: an iron-banded beam with rivets */
+#siege .bar{border:2px solid #0c0604;box-shadow:0 0 0 2px #5a5248,0 0 0 3px #0c0604;background:linear-gradient(#6a0e0a,#3a0604)}
+#siege .bar:before,#siege .bar:after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#d8d0c0;box-shadow:inset -1px -1px #5a5248;z-index:1}
+#siege .bar:before{left:-9px}#siege .bar:after{right:-9px}
+#siege .tally{padding:0 10px}
+/* captions and notes: scrawled on scraps of parchment, nailed up */
+#siege .hint,#siege .tst{background:radial-gradient(circle at 50% 5px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),linear-gradient(#e6d6a8,#c8b07a);color:#3a1a0c;text-shadow:none;border:2px solid #120a04;border-radius:0;box-shadow:3px 4px 0 #0009;padding-top:9px}
+#siege .tst{box-shadow:3px 4px 0 #0009}
+#siege .cap{color:#f0e2c0}
+/* the setup, result and leave cards are boarded-up doors */
+#siege .card2,.real #siege .card2{border-radius:0;border:4px solid #0c0604;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cg fill='%236a0808' opacity='0.75'%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Ccircle cx='50.2' cy='75.7' r='3.5'/%3E%3Ccircle cx='93.1' cy='73.0' r='1.7'/%3E%3Ccircle cx='93.4' cy='70.2' r='0.8'/%3E%3Ccircle cx='42.9' cy='66.1' r='1.5'/%3E%3Ccircle cx='17.1' cy='77.7' r='0.7'/%3E%3Ccircle cx='66.8' cy='91.9' r='2.8'/%3E%3Ccircle cx='32.1' cy='48.3' r='3.8'/%3E%3Ccircle cx='107.4' cy='71.4' r='0.9'/%3E%3Ccircle cx='72.7' cy='73.0' r='2.3'/%3E%3Ccircle cx='69.2' cy='43.1' r='3.2'/%3E%3Ccircle cx='40.3' cy='41.3' r='2.5'/%3E%3Ccircle cx='76.9' cy='65.6' r='1.9'/%3E%3Ccircle cx='46.1' cy='36.3' r='1.7'/%3E%3Ccircle cx='31.0' cy='46.2' r='1.6'/%3E%3Ccircle cx='71.8' cy='26.7' r='1.1'/%3E%3Ccircle cx='27.4' cy='46.9' r='3.0'/%3E%3Ccircle cx='56.4' cy='38.4' r='4.2'/%3E%3Ccircle cx='83.8' cy='77.5' r='3.1'/%3E%3Cpath d='M51.6 60h4.0v32.2a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M48.9 60h4.0v36.7a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M66.3 60h4.0v34.3a2.0 2.0 0 0 1-4.0 0z'/%3E%3C/g%3E%3C/svg%3E") right -40px top -40px/190px 200px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cg fill='%235a0606' opacity='0.6'%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Ccircle cx='76.9' cy='46.5' r='3.5'/%3E%3Ccircle cx='30.2' cy='44.0' r='2.0'/%3E%3Ccircle cx='88.0' cy='24.5' r='1.0'/%3E%3Ccircle cx='53.6' cy='51.5' r='4.4'/%3E%3Ccircle cx='27.0' cy='25.1' r='1.3'/%3E%3Ccircle cx='54.2' cy='81.2' r='3.2'/%3E%3Ccircle cx='90.3' cy='63.5' r='1.4'/%3E%3Ccircle cx='69.1' cy='66.6' r='4.7'/%3E%3Ccircle cx='74.3' cy='72.1' r='2.6'/%3E%3Ccircle cx='69.1' cy='52.3' r='3.2'/%3E%3Ccircle cx='12.6' cy='47.9' r='1.7'/%3E%3Ccircle cx='74.6' cy='46.5' r='2.6'/%3E%3Cpath d='M56.6 60h4.0v42.1a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M71.0 60h4.0v23.8a2.0 2.0 0 0 1-4.0 0z'/%3E%3Cpath d='M52.2 60h4.0v25.8a2.0 2.0 0 0 1-4.0 0z'/%3E%3C/g%3E%3C/svg%3E") left -20px bottom 20px/110px 120px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg stroke='%23d8b080' stroke-width='3' stroke-linecap='round' fill='none' opacity='.28'%3E%3Cpath d='M10 6 Q22 30 18 54'/%3E%3Cpath d='M22 4 Q34 28 31 56'/%3E%3Cpath d='M34 6 Q45 28 44 50'/%3E%3C/g%3E%3C/svg%3E") left 12px top 60px/80px 80px no-repeat,
+    radial-gradient(circle at 10px 10px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 10px) 10px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at 10px calc(100% - 10px),#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 9px),repeating-linear-gradient(180deg,#4a2e18 0 3px,#3e2614 3px 31px,#2e1c0e 31px 33px,#0c0604 33px 36px),#3e2614;
+  box-shadow:inset 0 0 0 2px #5a4030,0 0 0 3px #0c0604,0 18px 50px #000c}
+#siege .card2 h2{color:#e8d8b0;text-shadow:3px 3px 0 #120a04,0 0 18px #a8141088}
+#siege .card2 .lbl{color:#ffd25a;text-shadow:1px 1px 0 #120a04}
+#siege .card2 ul,#siege .card2 .note{background:#0c060499;padding:8px 10px 8px 26px;border:1px solid #2a1a0c}#siege .card2 .note{padding-left:10px}
+#siege .stats div{background:radial-gradient(circle at 50% 5px,#e4dccc 0 1.6px,#5a5248 1.7px 2.4px,#1a1208 2.5px 3.2px,transparent 3.4px),linear-gradient(#e6d6a8,#c8b07a);color:#3a1a0c;border:2px solid #120a04;padding-top:10px}
+#siege .stats b{color:#8a0c0c}
+@media (max-width:520px){#siege .ords button,.real #siege .ords button{padding-left:10px;padding-right:10px}#siege .stop:after{height:16px;background-size:200px 16px}}
+
+/* ---------- high-definition barricade ---------- */
+#siege .stop{background:var(--hd-sp1) right 70px top -70px/170px 180px no-repeat,var(--hd-sp3) left 36% top -20px/80px 85px no-repeat,var(--hd-claws) left 47% top 2px/60px 60px no-repeat,var(--hd-planks) 0 0/1024px 120px,#3e2614}
+#siege .sbot{background:var(--hd-sp1) left -50px bottom -90px/200px 210px no-repeat,var(--hd-sp2) right 10% top -40px/110px 116px no-repeat,var(--hd-claws) right 6px top 6px/70px 70px no-repeat,var(--hd-planks) 0 0/1024px 120px,#3e2614}
+#siege .stop:after{background:var(--hd-drips) 0 0/512px 32px repeat-x;height:32px;margin-top:3px;opacity:1}
+#siege .sbot:after{background:var(--hd-nail) 0 0/12px 12px space no-repeat;background:none}
+#siege button,.real #siege button{background:var(--hd-nail) left 3px center/14px 14px no-repeat,var(--hd-nail) right 3px center/14px 14px no-repeat,var(--hd-btn) center/cover,#6a4628;text-shadow:1px 1px 0 #120a04,0 0 4px #000a}
+#siege .ords button,.real #siege .ords button{padding-left:20px;padding-right:20px}
+#siege .card2 .go button.main,#siege button.on,#siege .ords button[data-ic=charge]{background:var(--hd-sp3) right -10px top -14px/52px 55px no-repeat,var(--hd-nail) left 3px center/14px 14px no-repeat,var(--hd-nail) right 3px center/14px 14px no-repeat,var(--hd-btnred) center/cover,#7a0e0c}
+#siege .card2 .go button.main:after{background:var(--hd-drips) 0 0/256px 16px repeat-x;height:18px}
+#siege .ords button.fire,.real #siege .ords button.fire{background:var(--hd-nail) left 3px center/14px 14px no-repeat,var(--hd-nail) right 3px center/14px 14px no-repeat,var(--hd-btnfire) center/cover,#c0501c}
+#siege .ords button.armedB,#siege .ords button.fire.armed{background:var(--hd-nail) left 3px center/14px 14px no-repeat,var(--hd-nail) right 3px center/14px 14px no-repeat,linear-gradient(#ffe08acc,#e0a830cc),var(--hd-btn) center/cover}
+#siege .regs button,.real #siege .regs button{background:var(--hd-nail) left 1px top 1px/13px 13px no-repeat,var(--hd-nail) right 1px top 1px/13px 13px no-repeat,var(--hd-nail) right 1px bottom 1px/13px 13px no-repeat,var(--hd-btn) center/cover,#6a4628}
+#siege .regs button:nth-child(3n+1){background:var(--hd-sp3) right -18px bottom -26px/60px 64px no-repeat,var(--hd-nail) left 1px top 1px/13px 13px no-repeat,var(--hd-nail) right 1px top 1px/13px 13px no-repeat,var(--hd-nail) right 1px bottom 1px/13px 13px no-repeat,var(--hd-btn) center/cover,#6a4628}
+#siege .regs button.sel,.real #siege .regs button.sel{background:var(--hd-nail) left 1px top 1px/13px 13px no-repeat,var(--hd-nail) right 1px top 1px/13px 13px no-repeat,var(--hd-nail) right 1px bottom 1px/13px 13px no-repeat,var(--hd-btnsel) center/cover,#a8843a}
+#siege .hint,#siege .tst,#siege .stats div{background:var(--hd-nail) center top 1px/13px 13px no-repeat,var(--hd-paper) center/cover,#d8c89a}
+#siege .card2,.real #siege .card2{background:var(--hd-sp1) right -50px top -60px/220px 234px no-repeat,var(--hd-sp2) left -30px bottom 10px/130px 138px no-repeat,var(--hd-claws) left 10px top 70px/90px 90px no-repeat,
+  var(--hd-nail) left 4px top 4px/16px 16px no-repeat,var(--hd-nail) right 4px top 4px/16px 16px no-repeat,var(--hd-nail) left 4px bottom 4px/16px 16px no-repeat,var(--hd-nail) right 4px bottom 4px/16px 16px no-repeat,
+  var(--hd-planks) 0 0/1024px 120px,#3e2614}
+#siege .bar:before,#siege .bar:after{background:var(--hd-nail) center/cover;box-shadow:none;width:10px;height:10px;margin-top:-5px;border-radius:0}
+#siege .bar:before{left:-12px}#siege .bar:after{right:-12px}
+@media (max-width:520px){#siege .ords button,.real #siege .ords button{padding-left:14px;padding-right:14px}#siege .stop:after{height:24px;background-size:400px 24px}}
 `;
 const BEST_KEY='ashen-siege';
 const bests=()=>{try{return JSON.parse(localStorage.getItem(BEST_KEY))||{};}catch(e){return{};}};
@@ -11552,6 +11627,7 @@ function build(){
    <div class="sbot"><div class="regs" id="sgRegs" role="group" aria-label="Regiments"></div>
     <div class="ords" role="group" aria-label="Orders"><button id="sgAll" data-ic="all" type="button">All</button><button id="sgBox" data-ic="box" type="button" title="Drag a box to pick regiments (or right-drag with the mouse)">Box</button><button id="sgHold" data-ic="hold" type="button">Hold</button><button id="sgCharge" data-ic="charge" type="button">Charge</button><button id="sgBackO" data-ic="back" type="button">Fall back</button><button id="sgWall" data-ic="wall" type="button" hidden>Shield wall</button><button id="sgVol" data-ic="vol" type="button" hidden>Volley</button><button id="sgForm" data-ic="form" type="button" hidden>Line</button><button id="sgFire" data-ic="fire" class="fire" type="button">Holy Fire</button></div></div>`;
   document.body.append(el);
+  try{hdUI(el);}catch(e){}
   cv=$('sgView');cx=cv.getContext('2d');
   paintArt();
   new ResizeObserver(()=>{if(open){resize();}}).observe(cv);
@@ -11581,6 +11657,83 @@ function build(){
   $('sgFire').onclick=()=>{if(!B||B.fire<=0)return;armed=!armed;if(armed)armedV=boxMode=false;hint(armed?'Tap the ground to call down Holy Fire.':null);ui(true);};
   input();
 }
+/* high-definition barricade textures, painted once when the Siege screen is built */
+function hdUI(root){
+  let seed=1337;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a);
+  const cv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c;};
+  const url=c=>'url('+c.toDataURL('image/png')+')';
+  // one board of weathered wood
+  const board=(q,x0,y0,w,h,base)=>{
+    const [br,bg,bb]=base;q.fillStyle=`rgb(${br},${bg},${bb})`;q.fillRect(x0,y0,w,h);
+    const g=q.createLinearGradient(0,y0,0,y0+h);g.addColorStop(0,'rgba(255,220,170,.10)');g.addColorStop(.15,'rgba(0,0,0,0)');g.addColorStop(.8,'rgba(0,0,0,.12)');g.addColorStop(1,'rgba(0,0,0,.45)');q.fillStyle=g;q.fillRect(x0,y0,w,h);
+    for(let k=0;k<6;k++){const cx=rr(x0,x0+w),r=rr(30,120),gg=q.createRadialGradient(cx,y0+h/2,0,cx,y0+h/2,r);const d=R()<.5;gg.addColorStop(0,d?'rgba(0,0,0,.14)':'rgba(255,230,190,.07)');gg.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gg;q.fillRect(cx-r,y0,r*2,h);}
+    // grain: long wavy fibres
+    const knots=[];for(let k=0;k<Math.round(w/260);k++)if(R()<.8)knots.push([rr(x0+20,x0+w-20),rr(y0+h*.25,y0+h*.75),rr(4,h*.22)]);
+    q.lineWidth=1;
+    for(let l=0;l<h*.9;l++){const yb=y0+rr(1,h-1),ph=rr(0,6),amp=rr(.3,1.6),fr=rr(.004,.02),dark=R()<.6;
+      q.strokeStyle=dark?`rgba(30,16,6,${rr(.08,.28)})`:`rgba(255,226,180,${rr(.04,.12)})`;q.beginPath();
+      for(let xx=x0;xx<=x0+w;xx+=6){let yy=yb+Math.sin(xx*fr+ph)*amp;for(const [kx,ky,kr] of knots){const dx=xx-kx,dy=yy-ky,d=Math.hypot(dx,dy*1.6);if(d<kr*4){yy+=(dy>=0?1:-1)*(kr*4-d)*.35;}}
+        yy=Math.max(y0+.5,Math.min(y0+h-.5,yy));xx===x0?q.moveTo(xx,yy):q.lineTo(xx,yy);}q.stroke();}
+    for(const [kx,ky,kr] of knots){for(let r=kr*2.2;r>1;r-=1.6){q.strokeStyle=`rgba(40,20,8,${.12+.5*(1-r/(kr*2.2))})`;q.beginPath();q.ellipse(kx,ky,r*1.7,r,0,0,7);q.stroke();}
+      q.fillStyle='rgba(20,10,4,.85)';q.beginPath();q.ellipse(kx,ky,kr*.6,kr*.38,0,0,7);q.fill();}
+    // scratches, cracks and chips
+    for(let k=0;k<w/40;k++){const sx=rr(x0,x0+w),sy=rr(y0+2,y0+h-2),len=rr(8,40),a=rr(-.5,.5);q.strokeStyle=`rgba(255,230,190,${rr(.06,.16)})`;q.beginPath();q.moveTo(sx,sy);q.lineTo(sx+Math.cos(a)*len,sy+Math.sin(a)*len*.4);q.stroke();}
+    for(let k=0;k<w/200;k++){let sx=rr(x0,x0+w),sy=y0+(R()<.5?1:h-1);q.strokeStyle='rgba(10,5,2,.7)';q.lineWidth=rr(1,2);q.beginPath();q.moveTo(sx,sy);for(let j=0;j<5;j++){sx+=rr(6,18);sy+=(sy<y0+h/2?1:-1)*rr(0,3);q.lineTo(sx,sy);}q.stroke();q.lineWidth=1;}
+    q.fillStyle='rgba(255,230,190,.16)';q.fillRect(x0,y0,w,1.5);q.fillStyle='rgba(0,0,0,.6)';q.fillRect(x0,y0+h-2,w,2);
+  };
+  const WOODS=[[92,62,38],[84,56,34],[100,70,44],[78,52,30],[96,64,40]];
+  // the big bars: boards stacked with dark gaps
+  const planks=cv(1024,240,(q,w,h)=>{q.fillStyle='#0c0604';q.fillRect(0,0,w,h);let y=0,k=0;while(y<h){const bh=Math.min(h-y,rr(54,70)|0);board(q,0,y+2,w,bh-4,WOODS[k++%5]);
+      // a joint where two boards butt together
+      const jx=rr(200,820)|0;q.fillStyle='#0c0604';q.fillRect(jx,y+2,3,bh-4);q.fillStyle='rgba(255,220,170,.12)';q.fillRect(jx+3,y+2,1,bh-4);y+=bh;}});
+  // a single board for buttons
+  const btn=cv(512,96,(q,w,h)=>board(q,0,0,w,h,[112,78,48]));
+  const btnSel=cv(512,96,(q,w,h)=>{board(q,0,0,w,h,[150,112,52]);q.fillStyle='rgba(255,210,90,.18)';q.fillRect(0,0,w,h);});
+  // a board soaked in blood
+  const wet=(q,w,h,amt)=>{for(let k=0;k<amt;k++){const x=rr(0,w),y=rr(0,h),r=rr(10,60),g=q.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(120,6,6,.85)');g.addColorStop(.6,'rgba(90,4,4,.6)');g.addColorStop(1,'rgba(60,0,0,0)');q.fillStyle=g;q.fillRect(x-r,y-r,r*2,r*2);}};
+  const btnRed=cv(512,96,(q,w,h)=>{board(q,0,0,w,h,[120,40,28]);q.globalCompositeOperation='multiply';q.fillStyle='#c02818';q.fillRect(0,0,w,h);q.globalCompositeOperation='source-over';wet(q,w,h,14);
+    // brush smears
+    for(let k=0;k<10;k++){const y=rr(6,h-6);q.strokeStyle=`rgba(${rr(150,200)|0},20,16,${rr(.2,.45)})`;q.lineWidth=rr(4,12);q.lineCap='round';q.beginPath();q.moveTo(rr(-20,80),y);q.bezierCurveTo(rr(100,200),y+rr(-8,8),rr(300,400),y+rr(-8,8),rr(430,540),y+rr(-6,6));q.stroke();}
+    q.fillStyle='rgba(255,180,160,.18)';q.fillRect(0,0,w,2);});
+  const btnFire=cv(512,96,(q,w,h)=>{board(q,0,0,w,h,[150,70,24]);q.globalCompositeOperation='multiply';q.fillStyle='#ff8a3a';q.fillRect(0,0,w,h);q.globalCompositeOperation='source-over';
+    for(let k=0;k<26;k++){const x=rr(0,w),y=rr(h*.4,h),r=rr(10,30),g=q.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(20,6,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(x-r,y-r,r*2,r*2);}
+    q.fillStyle='rgba(255,220,150,.25)';q.fillRect(0,0,w,2);});
+  // an iron nail, hammered in, with a rust weep
+  const nail=cv(48,48,(q)=>{const g=q.createRadialGradient(22,24,0,24,26,14);g.addColorStop(0,'rgba(120,50,20,.55)');g.addColorStop(1,'rgba(90,40,10,0)');q.fillStyle=g;q.fillRect(0,0,48,48);
+    q.fillStyle='rgba(110,46,16,.45)';q.beginPath();q.moveTo(21,26);q.quadraticCurveTo(24,40,23,46);q.lineTo(26,46);q.quadraticCurveTo(27,36,27,26);q.fill();
+    q.fillStyle='rgba(0,0,0,.6)';q.beginPath();q.arc(25.5,26.5,9.5,0,7);q.fill();
+    const hg=q.createRadialGradient(20,20,1,24,24,10);hg.addColorStop(0,'#f2f0ea');hg.addColorStop(.35,'#a8a49c');hg.addColorStop(.8,'#5a5650');hg.addColorStop(1,'#2a2622');q.fillStyle=hg;q.beginPath();q.arc(24,24,9,0,7);q.fill();
+    q.strokeStyle='rgba(20,16,12,.8)';q.lineWidth=1.2;q.stroke();q.strokeStyle='rgba(90,40,14,.6)';q.lineWidth=2;q.beginPath();q.arc(24,24,7,1.8,3.2);q.stroke();
+    q.fillStyle='rgba(255,255,255,.7)';q.beginPath();q.ellipse(20.5,20,2.6,1.6,-.6,0,7);q.fill();});
+  // wet blood splatters, three shapes
+  const splat=(big)=>cv(320,340,(q)=>{const cx_=160,cy_=150;
+    const blob=(x,y,r,a)=>{const g=q.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r);g.addColorStop(0,`rgba(150,10,8,${a})`);g.addColorStop(.7,`rgba(105,4,4,${a})`);g.addColorStop(1,`rgba(60,0,0,${a*.9})`);q.fillStyle=g;q.beginPath();q.arc(x,y,r,0,7);q.fill();};
+    blob(cx_,cy_,big,.92);for(let k=0;k<9;k++){const a=rr(0,7),d=rr(big*.4,big*.9);blob(cx_+Math.cos(a)*d,cy_+Math.sin(a)*d,rr(big*.3,big*.6),.9);}
+    for(let k=0;k<70;k++){const a=rr(0,7),d=big+Math.pow(R(),1.6)*130,r=Math.max(1,rr(1,7)*(1-d/170));blob(cx_+Math.cos(a)*d,cy_+Math.sin(a)*d,r,.88);
+      if(R()<.25){q.strokeStyle='rgba(110,6,6,.8)';q.lineWidth=r*.8;q.beginPath();q.moveTo(cx_+Math.cos(a)*(d-12),cy_+Math.sin(a)*(d-12));q.lineTo(cx_+Math.cos(a)*d,cy_+Math.sin(a)*d);q.stroke();}}
+    for(let k=0;k<4;k++){const x=rr(cx_-big*.7,cx_+big*.7),len=rr(40,150),wd=rr(4,9);const g=q.createLinearGradient(0,cy_,0,cy_+len);g.addColorStop(0,'rgba(110,6,6,.9)');g.addColorStop(1,'rgba(80,2,2,.9)');q.fillStyle=g;q.fillRect(x-wd/2,cy_,wd,len);blob(x,cy_+len,wd*.8,.92);}
+    q.fillStyle='rgba(255,200,190,.35)';for(let k=0;k<12;k++){const a=rr(0,7),d=rr(0,big*.8);q.beginPath();q.ellipse(cx_+Math.cos(a)*d-4,cy_+Math.sin(a)*d-4,rr(2,6),rr(1,3),-.6,0,7);q.fill();}});
+  const sp1=splat(46),sp2=splat(30),sp3=splat(18);
+  // drips running down from a bar
+  const drips=cv(1024,64,(q,w)=>{const g=q.createLinearGradient(0,0,0,10);g.addColorStop(0,'rgba(90,4,4,.95)');g.addColorStop(1,'rgba(110,6,6,.85)');q.fillStyle=g;q.fillRect(0,0,w,6);
+    let x=6;while(x<w-10){const wd=rr(4,11),len=rr(8,56),gg=q.createLinearGradient(x,0,x+wd,0);gg.addColorStop(0,'#5a0404');gg.addColorStop(.35,'#a81010');gg.addColorStop(1,'#4a0202');q.fillStyle=gg;
+      q.beginPath();q.moveTo(x-2,4);q.quadraticCurveTo(x,8,x,14);q.lineTo(x,len);q.arc(x+wd/2,len,wd/2,Math.PI,0,true);q.lineTo(x+wd,14);q.quadraticCurveTo(x+wd,8,x+wd+2,4);q.fill();
+      q.fillStyle='rgba(255,190,180,.45)';q.fillRect(x+wd*.25,10,Math.max(1,wd*.18),len-10);q.beginPath();q.arc(x+wd*.4,len,wd*.15,0,7);q.fill();x+=wd+rr(8,60);}});
+  // claw gouges
+  const claws=cv(160,160,(q)=>{for(let k=0;k<4;k++){const x=30+k*26+rr(-4,4);q.lineCap='round';
+    q.strokeStyle='rgba(10,4,2,.85)';q.lineWidth=7;q.beginPath();q.moveTo(x,14);q.quadraticCurveTo(x+22,70,x+8,146-k*6);q.stroke();
+    q.strokeStyle='rgba(190,150,100,.55)';q.lineWidth=2;q.beginPath();q.moveTo(x-3,16);q.quadraticCurveTo(x+19,70,x+5,144-k*6);q.stroke();
+    q.strokeStyle='rgba(120,6,6,.5)';q.lineWidth=3;q.beginPath();q.moveTo(x+1,60);q.quadraticCurveTo(x+12,90,x+8,140-k*6);q.stroke();}});
+  // parchment
+  const paper=cv(512,160,(q,w,h)=>{q.fillStyle='#d8c89a';q.fillRect(0,0,w,h);
+    for(let k=0;k<40;k++){const x=rr(0,w),y=rr(0,h),r=rr(20,90),g=q.createRadialGradient(x,y,0,x,y,r),d=R()<.5;g.addColorStop(0,d?'rgba(140,100,50,.18)':'rgba(255,248,220,.25)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(x-r,y-r,r*2,r*2);}
+    for(let k=0;k<6000;k++){q.fillStyle=`rgba(${R()<.5?'90,60,30':'255,250,230'},${rr(.05,.15)})`;q.fillRect(rr(0,w),rr(0,h),1,1);}
+    const e=q.createLinearGradient(0,0,0,h);e.addColorStop(0,'rgba(120,80,30,.35)');e.addColorStop(.12,'rgba(0,0,0,0)');e.addColorStop(.88,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(120,80,30,.4)');q.fillStyle=e;q.fillRect(0,0,w,h);
+    q.strokeStyle='rgba(130,40,20,.35)';q.lineWidth=3;q.beginPath();q.arc(rr(380,460),rr(40,110),rr(18,28),0,7);q.stroke();});
+  const S={'--hd-planks':planks,'--hd-btn':btn,'--hd-btnsel':btnSel,'--hd-btnred':btnRed,'--hd-btnfire':btnFire,'--hd-nail':nail,'--hd-sp1':sp1,'--hd-sp2':sp2,'--hd-sp3':sp3,'--hd-drips':drips,'--hd-claws':claws,'--hd-paper':paper};
+  for(const k in S)root.style.setProperty(k,url(S[k]));
+}
+
 function syncCtl(){$('sgPause').textContent=paused_?'Resume':'Pause';$('sgPause').classList.toggle('on',paused_);$('sgSpeed').textContent=speed_+'×';}
 const HINT='Tap a banner to pick a regiment, then tap the ground to send it there.';
 function hint(t){const h=$('sgHint');h.textContent=t||HINT;h.hidden=!t&&!!(B&&B.hintDone);}
