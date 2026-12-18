@@ -8535,6 +8535,7 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+{d:'2026-12-16',t:'update',h:'The Great Siege: the Maw',b:'The Gate of the Dead is gone. The dead now boil up out of the Maw, a vast plague pit, over a blighted valley that darkens from dusk to a blood moon across the three assaults.'},
 {d:'2026-12-16',t:'update',h:'Update notice on the title screen',b:'In the PC version, a new update now shows on the title screen in the game\'s own style, with a download bar and a Restart and update button, instead of a plain Windows box.'},
 
 {d:'2026-12-16',t:'update',h:'The Great Siege',b:'A new way to play from the title screen: a battle of thousands before the Gate of the Dead. Lead regiments of swordsmen, archers and knights through three growing assaults, call down Holy Fire, and face the Gravelord. Pick a Company, a Host or a Legion.'},
@@ -10798,10 +10799,10 @@ requestAnimationFrame(tick);
 return{kind,biome,rng,MISSIONS,OPT,startMission,report,snap};
 })();
 
-/* ================= SIEGE: the Great Siege, a battle of thousands before the Gate of the Dead ================= */
+/* ================= SIEGE: the Great Siege, a battle of thousands before the Maw, the great plague pit ================= */
 const SIEGE=(()=>{
 const WW=100,WH=132,MX=34,MY=34,T=.8,S=8,STEP=1/30,MAXN=9000;
-const GX=50,CAMP_Y=117,CAMP={x:55,y:123};
+const TOPV=7,GX=50,CAMP_Y=117,CAMP={x:55,y:123};
 const leftEdge=y=>7+2.5*Math.sin(y*.13)+(y>78?(y-78)*.22:0);
 const rightEdge=y=>93-2.2*Math.sin(y*.11+1);
 const topEdge=x=>17+1.4*Math.sin(x*.31);
@@ -10823,7 +10824,7 @@ const ASSAULTS=3;
 const x=new Float32Array(MAXN),y=new Float32Array(MAXN),vx=new Float32Array(MAXN),vy=new Float32Array(MAXN),hp=new Float32Array(MAXN),
   cd=new Float32Array(MAXN),hitT=new Float32Array(MAXN),ph=new Float32Array(MAXN),sx_=new Float32Array(MAXN),sy_=new Float32Array(MAXN),
   kind=new Uint8Array(MAXN),alive=new Uint8Array(MAXN),vr=new Uint8Array(MAXN),face=new Uint8Array(MAXN),
-  grp=new Int16Array(MAXN),tgt=new Int32Array(MAXN),tgtU=new Int32Array(MAXN),uid=new Int32Array(MAXN),think=new Float32Array(MAXN);
+  grp=new Int16Array(MAXN),tgt=new Int32Array(MAXN),tgtU=new Int32Array(MAXN),uid=new Int32Array(MAXN),think=new Float32Array(MAXN),born=new Float32Array(MAXN);
 let n=0,free=[],nextUid=1,B=null;
 const CS=1.25,GW=Math.ceil(WW/CS),GH=Math.ceil(WH/CS),cellStart=new Int32Array(GW*GH+1),cellItems=new Int32Array(MAXN),cellOf=new Int32Array(MAXN);
 const QS=6,QW=Math.ceil(WW/QS),QH=Math.ceil(WH/QS),qc=[new Int32Array(QW*QH),new Int32Array(QW*QH)],qx=[new Float32Array(QW*QH),new Float32Array(QW*QH)],qy=[new Float32Array(QW*QH),new Float32Array(QW*QH)];
@@ -10831,7 +10832,7 @@ const QS=6,QW=Math.ceil(WW/QS),QH=Math.ceil(WH/QS),qc=[new Int32Array(QW*QH),new
 function spawn(k,px,py,g,v){
   const i=free.length?free.pop():n++;if(i>=MAXN){n=MAXN;return -1;}
   x[i]=px;y[i]=py;vx[i]=vy[i]=0;kind[i]=k;alive[i]=1;grp[i]=g;tgt[i]=-1;tgtU[i]=0;uid[i]=nextUid++;cd[i]=Math.random()*K[k].cd;hitT[i]=0;
-  ph[i]=Math.random()*6;vr[i]=v||0;think[i]=Math.random()*.3;face[i]=Math.random()<.5?1:0;
+  ph[i]=Math.random()*6;vr[i]=v||0;think[i]=Math.random()*.3;born[i]=B?B.t:0;face[i]=Math.random()<.5?1:0;
   hp[i]=(k===6?1200+1.4*B.size.a:K[k].hp)*(K[k].team?B.diff.hp*(1+.08*B.wave):1);return i;}
 function kill(i){
   alive[i]=0;free.push(i);const k=kind[i],t=K[k].team;
@@ -10988,9 +10989,9 @@ function spawner(dt){
       if(!B.pack||B.pack.made>=PACK){B.pack={id:B.packs.length,n:0,made:0,list:[],cx:GX,cy:15,tx:50,ty:80};B.packs.push(B.pack);}
       const r=Math.random(),k=r<P.mix[0]?3:r<P.mix[0]+P.mix[1]?4:5;
       let sx=GX+(Math.random()-.5)*7,sy=7+Math.random()*3;
-      if(P.flanks&&Math.random()<.22){const side=Math.random()<.5;sy=24+Math.random()*16;sx=side?leftEdge(sy)+.3:rightEdge(sy)-.3;}
-      const i=spawn(k,sx,sy,1000+B.pack.id,(Math.random()*3)|0);if(i<0)break;B.pack.list.push(i);B.pack.n++;B.pack.made++;B.deadN++;
-      if(P.boss&&!B.boss&&P.total-P.left>=P.bossAt){B.boss=spawn(6,GX,8,1000+B.pack.id,0);B.pack.list.push(B.boss);B.bossMax=hp[B.boss];sfx('roar');caption('The Gravelord comes.');}}
+      if(P.flanks&&Math.random()<.22){const side=Math.random()<.5;sy=BURROWS[(Math.random()*3)|0]+(Math.random()-.5)*1.6;sx=side?leftEdge(sy)+.8:rightEdge(sy)-.8;}
+      const i=spawn(k,sx,sy,1000+B.pack.id,(Math.random()*(k===3?4:3))|0);if(i<0)break;B.pack.list.push(i);B.pack.n++;B.pack.made++;B.deadN++;
+      if(P.boss&&!B.boss&&P.total-P.left>=P.bossAt){B.boss=spawn(6,GX,8,1000+B.pack.id,0);B.pack.list.push(B.boss);B.bossMax=hp[B.boss];sfx('roar');B.shake=.9;B.bursts.push({x:GX,y:9,t:0});caption('The Gravelord climbs out of the Maw.');}}
     if(made&&Math.random()<.05)sfx('groan');}
   if((B.countT-=dt)<=0){B.countT=.5;B.deadN=deadAlive();B.armyN=armyAlive();
     if(!B.over){
@@ -11000,13 +11001,13 @@ function spawner(dt){
 }
 function beginAssault(){
   B.plan=assaultPlan(B.wave);B.acc=0;B.pack=null;sfx('toll');
-  if(B.wave>0)caption(B.wave===1?'But the gate was not empty.':'Then the deep halls woke.');
+  if(B.wave>0)caption(B.wave===1?'Night falls. The burrows open.':'The blood moon rises over the Maw.');
   setTimeout(()=>{if(B&&!B.over)sfx('horn');},1200);ui(true);}
 function endAssault(){
   const w=B.wave;B.plan=null;sfx('fanfare');
   caption(['The first assault broke.','The second assault broke.','The last assault broke.'][w]);
   B.wave++;B.packs=[];
-  if(B.wave>=ASSAULTS){setTimeout(()=>finish(true,'The gate fell silent.'),2600);return;}
+  if(B.wave>=ASSAULTS){setTimeout(()=>finish(true,'The Maw fell silent.'),2600);return;}
   // the wounded are bound up, and the camp sends what men it can spare
   let fresh=0;for(const r of B.regs){
     for(const i of r.members)if(alive[i])hp[i]=K[r.k].hp;
@@ -11053,77 +11054,164 @@ function paintArt(){
     p(6,9,14,17,'#3a1a4a');p(7,10,12,2,'#5a2a6a');p(12,12,2,12,'#2a0a34');p(4,10,3,9,'#3a1a4a');p(19,10,3,9,'#3a1a4a');
     p(22,2,1,26,'#4a3020');p(21,1,3,3,'#9aff6a');p(20,18,3,2,'#d8d0b8');
     const l=f?[8,15]:[9,14];p(l[0],26,3,4,'#20101e');p(l[1],26,3,4,'#20101e');});
+  const skel=f=>mk(9,13,p=>{p(2,0,4,3,'#e8e0c8');p(3,1,1,1,'#200808');p(5,1,1,1,'#200808');p(3,2,2,1,'#b8b098');
+    p(4,3,1,5,'#d8d0b8');p(2,4,5,1,'#d8d0b8');p(2,6,5,1,'#c8c0a8');p(6,4,3,1,'#d8d0b8');p(2,7,5,1,'#5a3426');
+    const l=f?[3,5]:[2,6];p(l[0],8,1,5,'#d8d0b8');p(l[1],8,1,4,'#d8d0b8');});
   ART.k=[
     set([soldier(0),soldier(1)]),set([knight(0),knight(1)]),set([soldier(0,1),soldier(1,1)]),
-    [0,1,2].map(v=>{const rag=['#7a2620','#5a3426','#6a2c3a'][v],sk=['#8a9a7a','#9aa080','#7e8e72'][v];return set([walker(0,rag,sk,0),walker(1,rag,sk,1)]);}),
+    [0,1,2].map(v=>{const rag=['#7a2620','#5a3426','#6a2c3a'][v],sk=['#8a9a7a','#9aa080','#7e8e72'][v];return set([walker(0,rag,sk,0),walker(1,rag,sk,1)]);}).concat([set([skel(0),skel(1)])]),
     set([walker(0,'#8a3020','#b4bca4',1),walker(1,'#8a3020','#b4bca4',1)]),
     set([brute(0),brute(1)]),set([boss(0),boss(1)])];
   ART.glow=mk(64,64,(p,q)=>{const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,170,70,.9)');g.addColorStop(.4,'rgba(255,120,40,.35)');g.addColorStop(1,'rgba(255,90,20,0)');q.fillStyle=g;q.fillRect(0,0,64,64);});
+  ART.glowG=mk(64,64,(p,q)=>{const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(150,255,80,.85)');g.addColorStop(.4,'rgba(90,200,50,.3)');g.addColorStop(1,'rgba(40,120,20,0)');q.fillStyle=g;q.fillRect(0,0,64,64);});
+  ART.shade=mk(64,64,(p,q)=>{const g=q.createRadialGradient(32,26,0,32,32,32);g.addColorStop(0,'rgba(0,0,0,.85)');g.addColorStop(.55,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,64,64);});
+  ART.mist=mk(64,64,(p,q)=>{const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(120,170,90,.5)');g.addColorStop(1,'rgba(120,170,90,0)');q.fillStyle=g;q.fillRect(0,0,64,64);});
   ART.fire=mk(64,64,(p,q)=>{const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,240,170,.95)');g.addColorStop(.35,'rgba(255,150,40,.7)');g.addColorStop(.7,'rgba(200,50,10,.35)');g.addColorStop(1,'rgba(120,20,0,0)');q.fillStyle=g;q.fillRect(0,0,64,64);});
 }
 const rnd=(a,b)=>a+Math.random()*(b-a);
+const PX=GX,PY=6.6,PRX=17,PRY=8.6,BURROWS=[27,33,39];
 function paintField(){
-  const c=document.createElement('canvas');c.width=(WW+2*MX)*S;c.height=(WH+2*MY)*S;const q=c.getContext('2d'),X0=-MX*S,Y0=-MY*S,W_=c.width,H_=c.height,X1=X0+W_;
-  q.translate(MX*S,MY*S);q.fillStyle='#9a8f78';q.fillRect(X0,Y0,W_,H_);
-  for(let k=0;k<260;k++){const gx=rnd(X0,X1),gy=rnd(Y0,H_+Y0),r=rnd(20,90),g=q.createRadialGradient(gx,gy,0,gx,gy,r),pal=['118,108,88','170,160,136','128,122,96','104,110,76'][k%4];
-    g.addColorStop(0,'rgba('+pal+',.45)');g.addColorStop(1,'rgba('+pal+',0)');q.fillStyle=g;q.fillRect(gx-r,gy-r,r*2,r*2);}
-  const dots=['#8f846c','#a59a80','#8a8068','#b3a98e','#7e7560','#6e6a4c'];
-  for(let k=0;k<52000;k++){q.fillStyle=dots[k%6];q.fillRect(rnd(X0,X1)|0,rnd(Y0,H_+Y0)|0,1+(k%3===0),1);}
-  // the worn road from the stairs down to the camp
-  q.strokeStyle='rgba(196,184,156,.45)';q.lineWidth=7*S;q.lineCap='round';q.beginPath();q.moveTo(50*S,16*S);q.bezierCurveTo(48*S,50*S,60*S,85*S,55*S,122*S);q.stroke();
-  q.strokeStyle='rgba(120,108,84,.25)';q.lineWidth=S;q.stroke();
-  // tufts
-  for(let k=0;k<900;k++){const gy=rnd(14,WH),edge=Math.random()<.5?leftEdge(gy)+rnd(0,6):rightEdge(gy)-rnd(0,6),gx=Math.random()<.7?edge:rnd(8,92);
-    q.fillStyle=['#6a6e44','#5a6038','#7a7a4c'][k%3];q.fillRect(gx*S|0,gy*S|0,2,2);q.fillRect(gx*S+2|0,gy*S-1|0,1,2);}
-  // water on the lower left
+  const c=document.createElement('canvas');c.width=(WW+2*MX)*S;c.height=(WH+2*MY)*S;const q=c.getContext('2d'),X0=-MX*S,Y0=-MY*S,W_=c.width,H_=c.height,X1=X0+W_,Y1=Y0+H_;
+  q.translate(MX*S,MY*S);
+  const blot=(gx,gy,r,rgb,a)=>{const g=q.createRadialGradient(gx,gy,0,gx,gy,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');q.fillStyle=g;q.fillRect(gx-r,gy-r,r*2,r*2);};
+  const E=(ex,ey,rx,ry)=>{q.beginPath();q.ellipse(ex*S,ey*S,rx*S,ry*S,0,0,7);};
+  // the ground: rot near the Maw, dead grass over the valley, and living grass only round the camp
+  const gg=q.createLinearGradient(0,Y0,0,Y1);gg.addColorStop(0,'#3a302c');gg.addColorStop(.25,'#463f33');gg.addColorStop(.55,'#4f4a37');gg.addColorStop(.78,'#4a5434');gg.addColorStop(1,'#3d6532');
+  q.fillStyle=gg;q.fillRect(X0,Y0,W_,H_);
+  for(let k=0;k<300;k++)blot(rnd(X0,X1),rnd(Y0,Y1),rnd(20,90),['84,78,56','62,56,44','92,86,62','58,66,42','72,56,50'][k%5],.4);
+  for(let k=0;k<80;k++)blot(rnd(X0,X1),rnd(98,WH+MY)*S,rnd(20,70),['62,112,52','74,124,58'][k%2],.35);
+  for(let k=0;k<70;k++){const a=rnd(0,7),d=Math.pow(Math.random(),.7)*40;blot((PX+Math.cos(a)*d*1.2)*S,(PY+6+Math.abs(Math.sin(a))*d)*S,rnd(20,70),k%4?'38,24,32':'72,104,38',k%4?.5:.3);}
+  const GRN=['#3c7a38','#468a3a','#52983e','#3a6c34'],DED=['#57533d','#625d44','#6c6448','#4c4936','#5a4c3c'];
+  for(let k=0;k<11000;k++){const gy=rnd(-MY,WH+MY),gx=rnd(-MX,WW+MX),green=gy>92+Math.random()*30;
+    q.fillStyle=green?GRN[k%4]:DED[k%5];const px=gx*S|0,py=gy*S|0;q.fillRect(px,py,1,2+(k%3));if(k%3===0)q.fillRect(px+2,py+1,1,2);}
+  const dots=['#4a4434','#5e5640','#3e3a2e','#6a6248','#443a30','#3a3a2a'];
+  for(let k=0;k<30000;k++){q.fillStyle=dots[k%6];q.fillRect(rnd(X0,X1)|0,rnd(Y0,Y1)|0,1+(k%3===0),1);}
+  // the muddy track the dead have worn from the Maw to the camp
+  q.lineCap='round';
+  q.strokeStyle='rgba(52,38,28,.5)';q.lineWidth=7*S;q.beginPath();q.moveTo(50*S,16*S);q.bezierCurveTo(48*S,50*S,60*S,85*S,55*S,122*S);q.stroke();
+  q.strokeStyle='rgba(30,20,14,.35)';q.lineWidth=S*.5;for(const o of [-1.6,1.6]){q.beginPath();q.moveTo((50+o)*S,16*S);q.bezierCurveTo((48+o)*S,50*S,(60+o)*S,85*S,(55+o)*S,122*S);q.stroke();}
+  // the bog on the lower left
   q.save();q.beginPath();q.moveTo(X0,70*S);q.bezierCurveTo(-14*S,72*S,-4*S,76*S,0,78*S);for(let yy=78;yy<=WH+MY;yy++)q.lineTo((leftEdge(yy)-1.2)*S,yy*S);q.lineTo(X0,(WH+MY)*S);q.closePath();q.clip();
-  const wg=q.createLinearGradient(0,70*S,0,WH*S);wg.addColorStop(0,'#2a5462');wg.addColorStop(1,'#1c4050');q.fillStyle=wg;q.fillRect(X0,66*S,(MX+36)*S,90*S);
-  q.strokeStyle='rgba(170,210,215,.25)';q.lineWidth=1;for(let k=0;k<260;k++){const a=rnd(-MX,26)*S,b=rnd(72,WH+MY)*S;q.beginPath();q.moveTo(a,b);q.lineTo(a+rnd(4,14),b);q.stroke();}
+  const wg=q.createLinearGradient(0,70*S,0,WH*S);wg.addColorStop(0,'#26362c');wg.addColorStop(1,'#1a2820');q.fillStyle=wg;q.fillRect(X0,66*S,(MX+36)*S,90*S);
+  for(let k=0;k<40;k++)blot(rnd(-MX,24)*S,rnd(72,WH+MY)*S,rnd(20,50),'70,90,50',.18);
+  q.strokeStyle='rgba(150,170,110,.22)';q.lineWidth=1;for(let k=0;k<200;k++){const a=rnd(-MX,26)*S,b=rnd(72,WH+MY)*S;q.beginPath();q.moveTo(a,b);q.lineTo(a+rnd(4,14),b);q.stroke();}
+  for(let k=0;k<14;k++){const a=rnd(-MX+2,22)*S,b=rnd(80,WH+MY-2)*S;q.fillStyle='#2a2018';q.fillRect(a,b,5,3);q.fillStyle='#3a2c20';q.fillRect(a+1,b-1,3,2);}
   q.restore();
-  // rock: the cliff all round the valley
-  const rock=(path)=>{q.save();q.beginPath();path();q.closePath();q.clip();
-    q.fillStyle='#6e6a64';q.fillRect(X0,Y0,W_,H_);
-    for(let k=0;k<4200;k++){const a=rnd(X0,X1),b=rnd(Y0,H_+Y0),h=rnd(8,40);q.fillStyle=['#7c7872','#5e5a56','#86817a','#55514e'][k%4];q.fillRect(a|0,b|0,rnd(1,3)|0,h|0);}
-    for(let k=0;k<220;k++){const a=rnd(X0,X1),b=rnd(Y0,H_+Y0);q.fillStyle='rgba(30,26,24,.35)';q.fillRect(a,b,rnd(6,20),rnd(3,8));}
+  for(let yy=76;yy<WH+MY;yy+=.35){const e=leftEdge(yy)-1.2+rnd(-1,.6);for(let j=0;j<2;j++){q.fillStyle=['#5a6a3a','#4a5a30','#6a7444'][j+(yy*7|0)%2];q.fillRect(e*S+rnd(-6,4)|0,yy*S-rnd(2,7)|0,1,rnd(4,8)|0);}}
+  // rock all round the valley, dark and dead
+  const rock=(path,base,pal)=>{q.save();q.beginPath();path();q.closePath();q.clip();
+    q.fillStyle=base;q.fillRect(X0,Y0,W_,H_);
+    for(let k=0;k<4200;k++){const a=rnd(X0,X1),b=rnd(Y0,Y1),h=rnd(8,40);q.fillStyle=pal[k%4];q.fillRect(a|0,b|0,rnd(1,3)|0,h|0);}
+    for(let k=0;k<220;k++){q.fillStyle='rgba(20,16,14,.4)';q.fillRect(rnd(X0,X1),rnd(Y0,Y1),rnd(6,20),rnd(3,8));}
     q.restore();};
-  rock(()=>{q.moveTo(X0,Y0);q.lineTo(X0,topEdge(0)*S);for(let xx=0;xx<=WW;xx+=.5)q.lineTo(xx*S,(onStairs(xx)?(xx<46||xx>54?14:16.5):topEdge(xx))*S);q.lineTo(X1,topEdge(WW)*S);q.lineTo(X1,Y0);});
-  rock(()=>{q.moveTo(X0,Y0);for(let yy=0;yy<=78;yy+=.5)q.lineTo(leftEdge(yy)*S,yy*S);q.lineTo(-4*S,76*S);q.bezierCurveTo(-8*S,74*S,-14*S,71*S,X0,70*S);});
-  rock(()=>{q.moveTo(X1,Y0);for(let yy=0;yy<=WH+MY;yy+=.5)q.lineTo(rightEdge(yy)*S,yy*S);q.lineTo(X1,(WH+MY)*S);});
-  // shadow where cliff meets ground
-  const lip=(fx)=>{q.strokeStyle='rgba(20,16,12,.35)';q.lineWidth=S*.9;q.beginPath();fx();q.stroke();q.strokeStyle='rgba(20,16,12,.7)';q.lineWidth=2;q.beginPath();fx();q.stroke();};
-  lip(()=>{for(let xx=0;xx<=WW;xx+=.5){const yy=onStairs(xx)?(xx<46||xx>54?14:16.5):topEdge(xx);xx?q.lineTo(xx*S,yy*S+3):q.moveTo(0,yy*S+3);}});
+  const RK=['#5a5650','#46423e','#635e57','#3e3a37'];
+  rock(()=>{q.moveTo(X0,Y0);q.lineTo(X0,topEdge(0)*S);for(let xx=0;xx<=WW;xx+=.5)q.lineTo(xx*S,topEdge(xx)*S);q.lineTo(X1,topEdge(WW)*S);q.lineTo(X1,Y0);},'#3a2e28',['#4a3a2e','#30241e','#54402f','#2a201a']);
+  rock(()=>{q.moveTo(X0,Y0);for(let yy=0;yy<=78;yy+=.5)q.lineTo(leftEdge(yy)*S,yy*S);q.lineTo(-4*S,76*S);q.bezierCurveTo(-8*S,74*S,-14*S,71*S,X0,70*S);},'#4e4a45',RK);
+  rock(()=>{q.moveTo(X1,Y0);for(let yy=0;yy<=WH+MY;yy+=.5)q.lineTo(rightEdge(yy)*S,yy*S);q.lineTo(X1,(WH+MY)*S);},'#4e4a45',RK);
+  const lip=(fx)=>{q.strokeStyle='rgba(14,10,8,.4)';q.lineWidth=S*.9;q.beginPath();fx();q.stroke();q.strokeStyle='rgba(14,10,8,.75)';q.lineWidth=2;q.beginPath();fx();q.stroke();};
+  lip(()=>{for(let xx=0;xx<=WW;xx+=.5){const yy=topEdge(xx);xx?q.lineTo(xx*S,yy*S+3):q.moveTo(0,yy*S+3);}});
   lip(()=>{for(let yy=0;yy<=78;yy+=.5){const e=leftEdge(yy);yy?q.lineTo(e*S+3,yy*S):q.moveTo(e*S+3,0);}});
   lip(()=>{for(let yy=0;yy<=WH+MY;yy+=.5){const e=rightEdge(yy);yy?q.lineTo(e*S-3,yy*S):q.moveTo(e*S-3,0);}});
-  // pines on the heights
-  const pine=(px,py,s)=>{q.fillStyle='rgba(10,10,8,.35)';q.beginPath();q.ellipse(px+s*.5,py+s*.15,s*.7,s*.28,0,0,7);q.fill();
-    [['#18301f',1],['#21402a',.74],['#2c5234',.48]].forEach(([col,f],j)=>{q.fillStyle=col;q.beginPath();q.moveTo(px,py-s*(2.2-j*.55));q.lineTo(px-s*.75*f-1,py-s*(.2+j*.5));q.lineTo(px+s*.75*f+1,py-s*(.2+j*.5));q.closePath();q.fill();});
-    q.fillStyle='#3a2a1c';q.fillRect(px-1,py-s*.2,2,s*.3);};
+  // the heights: dark pines and dead trees, more of them dead the nearer they stand to the Maw
+  const pine=(px,py,s)=>{q.fillStyle='rgba(8,8,6,.35)';q.beginPath();q.ellipse(px+s*.5,py+s*.15,s*.7,s*.28,0,0,7);q.fill();
+    [['#122217',1],['#18301f',.74],['#1f3a26',.48]].forEach(([col,f],j)=>{q.fillStyle=col;q.beginPath();q.moveTo(px,py-s*(2.2-j*.55));q.lineTo(px-s*.75*f-1,py-s*(.2+j*.5));q.lineTo(px+s*.75*f+1,py-s*(.2+j*.5));q.closePath();q.fill();});
+    q.fillStyle='#2a2016';q.fillRect(px-1,py-s*.2,2,s*.3);};
+  const dead=(px,py,s)=>{q.fillStyle='rgba(8,8,6,.3)';q.beginPath();q.ellipse(px+s*.4,py+s*.1,s*.5,s*.2,0,0,7);q.fill();
+    q.strokeStyle='#2a221c';q.lineWidth=Math.max(1.5,s*.14);q.beginPath();q.moveTo(px,py);q.lineTo(px+rnd(-2,2),py-s*1.9);q.stroke();
+    q.lineWidth=Math.max(1,s*.08);for(let j=0;j<4;j++){const h=py-s*(.7+j*.3),d=(j%2?1:-1)*s*rnd(.4,.8);q.beginPath();q.moveTo(px,h);q.lineTo(px+d,h-s*rnd(.3,.6));q.lineTo(px+d*1.2,h-s*rnd(.6,.9));q.stroke();}};
+  const nearMaw=(xx,yy)=>((xx-PX)/(PRX*1.6))**2+((yy-PY)/(PRY*1.6))**2<1;
   const trees=[];
   for(let k=0;k<1100;k++){const yy=rnd(-MY,WH+MY),side=k%3,far=Math.random()<.5?rnd(.5,9):rnd(.5,MX);let xx;
-    if(side===0){xx=leftEdge(yy)-far;if(yy>70)continue;}else if(side===1){xx=rightEdge(yy)+far;}else{xx=rnd(-MX,WW+MX);const tp=topEdge(xx);if(onStairs(xx)||xx>36&&xx<64)continue;if(yy>tp-.5)continue;}
-    trees.push([xx*S,yy*S,rnd(1.3,2.4)*S]);}
-  trees.sort((a,b)=>a[1]-b[1]).forEach(t=>pine(...t));
-  // the Gate of the Dead, cut into the mountain
-  const gx=GX*S;q.fillStyle='rgba(0,0,0,.35)';q.fillRect(gx-13*S,1*S,26*S,13.5*S);
-  q.fillStyle='#8a8478';q.fillRect(gx-12*S,10*S,24*S,4*S);q.fillStyle='#a49c8e';q.fillRect(gx-12*S,10*S,24*S,1*S);
-  q.fillStyle='#b8b0a0';q.beginPath();q.moveTo(gx-10*S,3.2*S);q.lineTo(gx,0);q.lineTo(gx+10*S,3.2*S);q.closePath();q.fill();
-  q.fillStyle='#8a8274';q.fillRect(gx-10.5*S,3*S,21*S,1.2*S);
-  for(const cx_ of [-9,-6.3,6.3,9]){q.fillStyle='#c4bcaa';q.fillRect(gx+(cx_-1.1)*S,4*S,2.2*S,6.5*S);q.fillStyle='#958d7e';q.fillRect(gx+(cx_+.4)*S,4*S,.7*S,6.5*S);
-    q.fillStyle='#d8d0be';q.fillRect(gx+(cx_-1.3)*S,3.8*S,2.6*S,.6*S);q.fillRect(gx+(cx_-1.3)*S,10*S,2.6*S,.6*S);q.fillStyle='#e0b040';q.fillRect(gx+(cx_-1.1)*S,6.5*S,2.2*S,.3*S);}
-  q.fillStyle='#0a0705';q.beginPath();q.moveTo(gx-3.6*S,11*S);q.lineTo(gx-3.6*S,6*S);q.lineTo(gx,3.8*S);q.lineTo(gx+3.6*S,6*S);q.lineTo(gx+3.6*S,11*S);q.closePath();q.fill();
-  const dg=q.createLinearGradient(gx-3.6*S,0,gx+3.6*S,0);dg.addColorStop(0,'rgba(255,130,40,.35)');dg.addColorStop(.25,'rgba(255,130,40,0)');dg.addColorStop(.75,'rgba(255,130,40,0)');dg.addColorStop(1,'rgba(255,130,40,.35)');q.fillStyle=dg;q.fillRect(gx-3.6*S,5*S,7.2*S,6*S);
-  for(let s=0;s<7;s++){const w=8+s*.9,yy=11+s*.8;q.fillStyle=s%2?'#a29a8a':'#bab2a2';q.fillRect(gx-w/2*S,yy*S,w*S,.8*S);q.fillStyle='rgba(40,34,28,.5)';q.fillRect(gx-w/2*S,(yy+.7)*S,w*S,.12*S);}
-  for(const bx of [-5.2,5.2]){q.fillStyle='#2a2420';q.fillRect(gx+(bx-.5)*S,9.6*S,1*S,1.6*S);q.fillStyle='#ffb040';q.fillRect(gx+(bx-.4)*S,9.2*S,.8*S,.5*S);}
-  // your camp
-  q.fillStyle='rgba(60,46,30,.35)';q.fillRect(16*S,CAMP_Y*S,72*S,1.2*S);
+    if(side===0){xx=leftEdge(yy)-far;if(yy>70)continue;}else if(side===1){xx=rightEdge(yy)+far;}else{xx=rnd(-MX,WW+MX);if(yy>topEdge(xx)-.5||nearMaw(xx,yy))continue;}
+    if(nearMaw(xx,yy))continue;
+    const rot=Math.max(.35,Math.min(.95,1-(yy+10)/70));trees.push([xx*S,yy*S,rnd(1.3,2.4)*S,Math.random()<rot]);}
+  trees.sort((a,b)=>a[1]-b[1]).forEach(t=>t[3]?dead(t[0],t[1],t[2]):pine(t[0],t[1],t[2]));
+  // the burrows in the valley walls where the flanking dead break out
+  for(const by of BURROWS)for(const side of [0,1]){const bx=(side?rightEdge(by)-.6:leftEdge(by)+.6);
+    for(let k=0;k<26;k++){q.fillStyle=['#3a2c22','#2a2018','#4a3828'][k%3];q.beginPath();q.ellipse((bx+(side?-1:1)*rnd(.5,3))*S,(by+rnd(-1.6,1.6))*S,rnd(3,7),rnd(2,4),0,0,7);q.fill();}
+    E(bx,by,1.7,1.2);q.fillStyle='#1a120e';q.fill();E(bx,by+.15,1.3,.9);q.fillStyle='#050303';q.fill();
+    q.fillStyle='#d8ceb0';for(let k=0;k<4;k++)q.fillRect((bx+rnd(-2,2))*S,(by+rnd(.6,1.6))*S,3,1);}
+  // what is left of the people who lived here
+  const stone=(px,py)=>{const w=rnd(.9,1.3)*S,h=rnd(1.2,1.8)*S;q.save();q.translate(px,py);q.rotate(rnd(-.25,.25));
+    q.fillStyle='rgba(0,0,0,.3)';q.fillRect(-w/2+2,-1,w,3);
+    if(Math.random()<.3){q.fillStyle='#4a4038';q.fillRect(-1.5,-h*1.2,3,h*1.2);q.fillRect(-w/2,-h*.85,w,3);}
+    else{q.fillStyle='#7a7870';q.beginPath();q.moveTo(-w/2,0);q.lineTo(-w/2,-h+w/2);q.arc(0,-h+w/2,w/2,Math.PI,0);q.lineTo(w/2,0);q.closePath();q.fill();
+      q.fillStyle='#57554e';q.fillRect(w/2-2,-h+w/2,2,h-w/2);q.fillStyle='#4a4842';q.fillRect(-w/4,-h*.6,w/2,1);}
+    q.restore();};
+  const skull=(px,py)=>{q.fillStyle='#d8d0b8';q.fillRect(px,py,3,3);q.fillStyle='#2a1a14';q.fillRect(px,py+1,1,1);q.fillRect(px+2,py+1,1,1);};
+  const bone=(px,py)=>{q.fillStyle='#c8bea2';q.fillRect(px,py,4,1);q.fillRect(px-1,py-1,1,1);q.fillRect(px+4,py+1,1,1);};
+  for(let k=0;k<26;k++)stone(rnd(10,28)*S,rnd(86,104)*S);
+  for(let k=0;k<18;k++)stone(rnd(70,88)*S,rnd(40,60)*S);
+  for(let k=0;k<30;k++)stone(rnd(12,90)*S,rnd(20,110)*S);
+  for(let k=0;k<170;k++){const yy=Math.random()<.6?rnd(16,36):rnd(16,WH),xx=rnd(8,92);(k%3?bone:skull)(xx*S|0,yy*S|0);}
+  // heaps of the fallen near the Maw
+  for(let k=0;k<22;k++){const a=rnd(.2,Math.PI-.2),d=rnd(1.05,1.9),px=(PX+Math.cos(a)*PRX*d*1.1)*S,py=(PY+Math.sin(a)*PRY*d+2)*S;if(py/S<topEdge(px/S)+.5)continue;
+    for(let j=0;j<7;j++){q.fillStyle=['#3a2a26','#4a3630','#2e3a2a','#56463a'][j%4];q.beginPath();q.ellipse(px+rnd(-8,8),py+rnd(-3,3),rnd(3,6),rnd(1.5,3),rnd(0,3),0,7);q.fill();}
+    q.fillStyle='#8a9a7a';q.fillRect(px+rnd(-5,5),py-3,2,2);skull(px+rnd(-6,4)|0,py|0);}
+  // spikes with heads on them along the track
+  for(const [sxp,syp] of [[44,30],[57,34],[42,52],[63,58],[46,76],[64,84],[48,100],[62,106]]){const px=sxp*S,py=syp*S;
+    q.fillStyle='rgba(0,0,0,.3)';q.fillRect(px,py,6,2);q.fillStyle='#4a3424';q.fillRect(px-1,py-2.3*S,2,2.3*S);skull(px-1,py-2.3*S-3);}
+  // burnt-out farms
+  for(const [hx,hy] of [[17,58],[83,96],[24,108]]){blot(hx*S,hy*S,3.5*S,'14,10,8',.7);
+    q.strokeStyle='#1a120c';q.lineWidth=3;q.strokeRect((hx-2)*S,(hy-1.6)*S,4*S,3.2*S);q.lineWidth=2;q.beginPath();q.moveTo((hx-2)*S,(hy-1.6)*S);q.lineTo((hx+1)*S,(hy+1)*S);q.moveTo((hx+2)*S,(hy-1.6)*S);q.lineTo(hx*S,(hy-.4)*S);q.stroke();
+    for(let k=0;k<10;k++){q.fillStyle=k%2?'#2a1e16':'#3a2a1e';q.fillRect((hx+rnd(-2.5,2.5))*S,(hy+rnd(-2,2))*S,rnd(4,9),2);}}
+  for(let k=0;k<9;k++){const xx=rnd(12,90),yy=rnd(30,100);if(Math.abs(xx-(50+((yy-16)/106)*5))<6)continue;dead(xx*S,yy*S,rnd(1.4,2.2)*S);}
+  // ichor puddles seeping from the rot
+  for(let k=0;k<26;k++){const xx=PX+rnd(-24,24),yy=rnd(16,34);q.fillStyle='rgba(80,120,36,.55)';q.beginPath();q.ellipse(xx*S,yy*S,rnd(3,9),rnd(1.5,4),0,0,7);q.fill();q.fillStyle='rgba(160,220,80,.35)';q.fillRect(xx*S-1,yy*S-1,2,1);}
+  // THE MAW: the earth torn open, and the dead boiling up out of it
+  for(let k=0;k<30;k++){let a=Math.PI*2*k/30+rnd(-.1,.1),px=PX+Math.cos(a)*PRX*.95,py=PY+Math.sin(a)*PRY*.95;const len=rnd(6,18);
+    q.strokeStyle='rgba(12,8,6,.8)';q.lineWidth=rnd(2,4);q.beginPath();q.moveTo(px*S,py*S);
+    for(let j=0;j<6;j++){a+=rnd(-.45,.45);px+=Math.cos(a)*len/6;py+=Math.sin(a)*len/6*.85;q.lineTo(px*S,py*S);}q.stroke();
+    if(k%3===0){q.strokeStyle='rgba(150,240,80,.3)';q.lineWidth=1;q.stroke();}}
+  for(let k=0;k<600;k++){const a=rnd(0,7),r=rnd(1,1.5),px=PX+Math.cos(a)*PRX*r,py=PY+Math.sin(a)*PRY*r;
+    q.fillStyle=['#4a3a2c','#3a2c22','#5a4634','#2e241c','#6a5440'][k%5];q.beginPath();q.ellipse(px*S,py*S,rnd(3,9),rnd(2,6),0,0,7);q.fill();}
+  // a ragged hole, not a neat bowl
+  const NZ=[];for(let k=0;k<96;k++)NZ.push(0);for(let o=1;o<=4;o++){const ph=rnd(0,7),am=rnd(.03,.07)/o*2;for(let k=0;k<96;k++)NZ[k]+=am*Math.sin(k/96*Math.PI*2*(o*2+1)+ph);}
+  for(let k=0;k<96;k++)NZ[k]+=rnd(-.02,.02);
+  const R=(ex,ey,rx,ry)=>{q.beginPath();for(let k=0;k<96;k++){const a=k/96*Math.PI*2,f=1+NZ[k];k?q.lineTo((ex+Math.cos(a)*rx*f)*S,(ey+Math.sin(a)*ry*f)*S):q.moveTo((ex+Math.cos(a)*rx*f)*S,(ey+Math.sin(a)*ry*f)*S);}q.closePath();};
+  R(PX,PY,PRX*1.06,PRY*1.08);q.fillStyle='#24180f';q.fill();
+  const WALL=['#3a2a20','#30221a','#281c16','#201612','#18100e','#100a0a','#080505'];
+  WALL.forEach((col,s_)=>{const f=1-s_*.1;R(PX,PY+s_*.32,PRX*f,PRY*f);q.fillStyle=col;q.fill();
+    q.strokeStyle='rgba(90,66,46,.35)';q.lineWidth=1;q.stroke();});
+  // roots hanging down the walls, and the ribs of things half buried in them
+  for(let k=0;k<46;k++){const a=rnd(0,7),f=rnd(.8,.98),px=PX+Math.cos(a)*PRX*f,py=PY+Math.sin(a)*PRY*f,len=rnd(.12,.4);
+    q.strokeStyle=['#4a3424','#3a2a1c','#56402a'][k%3];q.lineWidth=rnd(1.5,3);q.beginPath();q.moveTo(px*S,py*S);
+    let x_=px,y_=py;for(let j=0;j<4;j++){x_+=(PX-px)*len/4+rnd(-.4,.4);y_+=(PY-py)*len/4+rnd(-.3,.3);q.lineTo(x_*S,y_*S);}q.stroke();}
+  for(let k=0;k<12;k++){const a=rnd(0,7),f=rnd(.72,.92),px=(PX+Math.cos(a)*PRX*f)*S,py=(PY+Math.sin(a)*PRY*f)*S,sz=rnd(5,9);
+    q.strokeStyle='#d0c6a6';q.lineWidth=1.5;q.beginPath();q.moveTo(px-sz,py);q.lineTo(px+sz,py);q.stroke();
+    for(let j=-2;j<=2;j++){q.beginPath();q.arc(px+j*sz*.4,py+sz*.35,sz*.38,Math.PI*1.05,Math.PI*1.95);q.stroke();}}
+  // the rot growing over the rim: swollen flesh and weeping pustules
+  for(let k=0;k<70;k++){const a=rnd(0,7),f=rnd(.95,1.2),px=(PX+Math.cos(a)*PRX*f)*S,py=(PY+Math.sin(a)*PRY*f)*S,r=rnd(3,8);
+    q.fillStyle=['#5a2a3a','#4a2232','#6a3444'][k%3];q.beginPath();q.ellipse(px,py,r*1.3,r,rnd(0,3),0,7);q.fill();
+    q.fillStyle='#7a4454';q.beginPath();q.ellipse(px-r*.3,py-r*.3,r*.5,r*.35,0,0,7);q.fill();
+    if(k%2){q.fillStyle='#b8d04a';q.fillRect(px+rnd(-r,r)|0,py+rnd(-r*.5,r*.5)|0,2,2);q.fillStyle='#e8ff9a';q.fillRect(px|0,py-1|0,1,1);}}
+  q.save();E(PX,PY+1.4,PRX*.6,PRY*.52);q.clip();
+  for(let k=0;k<800;k++){const a=rnd(0,7),r=Math.sqrt(Math.random()),px=(PX+Math.cos(a)*PRX*.6*r)*S,py=(PY+1.4+Math.sin(a)*PRY*.52*r)*S;
+    q.globalAlpha=.3+.5*(1-r*.7);q.fillStyle=['#3c4a34','#4a3a34','#2e3a2a','#56604a'][k%4];q.fillRect(px-2,py-2,4,5);
+    q.fillStyle=['#6a7a5a','#7a8a6a','#8a9a7a'][k%3];q.fillRect(px-1.5,py-4.5,3,3);if(k%3===0)q.fillRect(px+(k%2?2:-3),py-7,1,4);}
+  q.globalAlpha=1;
+  const pg=q.createRadialGradient(PX*S,(PY+1.5)*S,0,PX*S,(PY+1.5)*S,PRX*.7*S);pg.addColorStop(0,'rgba(130,230,60,.22)');pg.addColorStop(.5,'rgba(60,150,40,.08)');pg.addColorStop(1,'rgba(0,0,0,0)');
+  q.fillStyle=pg;q.fillRect((PX-PRX)*S,(PY-PRY)*S,PRX*2*S,PRY*2*S);q.restore();
+  // the slope of churned mud where they climb out
+  q.beginPath();q.moveTo(43.5*S,17.8*S);q.lineTo(56.5*S,17.8*S);q.lineTo(54.2*S,9.5*S);q.lineTo(45.8*S,9.5*S);q.closePath();
+  const rg=q.createLinearGradient(0,9.5*S,0,17.8*S);rg.addColorStop(0,'#0e0907');rg.addColorStop(.45,'#2a1d15');rg.addColorStop(1,'#3e2e22');q.fillStyle=rg;q.fill();
+  for(let k=0;k<160;k++){const yy=rnd(10,17.6),half=4.2+(yy-9.5)/8.3*2.3,xx=50+rnd(-half,half);q.fillStyle=yy<12?'#1a120e':['#4a3828','#2e2018','#56402e'][k%3];q.fillRect(xx*S|0,yy*S|0,rnd(2,5)|0,2);}
+  for(let k=0;k<14;k++)(k%2?bone:skull)(rnd(46,54)*S|0,rnd(12,17)*S|0);
+  // your camp, behind a stake wall
+  q.fillStyle='rgba(30,22,14,.4)';q.fillRect(16*S,CAMP_Y*S,72*S,1.2*S);
+  for(let xx=16;xx<=88;xx+=.7){if(xx>49&&xx<61)continue;const px=xx*S,py=CAMP_Y*S,h=rnd(1.3,1.7)*S;
+    q.fillStyle='#160c06';q.fillRect(px-2,py-h-1,5,h+2);q.fillStyle=xx*10%3<1.5?'#7a5434':'#6a4628';q.fillRect(px-1,py-h+2,3,h-2);q.fillStyle='#a8784a';q.fillRect(px-1,py-h+2,1,h-2);
+    q.fillStyle='#7a5434';q.fillRect(px,py-h,1,2);}
+  q.fillStyle='#4a3020';q.fillRect(15.5*S,(CAMP_Y-.9)*S,73*S,2);
   for(let k=0;k<28;k++){const px=(rnd(22,86))*S,py=(CAMP_Y+1.5+(k%4)*2.8+rnd(0,1))*S,s=rnd(1.5,2.3)*S;
     q.fillStyle='rgba(0,0,0,.3)';q.beginPath();q.ellipse(px+3,py+2,s*.9,s*.35,0,0,7);q.fill();
-    q.fillStyle=k%5?'#e6dcc4':'#2f55b8';q.beginPath();q.moveTo(px,py-s);q.lineTo(px-s,py);q.lineTo(px+s,py);q.closePath();q.fill();
+    q.fillStyle=k%5?'#cfc2a4':'#2f55b8';q.beginPath();q.moveTo(px,py-s);q.lineTo(px-s,py);q.lineTo(px+s,py);q.closePath();q.fill();
     q.fillStyle='rgba(0,0,0,.25)';q.beginPath();q.moveTo(px,py-s);q.lineTo(px,py);q.lineTo(px+s,py);q.closePath();q.fill();q.fillStyle='#3a2a1c';q.fillRect(px-1,py-s*.5,2,s*.5);}
+  for(const tx of [48.6,61.4]){q.fillStyle='#2a1a10';q.fillRect(tx*S-1,(CAMP_Y-2.4)*S,3,2.4*S);q.fillStyle='#ffb040';q.fillRect(tx*S-2,(CAMP_Y-2.7)*S,5,4);q.fillStyle='#fff0a0';q.fillRect(tx*S,(CAMP_Y-2.6)*S,2,2);}
   return c;}
 let decal=null,dq=null;
 function stampCorpse(i){if(!dq)return;const k=kind[i],px=x[i]*S,py=y[i]*S,big=k===5?2:k===6?4:1;
-  const col=K[k].team?['#5a2420','#4a2e22','#5a2632'][vr[i]]:k===1?'#4a2c1c':'#24407a';
+  const col=K[k].team?['#5a2420','#4a2e22','#5a2632','#8a8270'][vr[i]]:k===1?'#4a2c1c':'#24407a';
   if(blood){dq.fillStyle='rgba(120,10,10,.55)';dq.fillRect(px-2*big+rnd(-1,1),py-1+rnd(-1,1),3*big+rnd(0,2),2*big);}
   dq.fillStyle=col;dq.fillRect(px-2*big,py-1,4*big,2*big);dq.fillStyle=K[k].team?'#7e8a6e':'#a8aebb';dq.fillRect(px+(Math.random()<.5?-3:2)*big,py-1,big+.5,big+.5);}
 
@@ -11133,9 +11221,9 @@ const toS=(wx,wy)=>[(wx-cam.x)*cam.z+W/2,(wy-cam.y)*cam.z*T+H/2];
 const toW=(px,py)=>({x:(px-W/2)/cam.z+cam.x,y:(py-H/2)/(cam.z*T)+cam.y});
 const rowHead=new Int32Array(WH*3+8),rowNext=new Int32Array(MAXN);
 function resize(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  fitZ=Math.min(W/(WW+2),H/(WH*T+4));clampCam();}
+  fitZ=Math.min(W/(WW+2),H/((WH+TOPV)*T+4));clampCam();}
 function clampCam(){cam.z=Math.max(fitZ*.95,Math.min(Math.max(22,fitZ*2.6),cam.z));const hw=W/2/cam.z,hh=H/2/(cam.z*T);
-  cam.x=hw*2>=WW?WW/2:Math.max(hw,Math.min(WW-hw,cam.x));cam.y=hh*2>=WH?WH/2:Math.max(hh,Math.min(WH-hh,cam.y));}
+  cam.x=hw*2>=WW?WW/2:Math.max(hw,Math.min(WW-hw,cam.x));cam.y=hh*2>=WH+TOPV?(WH-TOPV)/2:Math.max(hh-TOPV,Math.min(WH-hh,cam.y));}
 function draw(now){
   cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#1a1612';cx.fillRect(0,0,W,H);
   let shx=0,shy=0;if(B.shake>0){shx=(Math.random()-.5)*8*B.shake;shy=(Math.random()-.5)*8*B.shake;}
@@ -11143,11 +11231,6 @@ function draw(now){
   const [ox,oy]=toS(0,0),fw=WW*cam.z,fh=WH*cam.z*T;
   cx.imageSmoothingEnabled=cam.z<S;cx.drawImage(field,ox-MX*cam.z,oy-MY*cam.z*T,(WW+2*MX)*cam.z,(WH+2*MY)*cam.z*T);cx.drawImage(decal,ox,oy,fw,fh);
   const t=now/1000;
-  // braziers
-  cx.globalCompositeOperation='lighter';
-  for(const bx of [GX-5.2,GX+5.2]){const [a,b]=toS(bx,9.4),r=cam.z*(2.6+.25*Math.sin(t*9+bx));cx.drawImage(ART.glow,a-r,b-r,r*2,r*2);}
-  {const [a,b]=toS(GX,9),r=cam.z*4.5;cx.globalAlpha=.35+.08*Math.sin(t*3);cx.drawImage(ART.glow,a-r,b-r,r*2,r*2);cx.globalAlpha=1;}
-  cx.globalCompositeOperation='source-over';
   // selection rings and move markers
   for(const r of B.regs){if(!r.sel||r.n<=0)continue;const [a,b]=toS(r.mx,r.my),rr=Math.sqrt(r.n)*r.sp*.62*cam.z+6;
     cx.strokeStyle='#ffd25acc';cx.lineWidth=2;cx.setLineDash([6,5]);cx.beginPath();cx.ellipse(a,b,rr,rr*T,0,0,7);cx.stroke();cx.setLineDash([]);
@@ -11161,13 +11244,30 @@ function draw(now){
     const k=kind[i],sp=(k>=3&&k<=3?ART.k[3][vr[i]]:ART.k[k])[face[i]][(ph[i]|0)&1],sw=sp.width*pix*(k===6?1.15:1),sh=sp.height*pix*(k===6?1.15:1);
     const a=(x[i]-cam.x)*z+W/2,b=(y[i]-cam.y)*z*T+H/2;
     if(shadow&&k!==0&&k!==2)cx.fillRect(a-sw*.4,b-pix,sw*.8,pix*1.6);
-    cx.drawImage(sp,a-sw/2,b-sh+pix,sw,sh);
+    const age=K[k].team?B.t-born[i]:9;
+    if(age<.7){const u=Math.max(.1,age/.7),hh=sh*u;cx.drawImage(sp,0,0,sp.width,sp.height*u,a-sw/2,b-hh+pix,sw,hh);if(pix>.6){cx.fillStyle='#2a1c12';cx.fillRect(a-sw*.55,b-pix*.2,sw*1.1,pix*1.4);cx.fillStyle='rgba(0,0,0,.28)';}}
+    else cx.drawImage(sp,a-sw/2,b-sh+pix,sw,sh);
     if(hitT[i]>.1&&pix>.7){cx.fillStyle='#fff6';cx.fillRect(a-pix*1.5,b-sh*.6,pix*3,pix*3);cx.fillStyle='rgba(0,0,0,.28)';}}
   // arrows in flight
   cx.strokeStyle='#2a1c10';cx.lineWidth=Math.max(1,z*.06);cx.beginPath();
   for(const ar of B.arrows){const pos=u=>{const wx=ar.x0+(ar.x1-ar.x0)*u,wy=ar.y0+(ar.y1-ar.y0)*u,h=Math.sin(u*Math.PI)*ar.dur*3.2;return[(wx-cam.x)*z+W/2,(wy-cam.y)*z*T+H/2-h*z*T];};
     const u=ar.t/ar.dur,[a,b]=pos(u),[c,d]=pos(Math.max(0,u-.07)),l=Math.hypot(a-c,b-d)||1,len=Math.max(3,z*.7);cx.moveTo(a,b);cx.lineTo(a-(a-c)/l*len,b-(b-d)/l*len);}
   cx.stroke();
+  // the dark of the Maw swallows the dead still down in it, and its stink drifts over the valley
+  {const [a,b]=toS(PX,PY+.6),rx=PRX*1.02*z,ry=PRY*.98*z*T;cx.drawImage(ART.shade,a-rx,b-ry,rx*2,ry*2);
+   for(let k=0;k<8;k++){const ph=(t*.025+k/8)%1,[m1,m2]=toS(PX+Math.sin(k*2.1+t*.07)*ph*26,PY+3+ph*38),r=(5+ph*14)*z;cx.globalAlpha=.22*Math.sin(ph*Math.PI);cx.drawImage(ART.mist,m1-r,m2-r*T,r*2,r*2*T);}
+   cx.globalAlpha=1;}
+  // the light: dusk for the first assault, night for the second, the blood moon for the last, and dawn if you win
+  {const L=[[214,178,176],[140,150,200],[200,112,110],[255,242,220]][B.over&&B.won?3:Math.min(2,B.wave)];if(!B.lt)B.lt=[240,215,205];
+   for(let j=0;j<3;j++)B.lt[j]+=(L[j]-B.lt[j])*.02;
+   cx.globalCompositeOperation='multiply';cx.fillStyle='rgb('+(B.lt[0]|0)+','+(B.lt[1]|0)+','+(B.lt[2]|0)+')';cx.fillRect(-30,-30,W+60,H+60);
+   cx.globalCompositeOperation='lighter';
+   {const [a,b]=toS(PX,PY+1.5),r=z*PRX*.95*(1+.05*Math.sin(t*1.7));cx.globalAlpha=(.3+.08*Math.sin(t*2.3))*(B.won?.25:1);cx.drawImage(ART.glowG,a-r,b-r*T,r*2,r*2*T);}
+   for(const by of BURROWS)for(const ex of [leftEdge(by)+.6,rightEdge(by)-.6]){const [a,b]=toS(ex,by),r=z*(2+.3*Math.sin(t*3+by));cx.globalAlpha=B.won?0:B.wave>=1?.45:.15;cx.drawImage(ART.glowG,a-r,b-r,r*2,r*2);}
+   cx.globalAlpha=1;
+   for(const tx of [48.6,61.4]){const [a,b]=toS(tx,CAMP_Y-2.4),r=z*(3.2+.35*Math.sin(t*9+tx));cx.drawImage(ART.glow,a-r,b-r,r*2,r*2);}
+   for(const bu of B.bursts){bu.t+=1/60;const [a,b]=toS(bu.x,bu.y),r=z*(4+bu.t*9);cx.globalAlpha=Math.max(0,1-bu.t/2.2);cx.drawImage(ART.glowG,a-r,b-r*T,r*2,r*2*T);}
+   B.bursts=B.bursts.filter(o=>o.t<2.2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';}
   // holy fire
   cx.globalCompositeOperation='lighter';
   for(const f of B.fires){const fade=f.t<.3?f.t/.3:f.t>3.2?Math.max(0,1-(f.t-3.2)/.6):1,[a,b]=toS(f.x,f.y);
@@ -11189,6 +11289,9 @@ function draw(now){
   cx.setTransform(DPR,0,0,DPR,0,0);
   // vignette
   const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+  // ash drifting down over the field
+  cx.fillStyle=B.wave>=2&&!B.won?'rgba(220,150,140,.4)':'rgba(210,205,195,.35)';
+  for(let k=0;k<70;k++){const px=(k*137.5+Math.sin(t*.6+k)*24+t*6)%(W+20)-10,py=(k*53.3+t*(10+(k%5)*4))%(H+20)-10;cx.fillRect(px,py,k%3?2:3,2);}
   if(B.rally>0){cx.fillStyle='rgba(255,210,90,'+(.08*Math.min(1,B.rally/2))+')';cx.fillRect(0,0,W,H);}
 }
 
@@ -11257,12 +11360,12 @@ function build(){
    <span class="ctl"><button id="sgPause" type="button">Pause</button><button id="sgSpeed" type="button">1×</button><button id="sgLeave" type="button">Leave</button></span>
    <div class="tally"><div class="nums"><b class="us" id="sgUs">Army</b><b class="them" id="sgThem">Dead</b></div><div class="bar"><i id="sgBar"></i></div></div>
    <span class="camp">Camp<i><b id="sgCamp"></b></i></span></div>
-   <div class="mid"><canvas class="sv" id="sgView" aria-label="The battlefield before the Gate of the Dead"></canvas>
+   <div class="mid"><canvas class="sv" id="sgView" aria-label="The battlefield before the Maw"></canvas>
     <div class="hint" id="sgHint">Tap a banner to pick a regiment, then tap the ground to send it there.</div>
     <div class="boss" id="sgBoss" hidden>The Gravelord<i><b id="sgBossBar"></b></i></div>
     <div class="cap" id="sgCap"></div><div class="tst" id="sgToast" role="status"></div>
     <div class="pane" id="sgSetup"><div class="card2"><h2>The Great Siege</h2>
-      <p>The dead have woken under the mountain. Three assaults will pour from the Gate of the Dead, each bigger than the last. Hold the valley, and keep them out of your camp.</p>
+      <p>The earth has split open, and the dead are boiling up out of the Maw. Three assaults will pour from it, each bigger than the last, and the last comes under a blood moon. Hold the valley, and keep them out of your camp.</p>
       <div class="lbl">Your army</div><div class="row" id="sgSizes"></div><p class="note" id="sgSizeNote"></p>
       <div class="lbl">Difficulty</div><div class="row" id="sgDiffs"></div>
       <div class="go"><button class="main" id="sgGo" type="button">To battle</button><button id="sgBack" type="button">Back</button></div>
@@ -11381,29 +11484,29 @@ function focusOn(r){if(cam.z>fitZ*1.4){cam.x=r.mx;cam.y=r.my;clampCam();}}
 function startBattle(){
   $('sgSetup').hidden=true;$('sgEnd').hidden=true;$('sgSure').hidden=true;
   n=0;free=[];nextUid=1;alive.fill(0);armed=false;paused_=false;speed_=1;syncCtl();
-  B={size:SIZES[pick.size],diff:DIFFS[pick.diff],sizeKey:pick.size,diffKey:pick.diff,t:0,wave:0,kills:0,lost:0,knightKills:0,regs:[],packs:[],pack:null,arrows:[],fires:[],burns:[],stuck:[],
+  B={size:SIZES[pick.size],diff:DIFFS[pick.diff],sizeKey:pick.size,diffKey:pick.diff,t:0,wave:0,kills:0,lost:0,knightKills:0,regs:[],packs:[],pack:null,arrows:[],fires:[],burns:[],bursts:[],stuck:[],
     fire:2,camp:0,campMax:0,lull:0,plan:null,acc:0,regT:0,countT:0,deadN:0,armyN:0,boss:null,bossMax:1,shake:0,rally:0,over:false,intro:5,hintDone:false};
   B.campMax=B.camp=Math.round(40+B.size.a*.04);
   if(!field)field=paintField();
   decal=document.createElement('canvas');decal.width=WW*S;decal.height=WH*S;dq=decal.getContext('2d');
   makeArmy(B.size.a);B.armyN=armyAlive();
-  resize();cam.z=fitZ*2.6;cam.x=GX;cam.y=20;clampCam();
+  resize();cam.z=fitZ*2.6;cam.x=GX;cam.y=13;clampCam();
   B.lull=3.2;B.plan=null;
   hint('Tap a banner to pick a regiment, then tap the ground to send it there.');
-  caption('The dead have woken under the mountain.');
-  setTimeout(()=>{if(B&&!B.over&&B.t<6)caption('Hold the valley until the gate falls silent.');},3000);
+  caption('The earth has split open.');
+  setTimeout(()=>{if(B&&!B.over&&B.t<6)caption('Hold the valley until the Maw falls silent.');},3000);
   sfx('toll');ui(true);
   $('sgView').focus?.();
 }
 function finish(won,why){
-  if(B.over)return;B.over=true;paused_=false;armed=false;
+  if(B.over)return;B.over=true;B.won=won;paused_=false;armed=false;
   sfx(won?'fanfare':'defeat');caption(why);
   const held=won?3:B.wave,key=B.sizeKey+'-'+B.diffKey,all=bests(),old=all[key];
   const better=!old||(won&&!old.won)||(won===!!old.won&&(held>old.held||(held===old.held&&B.kills>old.kills)));
   if(better){all[key]={won,held,kills:B.kills,lost:B.lost};try{localStorage.setItem(BEST_KEY,JSON.stringify(all));}catch(e){}}
   setTimeout(()=>{if(!open||!B||!B.over)return;
     $('sgEndHead').textContent=won?'Victory':'Defeat';
-    $('sgEndText').textContent=won?'All three assaults broke on your lines, and the Gate of the Dead fell silent.'+(better&&old?' A new best!':''):why+' You held '+held+' of 3 assaults.'+(better&&old?' A new best!':'');
+    $('sgEndText').textContent=won?'All three assaults broke on your lines, and the Maw fell silent. Dawn breaks over the valley.'+(better&&old?' A new best!':''):why+' You held '+held+' of 3 assaults.'+(better&&old?' A new best!':'');
     const mins=Math.floor(B.t/60),secs=Math.floor(B.t%60);
     $('sgStats').innerHTML=[['Dead slain',B.kills.toLocaleString()],['Soldiers lost',B.lost.toLocaleString()],['Assaults held',held+' of 3'],['Time',mins+':'+String(secs).padStart(2,'0')]].map(([a,b])=>'<div><b>'+b+'</b>'+a+'</div>').join('');
     $('sgEnd').hidden=false;$('sgAgain').focus({preventScroll:true});},2600);
@@ -11413,7 +11516,7 @@ function loop(now){
   if(!open)return;raf=requestAnimationFrame(loop);
   const dt=Math.min(.1,(now-(last||now))/1000);last=now;
   if(B&&$('sgSetup').hidden){
-    if(B.intro>0){B.intro-=dt;const u=Math.max(0,B.intro/5),e=u*u*(3-2*u);cam.z=fitZ*(1+1.6*e);cam.x=GX;cam.y=20+(WH/2-20)*(1-e);clampCam();}
+    if(B.intro>0){B.intro-=dt;const u=Math.max(0,B.intro/5),e=u*u*(3-2*u);cam.z=fitZ*(1+1.6*e);cam.x=GX;cam.y=13+((WH-TOPV)/2-13)*(1-e);clampCam();}
     if(!paused_){acc+=dt*speed_;let k=0;while(acc>=STEP&&k<4){tick(STEP);acc-=STEP;k++;}if(k===4)acc=0;}
     if(B.shake>0)B.shake-=dt;
     draw(now);
@@ -11447,7 +11550,7 @@ const _dt=drawTitle;drawTitle=function(now){if(open)return;return _dt(now);};
 const _tm=titleMenu;titleMenu=function(focusKey){_tm(focusKey);const menu=$('tmenu');if(!menu)return;
   const b=document.createElement('button');b.type='button';b.dataset.key='siege';b.className='hot';
   const all=bests(),won=Object.values(all).some(v=>v.won);
-  b.textContent='The Great Siege';b.title=won?'Victory won. Try a bigger army?':'Thousands clash at the Gate of the Dead';
+  b.textContent='The Great Siege';b.title=won?'Victory won. Try a bigger army?':'Thousands clash at the Maw';
   b.onclick=()=>{sfx('click');show();};
   const after=menu.querySelector('[data-key="nhorde"]');
   if(after&&after.parentElement===menu&&!after.classList.contains('main')){const pair=document.createElement('div');pair.className='tpair';after.before(pair);pair.append(after,b);}
