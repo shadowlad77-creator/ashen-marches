@@ -8535,6 +8535,8 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+{d:'2026-12-18',t:'update',h:'The Great Siege: PC controls',b:'With a mouse, left-drag draws a selection box, left-click picks a regiment and right-click sends them. WASD or the arrow keys move the camera. Select all is now E and Shield wall is Q.'},
+{d:'2026-12-18',t:'update',h:'The Great Siege: the long night',b:'Storms, fog and lightning roll over the valley, fires light the dark, and the fallen stay where they lie. Regiments earn ranks, raiders strike between assaults, you can wall the camp, chase objectives for a medal, and read the battle\'s chronicle at the end. The Maw also reads the battle: hold too easily and the next assault grows, struggle and a relief column comes.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: war in earnest',b:'Fortify the valley before each assault, spend renown between them, and face spitters, armoured dead, bloaters and burrowers. The Gravelord now fights in three phases. Champions lead your regiments, morale can break, the war horn rallies, catapults and priests join the fight, and there are three new battlefields, an endless mode and honours that carry over to your campaign.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: boarded up',b:'The Siege screens now look like a barricade in fine detail: weathered planks with grain and knots, hammered iron nails weeping rust, claw gouges, wet blood that drips from the top bar, and orders nailed up on parchment.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: a new look',b:'Every soldier and corpse in the Siege has been redrawn with finer detail and a four-step walk, with blood, sparks and dust in the fighting. The regiment bar now shows portraits and strength bars, and the orders and top bar have icons in the game\'s wood and gold style.'},
@@ -10845,7 +10847,7 @@ function spawn(k,px,py,g,v){
   ph[i]=Math.random()*6;vr[i]=v||0;think[i]=Math.random()*.3;born[i]=B?B.t:0;face[i]=Math.random()<.5?1:0;
   hp[i]=(k===6?1200+1.4*B.size.a:K[k].hp)*(K[k].team?B.diff.hp*(1+.08*B.wave):1);return i;}
 function kill(i){
-  alive[i]=0;free.push(i);const k=kind[i],t=K[k].team;
+  alive[i]=0;free.push(i);const k=kind[i],t=K[k].team;if(t)credit();if(k===9)burstFx(i);
   if(t){B.kills++;B.renown+=B.rpk||0;if(k===6)bossDown(i);if(k===9)B.clouds.push({x:x[i],y:y[i],t:0});}
   else if(k===11)heroDown(i);
   else{B.lost++;const r=B.regs[grp[i]];if(r){r.n--;r.mor-=(r.hero!=null&&alive[r.hero]?70:120)/r.start;}if(B.fallen.length<400)B.fallen.push([x[i],y[i]]);}
@@ -10905,9 +10907,9 @@ function foesAround(px,py,r,team,fn){
 
 /* ---------- one tick of the battle ---------- */
 function hurt(j,d,from){
-  if(!alive[j])return;if(B.fx.length<500&&Math.random()<.3){const t_=K[kind[j]].team;for(let q=0;q<2;q++)B.fx.push({x:x[j]+(Math.random()-.5)*.4,y:y[j]-.01,h:.7+Math.random()*.4,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*1.5,vh:2+Math.random()*2.5,t:0,life:.55,c:t_?(Math.random()<.5?'#4a7a20':'#2e4a14'):(Math.random()<.5?'#b01818':'#7a0c0c'),s:.22});
-    if(from>=0&&!K[kind[from]].team&&Math.random()<.5)B.fx.push({x:x[j],y:y[j]-.01,h:.8,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*2,vh:3,t:0,life:.18,c:'#fff4c0',s:.18,glow:1});}if(!K[kind[j]].team){const r=B.regs[grp[j]];if(r&&r.brace)d*=.5;}hp[j]-=d;hitT[j]=.18;
-  if(hp[j]<=0){kill(j);if(from>=0&&kind[from]===1)B.knightKills++;}
+  if(!alive[j])return;if(from>=0&&alive[from])impact(j,from);if(B.fx.length<500&&Math.random()<.3){const t_=K[kind[j]].team;for(let q=0;q<2;q++)B.fx.push({x:x[j]+(Math.random()-.5)*.4,y:y[j]-.01,h:.7+Math.random()*.4,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*1.5,vh:2+Math.random()*2.5,t:0,life:.55,c:t_?(Math.random()<.5?'#4a7a20':'#2e4a14'):(Math.random()<.5?'#b01818':'#7a0c0c'),s:.22});
+    if(from>=0&&!K[kind[from]].team&&Math.random()<.5)B.fx.push({x:x[j],y:y[j]-.01,h:.8,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*2,vh:3,t:0,life:.18,c:'#fff4c0',s:.18,glow:1});}if(!K[kind[j]].team){const r=B.regs[grp[j]];if(r&&r.brace)d*=.5;if(r&&r.rank)d*=1-.06*r.rank;}hp[j]-=d;hitT[j]=.18;
+  if(hp[j]<=0){B.killer=from;kill(j);B.killer=-1;if(from>=0&&kind[from]===1)B.knightKills++;}
   else if(Math.random()<.04)sfx('clash');}
 function tick(dt){
   B.t+=dt;buildGrid();
@@ -10943,9 +10945,9 @@ function tick(dt){
       const nt=nearestFoe(i,look);if(nt>=0){t=tgt[i]=nt;tgtU[i]=uid[nt];}
       else if(t>=0){const dx=x[t]-px,dy=y[t]-py;if(dx*dx+dy*dy>look*look*2.2)t=tgt[i]=-1;}
       // archers loose over the heads of their own lines
-      if(k===2&&t<0&&cd[i]<=0){const rv=B.regs[grp[i]].vol,vo=rv&&B.t<rv.t&&Math.hypot(rv.x-px,rv.y-py)<32,f=vo?rv:nearQ(1,px,py,19),sp_=vo?6:4;
+      if(k===2&&t<0&&cd[i]<=0){const rv=B.regs[grp[i]].vol,vo=rv&&B.t<rv.t&&Math.hypot(rv.x-px,rv.y-py)<32,f=vo?rv:nearQ(1,px,py,19+(B.wallHp>0&&py>CAMP_Y-16?6:0)),sp_=vo?6:4;
         if(f){cd[i]=kd.cd*(vo?.65:1)*(.8+Math.random()*.4);const ax=f.x+(Math.random()-.5)*sp_,ay=f.y+(Math.random()-.5)*sp_,d=Math.hypot(ax-px,ay-py);
-          B.arrows.push({x0:px,y0:py-.5,x1:ax,y1:ay,t:0,dur:.35+d/16});if(Math.random()<.08)sfx('arrow');}}}
+          B.arrows.push({x0:px,y0:py-.5,x1:ax,y1:ay,t:0,dur:.35+d/16,g:grp[i]});if(Math.random()<.08)sfx('arrow');}}}
     let gx,gy,spd=kd.spd,want=1;
     {const om=obsAt(i,team,dt);if(!alive[i])continue;spd*=om;}
     if(B.map.id==='frost')spd*=.85;
@@ -10963,7 +10965,7 @@ function tick(dt){
           else{let dm=kd.dmg*(.75+Math.random()*.5);
             if(k===1){const v=Math.hypot(vx[i],vy[i]);if(v>2.2){dm*=2.4;vx[t]+=dx/d*3;vy[t]+=dy/d*3;}}
             if(!team&&B.rally>0)dm*=1.25;
-            if(!team){const rg=B.regs[grp[i]];if(rg&&rg.hero!=null&&alive[rg.hero])dm*=1.2;if(B.up.blades)dm*=1.2;}
+            if(!team){const rg=B.regs[grp[i]];if(rg&&rg.hero!=null&&alive[rg.hero])dm*=1.2;if(B.up.blades)dm*=1.2;if(rg&&rg.rank)dm*=1+.1*rg.rank;}
             if(!team&&tgt[t]>=0&&tgt[t]!==i)dm*=1.4;   // a corpse busy with someone else is struck from the side
             hurt(t,dm,i);}}}
       else{gx=dx/d;gy=dy/d;if(team&&k!==6)spd*=1.05;}}
@@ -10989,13 +10991,14 @@ function tick(dt){
     const top=onStairs(px)&&team?6:topEdge(px);if(py<top){py=top;vy[i]=Math.max(0,vy[i]);}
     const le=leftEdge(py),re=rightEdge(py);if(px<le){px=le;vx[i]=Math.max(0,vx[i]);}else if(px>re){px=re;vx[i]=Math.min(0,vx[i]);}
     if(py>WH-1.5)py=WH-1.5;
+    if(team&&B.wallHp>0&&py>CAMP_Y-1.6){py=CAMP_Y-1.6;vy[i]=Math.min(0,vy[i]);B.wallHp-=kd.dmg*dt*(k===6?2:.15);if(B.wallHp<=0)wallDown();}
     x[i]=px;y[i]=py;
     if(team&&py>CAMP_Y){B.camp-=k===6?999:k===5?4:1;alive[i]=0;free.push(i);B.burns.push({x:px,y:py,t:0});if(Math.random()<.2)sfx('crash');}
   }
   // arrows land
   for(let a=B.arrows.length-1;a>=0;a--){const ar=B.arrows[a];ar.t+=dt;if(ar.t<ar.dur)continue;
     let hit=-1,bd=.8;foesAround(ar.x1,ar.y1,.8,0,j=>{const d=Math.hypot(x[j]-ar.x1,y[j]-ar.y1);if(d<bd){bd=d;hit=j;}});
-    if(hit>=0)hurt(hit,10*(B.rally>0?1.25:1)*(B.up.firearr?1.5:1)*(kind[hit]===8?.3:1),-1);
+    if(hit>=0){B.kreg=ar.g!=null?ar.g:-1;hurt(hit,10*(B.rally>0?1.25:1)*(B.up.firearr?1.5:1)*(kind[hit]===8?.3:1)*rkB(ar.g),-1);B.kreg=-1;}
     B.arrows[a]=B.arrows[B.arrows.length-1];B.arrows.pop();}
   // holy fire
   for(const f of B.fires){f.t+=dt;if(f.t<3.2)foesAround(f.x,f.y,f.r,0,j=>hurt(j,(kind[j]===6?30:65)*dt,-1));}
@@ -11003,14 +11006,14 @@ function tick(dt){
   if(B.rally>0)B.rally-=dt;
   for(const o of B.obs)if(o.until&&o.until<B.t&&!o.gone){o.gone=1;B.obsDirty=true;}
   if(B.obsDirty)rebuildObs();
-  spitTick(dt);catTick(dt);burrowers(dt);
+  spitTick(dt);catTick(dt);burrowers(dt);polishTick(dt);
   if(B.boss!=null&&alive[B.boss])bossPhases();
   spawner(dt);
 }
 
 /* ---------- the assaults ---------- */
 function assaultPlan(w){const W=Math.min(w,2),X=w>2?1+.22*(w-2):1;
-  const A=B.size.a*B.diff.cnt,total=Math.round(A*[1.1,1.55,1.8][W]*X);
+  const A=B.size.a*B.diff.cnt,total=Math.round(A*[1.1,1.55,1.8][W]*X*(B.hard||1));
   const mix=[[.82,.18,0],[.68,.26,.06],[.6,.3,.1]][W];
   return{total,left:total,mix,rate:Math.max(18,total/[26,30,34][W]),boss:w===2||(B.endless&&w>2&&w%3===2),bossAt:Math.round(total*.35),flanks:w>=1,cap:Math.min(MAXN-B.size.a-200,Math.round(B.size.a*2.6)+400)};}
 function deadAlive(){let c=0;for(let i=0;i<n;i++)if(alive[i]&&K[kind[i]].team)c++;return c;}
@@ -11024,7 +11027,7 @@ function spawner(dt){
       let sx=GX+(Math.random()-.5)*7,sy=7+Math.random()*3;
       if(P.flanks&&Math.random()<.22){const side=Math.random()<.5;sy=BURROWS[(Math.random()*3)|0]+(Math.random()-.5)*1.6;sx=side?leftEdge(sy)+.8:rightEdge(sy)-.8;}
       const i=spawn(k,sx,sy,1000+B.pack.id,(Math.random()*(k===3?4:3))|0);if(i<0)break;B.pack.list.push(i);B.pack.n++;B.pack.made++;B.deadN++;
-      if(P.boss&&!B.boss&&P.total-P.left>=P.bossAt){B.boss=spawn(6,GX,8,1000+B.pack.id,0);B.pack.list.push(B.boss);B.bossMax=hp[B.boss];sfx('roar');B.shake=.9;B.bursts.push({x:GX,y:9,t:0});caption('The Gravelord climbs out of the Maw.');}}
+      if(P.boss&&!B.boss&&P.total-P.left>=P.bossAt){B.boss=spawn(6,GX,8,1000+B.pack.id,0);B.pack.list.push(B.boss);B.bossMax=hp[B.boss];sfx('roar');B.shake=.9;B.bursts.push({x:GX,y:9,t:0});caption('The Gravelord climbs out of the Maw.');logE('The Gravelord climbed out of the Maw.');punch(GX,12,1,3.2);}}
     if(made&&Math.random()<.05)sfx('groan');}
   if((B.countT-=dt)<=0){B.countT=.5;B.deadN=deadAlive();B.armyN=armyAlive();
     if(!B.over){
@@ -11069,7 +11072,8 @@ const SHOP=[
   {id:'firearr',n:'Fire arrows',cost:110,once:1,note:'Arrows hit 50% harder.'},
   {id:'sup',n:'Supplies +40',cost:50,note:'For more fortifications.'},
   {id:'holy',n:'Holy Fire +1',cost:90,note:''},
-  {id:'horn',n:'War horn +1',cost:50,note:''}];
+  {id:'horn',n:'War horn +1',cost:50,note:''},
+  {id:'wall',n:'Camp wall',cost:160,once:1,note:'A palisade and gate tower at the camp. Holds the dead back, and archers near it shoot further.'}];
 const HON_KEY='ashen-siege-honours';
 const honours=()=>{try{return JSON.parse(localStorage.getItem(HON_KEY))||{};}catch(e){return{};}};
 const saveHon=h=>{try{localStorage.setItem(HON_KEY,JSON.stringify(h));}catch(e){}};
@@ -11129,7 +11133,7 @@ function buy(id){const it=SHOP.find(s=>s.id===id);if(!it||B.renown<it.cost||B.up
   if(id==='regs'){const r=addReg(0,60,50,CAMP_Y-6);toastS(r.name+' march up from the camp.');}
   else if(id==='heal'){for(let i=0;i<n;i++)if(alive[i]&&!K[kind[i]].team)hp[i]=Math.max(hp[i],K[kind[i]].hp);B.regs.forEach(r=>{r.mor=100;});toastS('The wounded are bound up.');}
   else if(id==='sup')B.supplies+=40;else if(id==='holy')B.fire++;else if(id==='horn')B.horns++;
-  else B.up[id]=1;
+  else{B.up[id]=1;if(id==='wall'){B.wallMax=B.wallHp=1500+B.size.a;logE('A wall rose around the camp.');toastS('Carpenters raise a wall and gate tower at the camp.');}}
   ui(true);}
 function addReg(k,count,cx,cy){
   const cols=k===1?6:Math.min(20,Math.max(8,Math.round(count/5)));
@@ -11269,6 +11273,125 @@ function campUI(){const p=$('sgCampP');const on=!!(B&&!B.over&&B.lull>0&&$('sgSe
   $('sgForts').innerHTML=Object.entries(FORT).map(([k,f])=>'<button type="button" data-f="'+k+'" class="'+(B.build===k?'armedB':'')+'"'+(B.supplies<f.cost?' disabled':'')+' title="'+f.note+'">'+f.n+'<small>'+f.cost+'</small></button>').join('');
   $('sgShop').innerHTML=SHOP.map(s=>{const done=s.once&&B.up[s.id];return '<button type="button" data-s="'+s.id+'"'+(done||B.renown<s.cost?' disabled':'')+' title="'+s.note+'">'+s.n+'<small>'+(done?'bought':s.cost)+'</small></button>';}).join('');
   $('sgReady').textContent=(B.prep?'Sound the horn':'Ready')+' ('+Math.ceil(B.lull)+')';}
+
+/* ================= the Great Siege, polish: battle camera, weather and light, bodies that stay, impacts,
+   the chronicle, veterancy, night raids, the camp wall, objectives and a Maw that reads the battle ================= */
+const RANKS=['Green','Seasoned','Veteran','Elite'],RANK_AT=[0,1,2.5,4.5];
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function logE(txt){if(B&&B.log&&B.log.length<40)B.log.push({t:B.t,txt});}
+// the camera leans in on the big moments
+function punch(wx,wy,str,dur){if(!B)return;B.punch={x:wx,y:wy,s:str,t:0,d:dur||2.4};B.shake=Math.max(B.shake,.3*str);}
+function camPre(){const p=B&&B.punch;if(!p)return null;p.t+=1/60;if(p.t>=p.d){B.punch=null;return null;}
+  const u=p.t/p.d,e=u<.25?Math.sin(u/.25*Math.PI/2):Math.cos((u-.25)/.75*Math.PI/2)**2,k=p.s*e,sv={x:cam.x,y:cam.y,z:cam.z};
+  cam.z*=1+.4*k;cam.x+=(p.x-cam.x)*.55*k;cam.y+=(p.y-cam.y)*.55*k;return sv;}
+// bodies that stay where they fell, and ground that is churned and reddened by the fighting
+const CORPSE={};
+function corpseImg(k,v){const key=k+'_'+v;if(CORPSE[key])return CORPSE[key];const set_=k===3?ART.k[3][v]:ART.k[k],src=set_[0][(v*3+1)&3];
+  const c=document.createElement('canvas');c.width=src.height;c.height=src.width;const q=c.getContext('2d');q.translate(c.width,0);q.rotate(Math.PI/2);q.drawImage(src,0,0);
+  q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-atop';q.fillStyle=K[k].team?'rgba(20,14,8,.45)':'rgba(30,10,8,.38)';q.fillRect(0,0,c.width,c.height);return CORPSE[key]=c;}
+function stampCorpse(i){if(!dq)return;const k=kind[i],px=x[i]*S,py=y[i]*S,red=typeof blood==='undefined'||blood;
+  dq.globalAlpha=.08;dq.fillStyle=red&&!K[k].team?'#3a0c08':'#2a1a10';dq.beginPath();dq.ellipse(px+rnd(-3,3),py+rnd(-2,2),S*rnd(1,1.7),S*rnd(.5,.8),0,0,7);dq.fill();
+  if(red){dq.globalAlpha=.55;dq.fillStyle=K[k].team?(k===9?'#4a6a18':'#3a2810'):'#6a0808';dq.beginPath();dq.ellipse(px+rnd(-2,2),py+rnd(-1,1),S*rnd(.35,.6)*(k===5?1.6:k===6?2.5:1),S*rnd(.18,.3)*(k===5?1.6:k===6?2.5:1),0,0,7);dq.fill();}
+  dq.globalAlpha=1;const im=corpseImg(k,vr[i]),sc=.11*S*ART.s[k]*(k===6?1.15:1),w=im.width*sc,h=im.height*sc;
+  dq.save();dq.translate(px,py-h*.2);if(Math.random()<.5)dq.scale(-1,1);dq.rotate(rnd(-.25,.25));dq.drawImage(im,-w/2,-h/2,w,h);dq.restore();}
+// heavier blows: brutes throw men about, charging knights scatter the dead, bloaters burst
+function impact(j,f){const kf=kind[f];
+  if((kf===5||kf===6)&&!K[kind[j]].team&&kind[j]!==11){const dx=x[j]-x[f],dy=y[j]-y[f],d=Math.hypot(dx,dy)||1,p=kf===6?9:6;vx[j]+=dx/d*p;vy[j]+=dy/d*p;
+    if(B.fx.length<480)for(let q=0;q<4;q++)B.fx.push({x:x[j],y:y[j],h:.1,vx:dx/d*3+(Math.random()-.5)*2,vy:dy/d*2+(Math.random()-.5),vh:2+Math.random()*2,t:0,life:.6,c:'#6a5440',s:.26});}
+  else if(kf===1&&K[kind[j]].team&&Math.abs(vx[f])+Math.abs(vy[f])>2.4){const dx=x[j]-x[f],dy=y[j]-y[f],d=Math.hypot(dx,dy)||1;vx[j]+=dx/d*5;vy[j]+=dy/d*5;
+    if(B.fx.length<480)for(let q=0;q<3;q++)B.fx.push({x:x[j],y:y[j],h:.1,vx:vx[f]*.4+(Math.random()-.5)*2,vy:vy[f]*.3,vh:2.5+Math.random()*2,t:0,life:.7,c:Math.random()<.5?'#5a4632':'#7a6448',s:.24});}}
+function burstFx(i){if(B.fx.length<520)for(let q=0;q<26;q++){const a=Math.random()*7,s_=2+Math.random()*5;B.fx.push({x:x[i],y:y[i],h:.5,vx:Math.cos(a)*s_,vy:Math.sin(a)*s_*.6,vh:2+Math.random()*4,t:0,life:.5+Math.random()*.4,c:Math.random()<.6?'#9ad02a':'#d8ff70',s:.24,glow:q%3===0?1:0});}}
+// who struck the blow: regiments earn ranks
+const rkB=g=>{const r=g!=null&&g>=0?B.regs[g]:null;return r&&r.rank?1+.1*r.rank:1;};
+function credit(){const f=B.killer;let rg=null;
+  if(f!=null&&f>=0&&!K[kind[f]].team){rg=B.regs[grp[f]];if(kind[f]===11){const c=B.champs.find(c=>c.i===f);if(c)c.kills=(c.kills||0)+1;}}
+  else if(B.kreg!=null&&B.kreg>=0)rg=B.regs[B.kreg];
+  if(rg&&rg.k!==12){rg.kills=(rg.kills||0)+1;const want=RANK_AT.filter(v=>rg.kills>=v*rg.start*(rg.k===2?2.5:1)).length-1;
+    if(want>(rg.rank||0)){rg.rank=want;toastS(rg.name+' are now '+RANKS[want]+'!');if(want>=2)logE(rg.name+' rose to '+RANKS[want]+'.');sfx('click');uiKey='';if(want===3)objDone('elite');}}}
+// raiders creep out between assaults
+function raids(dt){if(B.plan||B.prep||B.over||B.wave<1||B.lull<7)return;if((B.raidT-=dt)>0)return;B.raidT=10+Math.random()*6;
+  const side=Math.random()<.5,by=BURROWS[(Math.random()*3)|0],bx=side?leftEdge(by)+.8:rightEdge(by)-.8;
+  const pk={id:B.packs.length,n:0,made:99,list:[],cx:bx,cy:by,tx:CAMP.x,ty:CAMP.y};B.packs.push(pk);
+  const cnt=Math.round(7+B.size.a/120);for(let q=0;q<cnt;q++){const i=spawn(Math.random()<.72?3:4,bx+(side?1:-1)*Math.random()*2,by+(Math.random()-.5)*2,1000+pk.id,(Math.random()*3)|0);if(i<0)break;pk.list.push(i);pk.n++;}
+  if(!B.raidTold){B.raidTold=1;caption('Raiders creep out of the burrows!');logE('Raiders struck between assaults.');}else toastS('Raiders from the '+(side?'west':'east')+' burrows!');sfx('groan');}
+// the camp wall
+function wallDown(){B.wallHp=0;caption('The camp wall is breached!');B.shake=.6;sfx('crash');logE('The camp wall was breached.');punch(CAMP.x,CAMP_Y-2,.6,2);
+  if(B.fx.length<480)for(let q=0;q<30;q++)B.fx.push({x:20+Math.random()*70,y:CAMP_Y-1.6,h:.5,vx:(Math.random()-.5)*4,vy:Math.random()*2,vh:3+Math.random()*3,t:0,life:.9,c:'#5a3a20',s:.3});}
+function drawWall(t,z){if(!(B.wallMax>0))return;const wy=CAMP_Y-1.6,up=B.wallHp>0,x0=leftEdge(wy),x1=rightEdge(wy),h=z*(up?2.2:.7),w=Math.max(2,z*.42);
+  cx.fillStyle='rgba(0,0,0,.35)';{const [a,b]=toS(x0,wy),[c]=toS(x1,wy);cx.fillRect(a,b-1,c-a,Math.max(3,z*.5));}
+  for(let px_=x0;px_<x1;px_+=.5){if(Math.abs(px_-CAMP.x)<2.2)continue;const [a,b]=toS(px_,wy),j=(px_*7.3)%1,hh=h*(.85+j*.3)*(up?1:.4+j);
+    cx.fillStyle=j<.5?'#4a3018':'#5a3a20';cx.fillRect(a-w/2,b-hh,w,hh);cx.fillStyle='#7a5434';cx.fillRect(a-w/2,b-hh,w*.35,hh);
+    if(up){cx.fillStyle='#d8b880';cx.beginPath();cx.moveTo(a-w/2,b-hh);cx.lineTo(a+w/2,b-hh);cx.lineTo(a,b-hh-w*1.2);cx.fill();}}
+  if(up){cx.strokeStyle='#2a1a0c';cx.lineWidth=Math.max(1.5,z*.16);for(const f of [.35,.7]){const [a,b]=toS(x0,wy),[c,d]=toS(x1,wy);cx.beginPath();cx.moveTo(a,b-h*f);cx.lineTo(c,d-h*f);cx.stroke();}}
+  // the gate tower
+  const [a,b]=toS(CAMP.x,wy),tw=z*4,th=z*(up?5:1.6);
+  cx.fillStyle='#3a2410';cx.fillRect(a-tw/2,b-th,tw,th);for(let q=0;q<6;q++){cx.fillStyle=q%2?'#5a3a20':'#4a3018';cx.fillRect(a-tw/2+q*tw/6,b-th,tw/6-1,th);}
+  if(up){cx.fillStyle='#1a0e06';cx.fillRect(a-tw*.22,b-th*.45,tw*.44,th*.45);cx.fillStyle='#6a4428';for(let q=0;q<3;q++)cx.fillRect(a-tw*.22+q*tw*.16,b-th*.45,tw*.06,th*.45);
+    cx.fillStyle='#2a1a0c';cx.beginPath();cx.moveTo(a-tw*.65,b-th);cx.lineTo(a,b-th-z*2.2);cx.lineTo(a+tw*.65,b-th);cx.fill();cx.fillStyle='#4a2e18';cx.beginPath();cx.moveTo(a-tw*.65,b-th);cx.lineTo(a,b-th-z*2.2);cx.lineTo(a,b-th);cx.fill();
+    cx.fillStyle='#a8282a';cx.fillRect(a,b-th-z*3.6,z*1.3,z*.8);cx.fillStyle='#160c06';cx.fillRect(a-1,b-th-z*3.8,2,z*1.7);
+    const f_=Math.max(0,B.wallHp/B.wallMax);if(f_<1){cx.fillStyle='#160c06';cx.fillRect(a-22,b+4,44,5);cx.fillStyle=f_>.5?'#e8b830':'#e04a30';cx.fillRect(a-21,b+5,42*f_,3);}}}
+// objectives
+const OBJS=[{id:'nolose',n:'Break an assault losing under 6% of your army'},{id:'norout',n:'Break an assault without any regiment fleeing'},{id:'forts',n:'Build 6 fortifications'},
+  {id:'champ',n:'Keep both champions alive to the end'},{id:'camp',n:'Win with the camp above 75%'},{id:'boss',n:'Slay the Gravelord before his frenzy'},{id:'elite',n:'Raise a regiment to Elite'}];
+function pickObjs(){const pool=OBJS.slice();B.objs=[];while(B.objs.length<3){const o=pool.splice((Math.random()*pool.length)|0,1)[0];B.objs.push({id:o.id,n:o.n,st:0});}}
+function objDone(id){const o=B&&B.objs&&B.objs.find(o=>o.id===id&&o.st===0);if(!o)return;o.st=1;B.renown+=120;toastS('Objective done: '+o.n+'. +120 renown');logE('Objective: '+o.n+'.');sfx('fanfare');objKey='';}
+function objFail(id){const o=B&&B.objs&&B.objs.find(o=>o.id===id&&o.st===0);if(o){o.st=-1;objKey='';}}
+let objKey='';
+function objUI(){const el_=$('sgObj');if(!el_||!B.objs)return;const k_=B.objs.map(o=>o.st).join();if(k_===objKey)return;objKey=k_;
+  el_.innerHTML=B.objs.map(o=>'<div class="'+(o.st>0?'ok':o.st<0?'no':'')+'"><i></i>'+o.n+'<small>'+(o.st>0?'done':o.st<0?'failed':'+120')+'</small></div>').join('');}
+// the weather, and the light of fires in the dark
+function drawPost(now){const t=now/1000,Wx=B.wx||(B.wx={rain:0,fog:.4,flash:0,next:22,bolt:null}),id=B.map.id,dt=1/60;
+  const rainT=id==='frost'||id==='town'||B.won?0:B.wave===0?.2:B.wave===1?.65:1,fogT=B.won?.15:id==='frost'?.55:B.wave===0?.5:.28;
+  Wx.rain+=(rainT-Wx.rain)*dt*.25;Wx.fog+=(fogT-Wx.fog)*dt*.25;
+  const night=B.won?0:B.wave>=1?1:.45,z=cam.z;
+  // firelight
+  cx.globalCompositeOperation='lighter';
+  const glow=(wx,wy,r,a)=>{const [p,q]=toS(wx,wy),rr=r*z;cx.globalAlpha=a;cx.drawImage(ART.glow,p-rr,q-rr*T,rr*2,rr*2*T);};
+  for(const f of B.fires)glow(f.x,f.y,f.r*2.4,.32*night*Math.min(1,f.t*3)*(f.t>3.2?Math.max(0,1-(f.t-3.2)/.6):1));
+  for(const bn of B.burns)glow(bn.x,bn.y,4,.3*night*(1-bn.t/2));
+  if(id==='town')for(const [hx,hy] of RUINS)glow(hx,hy,7+.6*Math.sin(t*5+hx),.22*night);
+  if(B.wallHp>0)for(const tx of [CAMP.x-2.6,CAMP.x+2.6])glow(tx,CAMP_Y-5,3.2+.3*Math.sin(t*9+tx),.4*night);
+  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  // fog banks
+  if(Wx.fog>.02&&ART.mist){for(let k=0;k<6;k++){const ph=((t*(.012+k*.003)+k*.19)%1),px=-W*.4+ph*W*1.8,py=H*(.18+k*.14),r=W*(.35+(k%3)*.1);cx.globalAlpha=Wx.fog*.22*Math.sin(ph*Math.PI);cx.drawImage(ART.mist,px-r,py-r*.35,r*2,r*.7);}cx.globalAlpha=1;}
+  // rain
+  if(Wx.rain>.03){const cnt=Math.round(220*Wx.rain);cx.strokeStyle='rgba(170,185,210,'+(.18+.2*Wx.rain)+')';cx.lineWidth=1;cx.beginPath();
+    for(let k=0;k<cnt;k++){const sp_=700+(k%7)*60,px=((k*197.3)%1)*(W+120)-60+(k*53.7%W),x_=(px+t*sp_*.18)%(W+80)-40,y_=((k*91.7)%(H+40)+t*sp_)%(H+40)-20;cx.moveTo(x_,y_);cx.lineTo(x_-3,y_-13);}
+    cx.stroke();}
+  // lightning in the storms of the later assaults
+  if(id!=='frost'&&B.wave>=1&&!B.won&&!paused_){if((Wx.next-=dt)<=0){Wx.next=9+Math.random()*16;Wx.flash=1;const bx=W*(.15+Math.random()*.7);
+    const pts=[[bx,0]];let px=bx,py=0;const end=H*(.25+Math.random()*.2);while(py<end){py+=12+Math.random()*18;px+=(Math.random()-.5)*34;pts.push([px,py]);}Wx.bolt=pts;
+    setTimeout(()=>{if(open&&B&&!B.over)sfx('slam');},300+Math.random()*700);}}
+  if(Wx.flash>0){const f=Wx.flash,fl=f>.6&&Math.random()<.35?.4:1;cx.fillStyle='rgba(215,225,255,'+(f*.38*fl)+')';cx.fillRect(0,0,W,H);
+    if(Wx.bolt&&f>.45){cx.strokeStyle='rgba(240,245,255,'+f+')';cx.lineWidth=2.5;cx.shadowColor='#b8c8ff';cx.shadowBlur=14;cx.beginPath();Wx.bolt.forEach(([a,b],j)=>j?cx.lineTo(a,b):cx.moveTo(a,b));cx.stroke();cx.shadowBlur=0;}
+    Wx.flash=Math.max(0,f-dt*2.2);}}
+// the end of the battle, written up as a chronicle
+function chronicle(won){const best=B.regs.filter(r=>r.k!==12).sort((a,b)=>(b.kills||0)-(a.kills||0))[0],a=B.size.a;
+  for(const o of B.objs||[]){if(o.st)continue;const ok=won&&(o.id==='champ'?B.champs.every(champAlive):o.id==='camp'?B.camp>=B.campMax*.75:false);if(ok)objDone(o.id);else o.st=-1;}
+  const med=!won?null:B.lost<a*.45?['gold','Gold']:B.lost<a*1.1?['silver','Silver']:['bronze','Bronze'];
+  const objN=(B.objs||[]).filter(o=>o.st>0).length;
+  let h='<div class="medal '+(med?med[0]:'none')+'"><i>'+(med?'✦':'✕')+'</i><b>'+(med?med[1]+' medal':'No medal')+'</b><small>'+objN+' of '+(B.objs||[]).length+' objectives</small></div>';
+  h+='<div class="chs">';
+  if(best&&best.kills)h+='<p><b>Best regiment:</b> '+best.name+', '+best.kills.toLocaleString()+' kills ('+RANKS[best.rank||0]+')</p>';
+  for(const c of B.champs)h+='<p><b>'+c.name+':</b> '+(c.kills||0)+' kills'+(c.dead?', fell in battle':'')+'</p>';
+  h+='<ol>'+B.log.map(e=>'<li><time>'+fmtT(e.t)+'</time>'+e.txt+'</li>').join('')+'</ol></div>';
+  $('sgChron').innerHTML=h;}
+function polishTick(dt){raids(dt);
+  for(const r of B.regs){if(r.rout&&!r._lr){B.routThis=1;logE(r.name+' broke and fled.');}r._lr=r.rout;}
+  if(B.camp<B.campMax*.75)objFail('camp');if(B.frenzy)objFail('boss');}
+// wrap the battle's turning points
+{const _pf=placeFort;placeFort=function(w){const n0=B.obs.length;_pf(w);if(B.obs.length>n0){B.built=(B.built||0)+1;if(B.built>=6)objDone('forts');}};}
+{const _hd=heroDown;heroDown=function(i){const c=B.champs.find(c=>c.i===i&&c.uidc===uid[i]);_hd(i);if(c){logE(c.name+' fell.');objFail('champ');punch(x[i],y[i],.7,2.2);}};}
+{const _bd=bossDown;bossDown=function(i){_bd(i);logE('The Gravelord was slain.');if(!B.frenzy)objDone('boss');punch(x[i],y[i],1,3);};}
+{const _ba=beginAssault;beginAssault=function(){B.lostAt=B.lost;B.armyAt=armyAlive();B.routThis=0;_ba();};}
+{const _ea=endAssault;endAssault=function(){const w=B.wave,lostA=B.lost-(B.lostAt||0),armyA=Math.max(1,B.armyAt||B.size.a),rout=B.routThis;_ea();
+  logE(B.endless?'Assault '+(w+1)+' broke.':['The first assault broke.','The second assault broke.','The last assault broke.'][w]);
+  if(lostA/armyA<.06)objDone('nolose');if(!rout)objDone('norout');
+  if(B.over||(!B.endless&&B.wave>=ASSAULTS))return;
+  const f=lostA/armyA;
+  if(f<.06){B.hard=Math.min(1.8,(B.hard||1)*1.15);setTimeout(()=>{if(B&&!B.over)toastS('The Maw senses your strength. The next assault will be bigger.');},6000);}
+  else if(f>.3){setTimeout(()=>{if(!B||B.over)return;const r=addReg(0,Math.round(B.size.a*.08),50,CAMP_Y-6);caption('A relief column arrives on the north road!');logE(r.name+' arrived as a relief column.');ui(true);},5000);}
+  B.raidT=7;};}
 
 /* ---------- art ---------- */
 const ART={};
@@ -11536,10 +11659,7 @@ function paintField(){
   for(const tx of [48.6,61.4]){q.fillStyle='#2a1a10';q.fillRect(tx*S-1,(CAMP_Y-2.4)*S,3,2.4*S);q.fillStyle='#ffb040';q.fillRect(tx*S-2,(CAMP_Y-2.7)*S,5,4);q.fillStyle='#fff0a0';q.fillRect(tx*S,(CAMP_Y-2.6)*S,2,2);}
   return c;}
 let decal=null,dq=null;
-function stampCorpse(i){if(!dq)return;const k=kind[i],px=x[i]*S,py=y[i]*S,big=k===5?2:k===6?4:1;
-  const col=K[k].team?['#5a2420','#4a2e22','#5a2632','#8a8270'][vr[i]]:k===1?'#4a2c1c':'#24407a';
-  if(blood){dq.fillStyle='rgba(120,10,10,.55)';dq.fillRect(px-2*big+rnd(-1,1),py-1+rnd(-1,1),3*big+rnd(0,2),2*big);}
-  dq.fillStyle=col;dq.fillRect(px-2*big,py-1,4*big,2*big);dq.fillStyle=K[k].team?'#7e8a6e':'#a8aebb';dq.fillRect(px+(Math.random()<.5?-3:2)*big,py-1,big+.5,big+.5);}
+/* stampCorpse: see polish */
 
 /* ---------- drawing ---------- */
 let el,cv,cx,W=0,H=0,DPR=1,cam={x:50,y:66,z:4},field=null,raf=0,last=0,acc=0,fitZ=4;
@@ -11550,7 +11670,8 @@ function resize(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;DPR=Ma
   fitZ=Math.min(W/(WW+2),H/((WH+TOPV)*T+4));clampCam();}
 function clampCam(){cam.z=Math.max(fitZ*.95,Math.min(Math.max(22,fitZ*2.6),cam.z));const hw=W/2/cam.z,hh=H/2/(cam.z*T);
   cam.x=hw*2>=WW?WW/2:Math.max(hw,Math.min(WW-hw,cam.x));cam.y=hh*2>=WH+TOPV?(WH-TOPV)/2:Math.max(hh-TOPV,Math.min(WH-hh,cam.y));}
-function draw(now){
+function draw(now){const sv=camPre();draw0(now);drawPost(now);if(sv){cam.x=sv.x;cam.y=sv.y;cam.z=sv.z;}}
+function draw0(now){
   cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#1a1612';cx.fillRect(0,0,W,H);
   let shx=0,shy=0;if(B.shake>0){shx=(Math.random()-.5)*8*B.shake;shy=(Math.random()-.5)*8*B.shake;}
   cx.translate(shx,shy);
@@ -11562,7 +11683,7 @@ function draw(now){
     cx.strokeStyle='rgba(255,210,90,.22)';cx.lineWidth=7;cx.beginPath();cx.ellipse(a,b,rr,rr*T,0,0,7);cx.stroke();
     cx.strokeStyle='#ffd25a';cx.lineWidth=2;cx.setLineDash([10,6]);cx.lineDashOffset=-t*12;cx.beginPath();cx.ellipse(a,b,rr,rr*T,0,0,7);cx.stroke();cx.setLineDash([]);cx.lineDashOffset=0;
     if(r.order==='move'||Math.hypot(r.tx-r.mx,r.ty-r.my)>3){const [c,d]=toS(r.tx,r.ty);cx.strokeStyle='#ffd25a99';cx.beginPath();cx.moveTo(a,b);cx.lineTo(c,d);cx.stroke();cx.beginPath();cx.ellipse(c,d,8,8*T,0,0,7);cx.stroke();}}
-  drawExtras(t,cam.z);
+  drawExtras(t,cam.z);drawWall(t,cam.z);
   // archers' volley marks
   for(const r of B.regs){const v=r.vol;if(!v||B.t>=v.t||r.n<=0)continue;const [a,b]=toS(v.x,v.y),rr=3*cam.z;
     cx.strokeStyle='rgba(255,90,60,'+(.5+.3*Math.sin(t*6))+')';cx.lineWidth=2;cx.beginPath();cx.ellipse(a,b,rr,rr*T,0,0,7);cx.stroke();
@@ -11629,6 +11750,7 @@ function draw(now){
     cx.strokeStyle=r.sel?'#ffd25a':'#160c06';cx.lineWidth=r.sel?2:1.5;cx.stroke();cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(a+1,top+1,16,2);
     {const fr=Math.max(0,r.n/r.start);cx.fillStyle='#160c06';cx.fillRect(a-1,top+15,22,5);cx.fillStyle='#4a0c0a';cx.fillRect(a,top+16,20,3);cx.fillStyle=fr>.5?'#6ad04a':fr>.25?'#e8b830':'#e04a30';cx.fillRect(a,top+16,20*Math.min(1,fr),3);}
     cx.fillStyle='#fff0d0';cx.fillText(ROMAN[B.regs.filter(o=>o.k===r.k).indexOf(r)]||'',a+9,top+11);
+    if(r.rank)for(let q=0;q<r.rank;q++){const yy=top-9-q*4;cx.beginPath();cx.moveTo(a+5,yy-3);cx.lineTo(a+10,yy+1);cx.lineTo(a+15,yy-3);cx.strokeStyle='#160c06';cx.lineWidth=3.5;cx.stroke();cx.strokeStyle='#ffd25a';cx.lineWidth=1.6;cx.stroke();}
     if(r.order==='charge'){cx.fillStyle='#ffd25a';cx.fillRect(a-4,top-5,8,3);}
     if(r.brace){cx.fillStyle='#c8ccd8';cx.fillRect(a-9,top+4,6,8);cx.fillStyle='#2f55b8';cx.fillRect(a-8,top+5,4,6);cx.strokeStyle='#160c06';cx.lineWidth=1;cx.strokeRect(a-9,top+4,6,8);}}
   // the Gravelord's name over his head
@@ -11877,6 +11999,18 @@ const STY=`
 #siege [data-ic=cry]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3C/svg%3E")}
 #siege [data-ic=storm]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2l6 0-2 2 5 5-1.5 1.5-5-5-2 2zM9 9l6 0-2 2 5 5-1.5 1.5-5-5-2 2zM15 15h6v6l-2-2-1 1-1.5-1.5 1-1z'/%3E%3C/svg%3E")}
 #siege .ords button[data-ic=horn]:before{color:#ffd070}#siege .ords button[data-ic=cry]:before,#siege .ords button[data-ic=storm]:before{color:#ffd25a}
+
+#siege .objs{display:grid;gap:3px}#siege .objs div{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#f0e4c8;background:rgba(10,6,3,.45);padding:3px 8px;border-radius:3px}
+#siege .objs i{width:12px;height:12px;flex:none;border:2px solid #b89456;border-radius:2px}#siege .objs small{margin-left:auto;color:#ffd25a;font-size:11px}
+#siege .objs .ok i{background:#6ad04a;border-color:#6ad04a}#siege .objs .ok{color:#c8f0b0}#siege .objs .no{opacity:.5;text-decoration:line-through}#siege .objs .no small{color:#ff8a6a}
+#siege .rk{font-style:normal;color:#ffd25a;font-size:.85em;letter-spacing:-1px;text-shadow:1px 1px 0 #120a04}
+#siege .chron{margin:10px 0 6px;text-align:left}
+#siege .medal{display:flex;align-items:center;gap:10px;margin:0 0 8px}#siege .medal i{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;color:#3a2410;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),0 0 0 3px #1a0e06,0 3px 0 4px #7a1a14}
+#siege .medal.gold i{background:radial-gradient(circle at 35% 30%,#fff0a0,#e8b830 55%,#a87a18)}#siege .medal.silver i{background:radial-gradient(circle at 35% 30%,#fff,#c8ccd4 55%,#7a808a)}
+#siege .medal.bronze i{background:radial-gradient(circle at 35% 30%,#f0c090,#b87a40 55%,#7a4a20)}#siege .medal.none i{background:#3a2a20;color:#a89880}
+#siege .medal b{font-size:18px;color:#ffd25a}#siege .medal small{display:block;font-size:12.5px;color:#d8ccb0}
+#siege .chs{max-height:min(22vh,190px);overflow:auto;background:rgba(10,6,3,.45);border:1px solid #5a4030;padding:6px 10px;font-size:13px;color:#e8dcc0}
+#siege .chs p{margin:2px 0}#siege .chs ol{list-style:none;margin:6px 0 2px;padding:0}#siege .chs li{padding:2px 0;border-top:1px solid #ffffff12}#siege .chs time{display:inline-block;width:3.2em;color:#ffd25a;font-variant-numeric:tabular-nums}
 `;
 const BEST_KEY='ashen-siege';
 const bests=()=>{try{return JSON.parse(localStorage.getItem(BEST_KEY))||{};}catch(e){return{};}};
@@ -11894,7 +12028,7 @@ function build(){
     <div class="hint" id="sgHint">Tap a banner to pick a regiment, then tap the ground to send it there.</div>
     <div class="boss" id="sgBoss" hidden>The Gravelord<i><b id="sgBossBar"></b></i></div>
     <div class="campP" id="sgCampP" hidden><div class="ch"><b id="sgCampH"></b><span id="sgCampR"></span><button id="sgCampMin" type="button" aria-label="Fold the camp panel">–</button></div>
-     <div class="cbody"><div class="lbl2">Fortify: pick one, then tap the valley</div><div class="crow" id="sgForts"></div><div class="lbl2">Spend renown</div><div class="crow" id="sgShop"></div></div>
+     <div class="cbody"><div class="lbl2">Fortify: pick one, then tap the valley</div><div class="crow" id="sgForts"></div><div class="lbl2">Spend renown</div><div class="crow" id="sgShop"></div><div class="lbl2">Objectives</div><div class="objs" id="sgObj"></div></div>
      <button class="main" id="sgReady" type="button">Ready</button></div>
     <div class="cap" id="sgCap"></div><div class="tst" id="sgToast" role="status"></div>
     <div class="pane" id="sgSetup"><div class="card2"><h2>The Great Siege</h2>
@@ -11905,7 +12039,7 @@ function build(){
       <div class="lbl">Mode</div><div class="row" id="sgModes"></div><p class="note" id="sgHon"></p>
       <div class="go"><button class="main" id="sgGo" type="button">To battle</button><button id="sgBack" type="button">Back</button></div>
       <div class="lbl">How it works</div>
-      <ul><li>Tap a banner to pick a regiment, then tap the ground to send it there. Tap <b>All</b> to pick every regiment, or <b>Box</b> and drag over several. With a mouse, right-drag draws a box at any time.</li>
+      <ul><li>Tap a banner to pick a regiment, then tap the ground to send it there. Tap <b>All</b> to pick every regiment, or <b>Box</b> and drag over several. With a mouse: left-drag draws a box, left-click picks a banner, right-click sends the picked regiments, and right-drag moves the view. <b>WASD</b> or the arrow keys move the camera (hold Shift for faster); the wheel zooms. Keys: <b>E</b> all, <b>Q</b> shield wall, <b>V</b> volley, <b>R</b> formation, <b>H</b> hold, <b>C</b> charge, <b>B</b> fall back, <b>F</b> Holy Fire, <b>1</b>-<b>9</b> pick a regiment.</li>
        <li><b>Shield wall</b> (swordsmen): a tight line that takes half the damage but moves slowly. <b>Volley</b> (archers): tap a spot and they rain arrows on it. <b>Line / Deep / Wide</b> changes a regiment's formation.</li>
        <li>Strike the dead from the side: a corpse already fighting someone takes 40% more damage. Charging knights wheel away and ride in again.</li>
        <li><b>Hold</b> keeps a regiment in line. <b>Charge</b> sends it at the nearest of the dead. <b>Fall back</b> pulls it towards the camp.</li>
@@ -11914,14 +12048,15 @@ function build(){
        <li><b>Fortify</b> before the first assault and between assaults: stakes, trenches, caltrops and oil barrels. Kill the dead to earn <b>renown</b> and spend it in the camp.</li>
        <li>New dead: <b>spitters</b> shoot acid, <b>armoured</b> dead shrug off arrows, <b>bloaters</b> burst into poison, and <b>burrowers</b> break out behind your lines. The Gravelord raises your fallen, calls a wall of bone, and drives the dead mad.</li>
        <li><b>Champions</b> lead regiments and have special orders. Regiments that lose too many men may <b>flee</b>: the <b>War horn</b> rallies them. <b>Catapults</b> fire on their own, or where you tap. <b>Priests</b> heal and burn the dead.</li>
+       <li>Regiments earn <b>ranks</b> (★) as they kill. Buy a <b>camp wall</b> in the camp, watch for <b>raiders</b> between assaults, and chase the three <b>objectives</b> for renown and a better medal.</li>
        <li>Drag to look around. Pinch or scroll to zoom.</li></ul>
 </div></div>
-    <div class="pane" id="sgEnd" hidden><div class="card2"><h2 id="sgEndHead"></h2><p id="sgEndText"></p><div class="stats" id="sgStats"></div>
+    <div class="pane" id="sgEnd" hidden><div class="card2"><h2 id="sgEndHead"></h2><p id="sgEndText"></p><div class="stats" id="sgStats"></div><div class="chron" id="sgChron"></div>
       <div class="go"><button class="main" id="sgAgain" type="button">Fight again</button><button id="sgChange" type="button">Change army</button><button id="sgTitle" type="button">Title screen</button></div></div></div>
     <div class="pane" id="sgSure" hidden><div class="card2"><h2>Leave the battle?</h2><p>The battle will be lost.</p><div class="go"><button class="main" id="sgYes" type="button">Leave</button><button id="sgNo" type="button">Stay and fight</button></div></div></div>
    </div>
    <div class="sbot"><div class="regs" id="sgRegs" role="group" aria-label="Regiments"></div>
-    <div class="ords" role="group" aria-label="Orders"><button id="sgAll" data-ic="all" type="button">All</button><button id="sgBox" data-ic="box" type="button" title="Drag a box to pick regiments (or right-drag with the mouse)">Box</button><button id="sgHold" data-ic="hold" type="button">Hold</button><button id="sgCharge" data-ic="charge" type="button">Charge</button><button id="sgBackO" data-ic="back" type="button">Fall back</button><button id="sgWall" data-ic="wall" type="button" hidden>Shield wall</button><button id="sgVol" data-ic="vol" type="button" hidden>Volley</button><button id="sgForm" data-ic="form" type="button" hidden>Line</button><button id="sgHorn" data-ic="horn" type="button">War horn</button><button id="sgCat" data-ic="cat" type="button">Catapult</button><button id="sgAb0" data-ic="cry" type="button" hidden></button><button id="sgAb1" data-ic="storm" type="button" hidden></button><button id="sgFire" data-ic="fire" class="fire" type="button">Holy Fire</button></div></div>`;
+    <div class="ords" role="group" aria-label="Orders"><button id="sgAll" data-ic="all" type="button">All</button><button id="sgBox" data-ic="box" type="button" title="Drag a box to pick regiments (with a mouse, just left-drag)">Box</button><button id="sgHold" data-ic="hold" type="button">Hold</button><button id="sgCharge" data-ic="charge" type="button">Charge</button><button id="sgBackO" data-ic="back" type="button">Fall back</button><button id="sgWall" data-ic="wall" type="button" hidden>Shield wall</button><button id="sgVol" data-ic="vol" type="button" hidden>Volley</button><button id="sgForm" data-ic="form" type="button" hidden>Line</button><button id="sgHorn" data-ic="horn" type="button">War horn</button><button id="sgCat" data-ic="cat" type="button">Catapult</button><button id="sgAb0" data-ic="cry" type="button" hidden></button><button id="sgAb1" data-ic="storm" type="button" hidden></button><button id="sgFire" data-ic="fire" class="fire" type="button">Holy Fire</button></div></div>`;
   document.body.append(el);
   try{hdUI(el);}catch(e){}
   cv=$('sgView');cx=cv.getContext('2d');
@@ -12041,7 +12176,7 @@ function hdUI(root){
 }
 
 function syncCtl(){$('sgPause').textContent=paused_?'Resume':'Pause';$('sgPause').classList.toggle('on',paused_);$('sgSpeed').textContent=speed_+'×';}
-const HINT='Tap a banner to pick a regiment, then tap the ground to send it there.';
+const HINT=matchMedia('(pointer:fine)').matches?'Left-click a banner or left-drag a box to pick regiments, then right-click to send them. WASD moves the camera.':'Tap a banner to pick a regiment, then tap the ground to send it there.';
 function hint(t){const h=$('sgHint');h.textContent=t||HINT;h.hidden=!t&&!!(B&&B.hintDone);}
 function caption(t){const c=$('sgCap');c.textContent=t;c.classList.add('show');capT=performance.now()+2800;}
 function toastS(t){const c=$('sgToast');c.textContent=t;c.classList.add('show');tstT=performance.now()+3800;}
@@ -12084,10 +12219,19 @@ function tapAt(px,py,add){
   const r=regAt(px,py);
   if(r){if(add)r.sel=!r.sel;else{const only=r.sel&&B.regs.filter(o=>o.sel).length===1;B.regs.forEach(o=>o.sel=false);r.sel=!only;}sfx('click');ui(true);return;}
   if(!moveTo(w))toastS('Tap a banner to pick a regiment first.');ui(true);}
+const PAN=new Set();let panFast=false;
+const busy=()=>!!(B&&(B.build||armed||armedV||armedC||armedA));
+// mouse: left click picks a regiment (or clears), right click sends the picked ones
+function leftAt(px,py,add){if(!B||B.over)return;if(busy()){tapAt(px,py,add);return;}
+  const r=regAt(px,py);if(r){tapAt(px,py,add);return;}
+  if(!add&&B.regs.some(o=>o.sel)){B.regs.forEach(o=>o.sel=false);ui(true);}}
+function rightAt(px,py){if(!B||B.over)return;
+  if(busy()){armed=armedV=boxMode=armedC=false;armedA=null;B.build=null;hint(null);ui(true);return;}
+  const w=toW(px,py);if(!moveTo(w))toastS('Left-click a banner, or drag a box, to pick regiments first.');ui(true);}
 function input(){
   const ptr=new Map();let drag=null,pinch=null;
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
-    if(ptr.size===1){drag={x:e.offsetX,y:e.offsetY,cx:cam.x,cy:cam.y,moved:false,shift:e.shiftKey,box:!!(B&&!B.over&&(boxMode||e.button===2||e.ctrlKey))};}
+    if(ptr.size===1){drag={x:e.offsetX,y:e.offsetY,cx:cam.x,cy:cam.y,moved:false,shift:e.shiftKey,box:!!(B&&!B.over&&(boxMode||e.ctrlKey||(e.pointerType==='mouse'&&e.button===0&&!busy()))),btn:e.button,mouse:e.pointerType==='mouse'};}
     else if(ptr.size===2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};drag=null;boxR=null;}
     B&&(B.intro=0);});
   cv.addEventListener('pointermove',e=>{if(B&&B.build)B.mouse=toW(e.offsetX,e.offsetY);if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
@@ -12097,7 +12241,7 @@ function input(){
       else if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/(cam.z*T);clampCam();}}});
   const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);
     if(drag&&drag.box&&drag.moved&&boxR&&e.type==='pointerup'){boxPick(boxR,drag.shift||e.shiftKey);}
-    else if(drag&&!drag.moved&&e.type==='pointerup'&&!(e.button===2))tapAt(e.offsetX,e.offsetY,drag.shift||e.shiftKey);
+    else if(drag&&!drag.moved&&e.type==='pointerup'){if(drag.mouse&&drag.btn===2)rightAt(e.offsetX,e.offsetY);else if(drag.mouse&&drag.btn===0)leftAt(e.offsetX,e.offsetY,drag.shift||e.shiftKey);else if(drag.btn!==2)tapAt(e.offsetX,e.offsetY,drag.shift||e.shiftKey);}
     boxR=null;
     if(!ptr.size){drag=null;pinch=null;}};
   cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -12107,12 +12251,15 @@ function input(){
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(!$('sgSure').hidden)$('sgNo').onclick();else if(armed||armedV||boxMode||armedC||armedA||(B&&B.build)){armed=armedV=boxMode=armedC=false;armedA=null;if(B)B.build=null;hint(null);ui(true);}else if(B&&!B.over&&$('sgSetup').hidden&&B.regs.some(r=>r.sel)){B.regs.forEach(r=>r.sel=false);ui(true);}else $('sgLeave').onclick();return;}
     if(!B||B.over||!$('sgSetup').hidden||e.target.tagName==='INPUT')return;
     const k=e.key.toLowerCase();let used=true;
+    {const pk={w:'u',arrowup:'u',s:'d',arrowdown:'d',a:'l',arrowleft:'l',d:'r',arrowright:'r'}[k];if(pk&&!e.ctrlKey&&!e.metaKey&&!e.altKey){PAN.add(pk);panFast=e.shiftKey;e.preventDefault();e.stopPropagation();return;}}
     if(k===' '){if(e.target.tagName!=='BUTTON')$('sgPause').onclick();else used=false;}
-    else if(k==='a')$('sgAll').onclick();else if(k==='h')order('hold');else if(k==='c')order('charge');else if(k==='b')order('back');else if(k==='f')$('sgFire').onclick();else if(k==='w')order('brace');else if(k==='v')$('sgVol').onclick();else if(k==='r')order('form');else if(k==='x')$('sgBox').onclick();
+    else if(k==='e')$('sgAll').onclick();else if(k==='h')order('hold');else if(k==='c')order('charge');else if(k==='b')order('back');else if(k==='f')$('sgFire').onclick();else if(k==='q')order('brace');else if(k==='v')$('sgVol').onclick();else if(k==='r')order('form');else if(k==='x')$('sgBox').onclick();
     else if(/^[1-9]$/.test(k)){const r=B.regs[+k-1];if(r&&r.n>0){if(!e.shiftKey)B.regs.forEach(o=>o.sel=false);r.sel=true;ui(true);}}
     else used=false;
     if(used){e.preventDefault();}e.stopPropagation();};
   addEventListener('keydown',keyH,true);
+  addEventListener('keyup',e=>{const pk={w:'u',arrowup:'u',s:'d',arrowdown:'d',a:'l',arrowleft:'l',d:'r',arrowright:'r'}[e.key.toLowerCase()];if(pk)PAN.delete(pk);if(e.key==='Shift')panFast=false;},true);
+  addEventListener('blur',()=>PAN.clear());
 }
 let uiKey='';
 function ui(force){
@@ -12120,7 +12267,7 @@ function ui(force){
   const army=Math.max(0,B.armyN),dead=B.deadN+(B.plan?B.plan.left:0);
   $('sgPips').innerHTML=[0,1,2].map(w=>'<i class="'+(w<B.wave||B.won?'done':w===B.wave&&!B.over?(w===2&&B.boss!=null?'boss':'now'):'')+'"></i>').join('');
   $('sgWave').textContent=B.over?'Battle over':B.prep?'Fortify the valley':B.lull>0?'Next assault soon':B.endless?'Assault '+(B.wave+1):'Assault '+Math.min(ASSAULTS,B.wave+1)+' of '+ASSAULTS;
-  campUI();
+  campUI();objUI();
   {$('sgHorn').textContent='War horn '+B.horns;$('sgHorn').disabled=B.horns<=0;const rc=B.cats.filter(c=>c.cd<=0).length;$('sgCat').textContent='Catapult '+rc;$('sgCat').disabled=!rc&&!armedC;$('sgCat').classList.toggle('armedB',armedC);
    [0,1].forEach(j=>{const c=B.champs[j],bt=$('sgAb'+j);const v=c&&champAlive(c);bt.hidden=!v;if(v){const left=Math.ceil(c.cd-B.t);bt.textContent=c.abn+(left>0?' '+left+'s':'');bt.disabled=left>0;bt.classList.toggle('armedB',armedA===c);}});}
   $('sgUs').textContent='Army '+army.toLocaleString();$('sgThem').textContent=(B.deadN).toLocaleString()+' dead'+(B.plan&&B.plan.left>0?' (+'+B.plan.left.toLocaleString()+')':'');
@@ -12132,12 +12279,12 @@ function ui(force){
    $('sgForm').hidden=!sel.length;if(sel.length)$('sgForm').textContent=['Line','Deep','Wide'][sel[0].fm];
    $('sgBox').classList.toggle('armedB',boxMode);}
   const f=$('sgFire');f.textContent='Holy Fire '+B.fire;f.disabled=B.fire<=0&&!armed;f.classList.toggle('armed',armed);
-  const key=B.regs.map(r=>(r.sel?1:0)+':'+r.n+':'+r.order+':'+r.brace+':'+r.fm+':'+(r.vol&&B.t<r.vol.t?1:0)+':'+r.rout+':'+(r.mor<45)).join('|');
+  const key=B.regs.map(r=>(r.sel?1:0)+':'+r.n+':'+r.order+':'+r.brace+':'+r.fm+':'+(r.vol&&B.t<r.vol.t?1:0)+':'+r.rout+':'+(r.mor<45)+':'+(r.rank||0)).join('|');
   if(force||key!==uiKey){uiKey=key;const row=$('sgRegs');
     const kids=B.regs.map((r,j)=>{const b=document.createElement('button');b.type='button';b.className=(r.sel?'sel ':'')+(r.n<=0?'dead':'');b.disabled=r.n<=0;
       b.setAttribute('aria-pressed',r.sel);const fr=Math.max(0,r.n)/r.start;b.style.setProperty('--rc',r.k===12?'#e8e0c8':r.k===2?'#2c7a44':r.k===1?'#a8282a':'#2f55b8');b.style.setProperty('--sc',fr>.5?'#6ad04a':fr>.25?'#e8b830':'#e04a30');
       const stt=r.rout?'<em style="color:#ff8a6a">Fleeing</em>':r.mor<45?'<em style="color:#ffb070">Wavering</em>':r.brace?'Shield wall':r.order==='charge'?'Charging':r.order==='move'?'Marching':'Holding',fm=r.fm?' · '+['','Deep','Wide'][r.fm]:'',vo=r.vol&&B.t<r.vol.t?' · <em>Volley</em>':'';
-      b.innerHTML='<span class="pt"><img alt="" src="'+portrait(r.k)+'"></span><span class="nm">'+r.name+'</span><small>'+Math.max(0,r.n)+' · '+stt+fm+vo+'</small><span class="st"><b style="width:'+Math.min(100,fr*100)+'%"></b></span>';
+      b.innerHTML='<span class="pt"><img alt="" src="'+portrait(r.k)+'"></span><span class="nm">'+r.name+(r.rank?' <i class="rk" title="'+RANKS[r.rank]+'">'+'★'.repeat(r.rank)+'</i>':'')+'</span><small>'+Math.max(0,r.n)+' · '+stt+fm+vo+'</small><span class="st"><b style="width:'+Math.min(100,fr*100)+'%"></b></span>';
       b.onclick=e=>{if(!e.shiftKey){const only=r.sel&&B.regs.filter(o=>o.sel).length===1;B.regs.forEach(o=>o.sel=false);r.sel=!only;}else r.sel=!r.sel;focusOn(r);ui(true);};return b;});
     const foc=document.activeElement&&row.contains(document.activeElement)?[...row.children].indexOf(document.activeElement):-1;
     row.replaceChildren(...kids);if(foc>=0&&row.children[foc])row.children[foc].focus({preventScroll:true});}
@@ -12148,13 +12295,13 @@ function focusOn(r){if(cam.z>fitZ*1.4){cam.x=r.mx;cam.y=r.my;clampCam();}}
 function startBattle(){
   $('sgSetup').hidden=true;$('sgEnd').hidden=true;$('sgSure').hidden=true;
   n=0;free=[];nextUid=1;alive.fill(0);armed=false;armedV=false;boxMode=false;boxR=null;paused_=false;speed_=1;syncCtl();
-  B={size:SIZES[pick.size],diff:DIFFS[pick.diff],sizeKey:pick.size,diffKey:pick.diff,t:0,wave:0,kills:0,lost:0,knightKills:0,regs:[],packs:[],pack:null,arrows:[],fires:[],burns:[],bursts:[],fx:[],obs:[],globs:[],clouds:[],boulders:[],fallen:[],champs:[],cats:[],renown:0,supplies:60,horns:2,up:{},prep:true,build:null,frenzy:0,burT:12,stuck:[],
+  B={size:SIZES[pick.size],diff:DIFFS[pick.diff],sizeKey:pick.size,diffKey:pick.diff,t:0,wave:0,kills:0,lost:0,knightKills:0,regs:[],packs:[],pack:null,arrows:[],fires:[],burns:[],bursts:[],fx:[],log:[],killer:-1,kreg:-1,hard:1,raidT:8,wallHp:0,wallMax:0,built:0,routThis:0,punch:null,wx:null,obs:[],globs:[],clouds:[],boulders:[],fallen:[],champs:[],cats:[],renown:0,supplies:60,horns:2,up:{},prep:true,build:null,frenzy:0,burT:12,stuck:[],
     fire:2,camp:0,campMax:0,lull:0,plan:null,acc:0,regT:0,countT:0,deadN:0,armyN:0,boss:null,bossMax:1,shake:0,rally:0,over:false,intro:5,hintDone:false};
   B.campMax=B.camp=Math.round(40+B.size.a*.04);
   B.map=MAPS[pick.map]||MAPS.maw;B.endless=!!pick.endless;B.rpk=300/B.size.a;applyHonours();
   field=getField();
   decal=document.createElement('canvas');decal.width=WW*S;decal.height=WH*S;dq=decal.getContext('2d');
-  makeArmy(B.size.a);B.armyN=armyAlive();
+  makeArmy(B.size.a);B.armyN=armyAlive();pickObjs();objKey='';
   addChampions();mapObs();rebuildObs();B.cats=[{x:36,y:CAMP_Y+2.4,cd:0,auto:8},{x:74,y:CAMP_Y+2.4,cd:0,auto:8}];
   resize();cam.z=fitZ*2.6;cam.x=GX;cam.y=13;clampCam();
   B.lull=75;B.plan=null;B.prep=true;
@@ -12177,7 +12324,7 @@ function finish(won,why){
     if(won)$('sgEndText').textContent+=' Honours earned: veterans for your next siege, and spoils for your next campaign.';
     const mins=Math.floor(B.t/60),secs=Math.floor(B.t%60);
     $('sgStats').innerHTML=[['Dead slain',B.kills.toLocaleString()],['Soldiers lost',B.lost.toLocaleString()],['Assaults held',B.endless?held:held+' of 3'],['Time',mins+':'+String(secs).padStart(2,'0')]].map(([a,b])=>'<div><b>'+b+'</b>'+a+'</div>').join('');
-    $('sgEnd').hidden=false;$('sgAgain').focus({preventScroll:true});},2600);
+    chronicle(won);$('sgEnd').hidden=false;$('sgAgain').focus({preventScroll:true});},2600);
   ui(true);}
 
 function loop(now){
@@ -12185,6 +12332,7 @@ function loop(now){
   const dt=Math.min(.1,(now-(last||now))/1000);last=now;
   if(B&&$('sgSetup').hidden){
     if(B.intro>0){B.intro-=dt;const u=Math.max(0,B.intro/5),e=u*u*(3-2*u);cam.z=fitZ*(1+1.6*e);cam.x=GX;cam.y=13+((WH-TOPV)/2-13)*(1-e);clampCam();}
+    if(PAN.size&&open){const sp=(panFast?1500:800)*dt/cam.z;cam.x+=((PAN.has('r')?1:0)-(PAN.has('l')?1:0))*sp;cam.y+=((PAN.has('d')?1:0)-(PAN.has('u')?1:0))*sp/T;clampCam();B.intro=0;}
     if(!paused_){acc+=dt*speed_;let k=0;while(acc>=STEP&&k<4){tick(STEP);acc-=STEP;k++;}if(k===4)acc=0;}
     if(B.shake>0)B.shake-=dt;
     draw(now);
@@ -12224,7 +12372,7 @@ const _tm=titleMenu;titleMenu=function(focusKey){_tm(focusKey);const menu=$('tme
   if(after&&after.parentElement===menu&&!after.classList.contains('main')){const pair=document.createElement('div');pair.className='tpair';after.before(pair);pair.append(after,b);}
   else if(after&&after.parentElement===menu)after.after(b);else menu.append(b);
   if(focusKey==='siege')b.focus({preventScroll:true});};
-return{show,close,get B(){return B;},tick,K,probe:i=>({x:x[i],y:y[i],hp:hp[i],t:tgt[i],vx:vx[i],vy:vy[i],cd:cd[i],alive:alive[i],kind:kind[i],grp:grp[i]}),probeNear:(px,py,r)=>{const o=[];for(let i=0;i<n;i++)if(alive[i]&&Math.hypot(x[i]-px,y[i]-py)<r)o.push([kind[i],+x[i].toFixed(1),+y[i].toFixed(1),hp[i]|0,tgt[i],grp[i],+sx_[i].toFixed(1),+sy_[i].toFixed(1)]);return o;},fireAt:(wx,wy)=>{if(B.fire>0){B.fire--;B.fires.push({x:wx,y:wy,r:5.5,t:0,seed:1});}},nearQ,buildGrid,toS,placeFort,kindAt:i=>kind[i],alive:i=>alive[i],get n(){return n;}};
+return{show,close,get B(){return B;},tick,K,probe:i=>({x:x[i],y:y[i],hp:hp[i],t:tgt[i],vx:vx[i],vy:vy[i],cd:cd[i],alive:alive[i],kind:kind[i],grp:grp[i]}),probeNear:(px,py,r)=>{const o=[];for(let i=0;i<n;i++)if(alive[i]&&Math.hypot(x[i]-px,y[i]-py)<r)o.push([kind[i],+x[i].toFixed(1),+y[i].toFixed(1),hp[i]|0,tgt[i],grp[i],+sx_[i].toFixed(1),+sy_[i].toFixed(1)]);return o;},fireAt:(wx,wy)=>{if(B.fire>0){B.fire--;B.fires.push({x:wx,y:wy,r:5.5,t:0,seed:1});}},nearQ,buildGrid,toS,buy,zoom:()=>{cam.z=fitZ*2.4;cam.x=50;cam.y=96;clampCam();},placeFort,kindAt:i=>kind[i],alive:i=>alive[i],get n(){return n;}};
 })();
 
 /* ================= UPDATE: the PC app's "new version ready" notice, in the game's own style ================= */
