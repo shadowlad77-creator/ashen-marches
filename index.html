@@ -713,6 +713,61 @@ body.real #title .marquee:has(h1.hasLogo){top:calc(env(safe-area-inset-top,0px) 
 @media (max-width:520px) and (min-height:600px){body.real #title .marquee h1.hasLogo svg.logo{width:94vw}}
 @media (max-height:800px) and (min-width:700px){body.real #title .marquee h1.hasLogo svg.logo{width:min(96vw,calc(clamp(52px,13vmin,112px)*4.9))}}
 </style>
+<style>
+/* VILLAGERS: trade and farm buttons on the job bar */
+#jobs .jsep{flex:0 0 2px;align-self:stretch;min-height:20px;background:#0006;margin:0 3px}
+#side #jobs .jsep{flex:0 0 100%;min-height:0;height:0;margin:0;background:none}
+#jobs button[hidden],#jobs .jsep[hidden]{display:none!important}
+#jobs button.jtrade{font-weight:700}
+#jobs button.on,#side #jobs button.on{outline:2px solid #ffd25a!important;outline-offset:-3px;filter:brightness(1.25)}
+#wkPanel{position:fixed;left:12px;top:120px;z-index:40;min-width:300px;max-width:94vw;background:linear-gradient(#3a2614,#2a1a0c);border:2px solid #120a04;box-shadow:inset 0 1px #8a6440,0 6px 18px #000a;color:#f0e2c0;padding:8px 10px 10px;border-radius:3px;font:14px/1.3 var(--body)}
+#wkPanel h3{margin:0 0 6px;font:400 20px/1 var(--display);color:#ffd25a;display:flex;justify-content:space-between;align-items:center}
+#wkPanel h3 .x{padding:0 8px;font-size:18px}
+#wkPanel table{border-collapse:collapse;width:100%}
+#wkPanel td{padding:3px 5px;border-top:1px solid #0006;white-space:nowrap}
+#wkPanel td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1px solid #000}
+#wkPanel td b{color:#ffb84a}
+#wkPanel td button{padding:2px 7px;font-size:12px;margin-left:3px}
+#wkPanel .goods{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 2px}
+#wkPanel .goods b{color:#ffd25a}
+#wkPanel .hint{margin:4px 0 0;color:#c8b088;font-size:12.5px}
+@media (max-width:600px){#wkPanel{left:4px;right:4px;top:70px;font-size:13px}}
+</style>
+<style id="conPopCss">
+#conPop{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 134px);z-index:8;width:min(340px,86vw);pointer-events:none;
+  background:var(--paper);color:var(--paper-ink);border:2px solid var(--edge);box-shadow:inset 0 2px #f4e4b4,inset 0 -2px #b08c54,0 0 0 2px #6a3c20,0 8px 24px #0008;
+  animation:conIn 4.2s ease both;font-family:var(--pix);overflow:hidden}
+#conPop.done{animation-duration:5.6s}
+#conPop .ch{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;background:#6a3c20;color:#f4e4b4;font:12px/1.2 var(--pix);letter-spacing:.06em;text-transform:uppercase}
+#conPop.wk .ch{background:linear-gradient(90deg,#5a2a7a,#7a3c8a)}
+#conPop.done .ch{background:linear-gradient(90deg,#2f6a2a,#4a8a34)}
+#conPop .ch em{font-style:normal}#conPop .ch .r{opacity:.8;text-transform:none;letter-spacing:0}
+#conPop .cb{display:flex;gap:10px;align-items:center;padding:8px 10px 4px}
+#conPop .seal{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8605a,#a82c30 60%,#6a1418);border:2px solid #3a0c0c;box-shadow:inset 0 0 0 3px #c0403c55;position:relative}
+#conPop.wk .seal{background:radial-gradient(circle at 35% 35%,#c890f0,#7a3c9a 60%,#40185a);border-color:#24082e}
+#conPop.done .seal{background:radial-gradient(circle at 35% 35%,#ffe28a,#d8a028 60%,#8a5a10);border-color:#3a2408}
+#conPop .seal::after{content:'';position:absolute;inset:8px;background:#f4e4b4;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
+#conPop.done .seal::after{background:#3a2408;clip-path:polygon(14% 52%,28% 38%,42% 54%,74% 18%,88% 32%,42% 82%)}
+#conPop b{display:block;font:16px/1.2 var(--pix)}
+#conPop .bar{position:relative;height:16px;margin-top:5px;background:#3a2418;border:2px solid #1a0e06;box-shadow:inset 0 2px #0006}
+#conPop .bar u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ffd25a,#d8962a);box-shadow:inset 0 2px #fff6c880;transition:width .6s}
+#conPop.wk .bar u{background:linear-gradient(#d8a8ff,#9a5ac8)}#conPop.done .bar u{background:linear-gradient(#a8e870,#5a9a34)}
+#conPop .bar s{position:absolute;inset:0;text-align:center;text-decoration:none;font:12px/14px var(--pix);color:#fff;text-shadow:1px 1px #000}
+#conPop .rw{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 10px 2px}
+#conPop .lbl{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+#conPop .chip{display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 3px;background:#f4e4b4;border:1px solid #b08c54;font:12px/1.4 var(--pix)}
+#conPop .chip i{width:12px;height:12px;flex:none;border:1px solid #1a0e06}
+#conPop .chip.ren i{background:#ffd25a;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);border:0}
+#conPop .chip.stone i{background:#96909e}
+#conPop .chip.road i{background:#e8762a;clip-path:polygon(50% 0,80% 45%,70% 100%,30% 100%,20% 45%);border:0}
+#conPop .chip.shard i{background:#7ad0ff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:0}
+#conPop .chip.cos i{background:#a85ac8;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);border:0}
+#conPop.done .chip{background:#e0f0c0;border-color:#5a9a34}
+#conPop small{display:block;padding:3px 10px 8px;font:12px/1.3 var(--pix);opacity:.8}
+#conPop small i{font-style:normal;opacity:.75}
+@keyframes conIn{0%{opacity:0;transform:translateX(40px)}6%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
+@media (max-height:520px){#conPop{top:auto;bottom:10px;transform-origin:bottom right}}
+</style>
 </head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. A Great Siege mode pits thousands of soldiers against the dead pouring from a mountain gate. Plays with touch or mouse.">
@@ -1261,6 +1316,10 @@ body:not(.real) #title .marquee p{display:inline-block;margin-top:14px;padding:6
     <li><b>Explore:</b> land stays dark until your people have seen it.</li>
     <li><b>Roads:</b> under Village. Drag to lay them; your people walk them much faster.</li>
     <li><b>Defences:</b> towers shoot, the Fire tower burns groups, the Bell tower slows, the Ballista hits one hard, and the Catapult lobs rocks far but not up close.</li>
+    <li><b>Trades:</b> your people each have a trade, trained at the keep. Builders build and repair, Loggers fell trees, Miners dig stone or ore, Farmers work farms, pens and workshops, Hunters stalk deer and Fishers work docks. Each is 30% faster at their trade and sticks to it. Pick a miner's ore, a farmer's kind of farm, or change anyone's trade, on the job bar.</li>
+    <li><b>Livestock:</b> pig sties, sheep folds and cattle pastures need a farmer. The herd breeds while it is tended, and more animals give more food. Sheep also give wool to sell at the market or weave into cloth. In winter the herds eat hay from your food, and at night a farmer takes them into the shed. The dead kill animals when they break into a pen.</li>
+    <li><b>Workshops:</b> farmers run a bakery (food into bread: every worker 15% faster), a smokehouse (pigs into salted meat: your side hits 10% harder) and a weaver (wool into cloth: your people take 8% less harm). Hunters take deer from your woods; fishers work a dock at a pond. Study the mine and workshops at the library first. A mine never runs out and digs ore from a seam within 4 tiles, but the dead may climb out at night.</li>
+    <li><b>Town life:</b> workers grow from Apprentice to Journeyman and Master, faster each time. Wells water farms within 6 tiles and see them through summer dry spells. Food beyond what your stores hold spoils, so build a granary. A tavern lifts spirits, lets you hold feasts at the keep and draws travellers to a happy town. At night builders mend the walls while it is safe, and miners fight back twice as hard.</li>
     <li><b>Forestry and quarry:</b> a villager working one gives steady wood or stone, like a farm. The trees grow and are felled, and the quarry pit digs deeper.</li>
     <li><b>Research:</b> build a library, then study works buildings there (the sawmill, mason, smith and the rest) before you can raise them, and buy permanent upgrades. Studies take time and show a progress bar; upgrading the library makes them faster and unlocks more.</li>
     <li><b>Morale and upkeep:</b> soldiers eat. With no food they fight at 80%. Outnumbered or rattled by a boss's roar they fight worse too, unless the king or a priest is close. A happy settlement draws in travellers, a miserable one loses villagers.</li>
@@ -1301,7 +1360,17 @@ const SEC=16,MID=8,SPAN=65536,OFF=32768,fl=Math.floor,$=id=>document.getElementB
 const BT={
  keep:{n:'Keep',s:3,hp:1800,pop:10,d:'heals your people nearby',range:6,dmg:9,cd:.9,drop:1},
  house:{n:'House',s:2,hp:220,cost:{w:40},t:12,pop:6,d:'+6 people, shelters 6 at night'},
- farm:{n:'Farm',s:2,hp:140,cost:{w:50},t:10,d:'1 villager'},
+ farm:{n:'Farm',s:2,hp:140,cost:{w:50},t:10,d:'a wheat field for 1 farmer'},
+ sty:{n:'Pig sty',s:2,hp:150,cost:{w:60,f:20},t:10,d:'pigs for food. They breed fast. 1 farmer'},
+ fold:{n:'Sheep fold',s:3,hp:170,cost:{w:80,f:30},t:12,d:'sheep for food, and wool to sell or weave into cloth. 1 farmer'},
+ pasture:{n:'Cattle pasture',s:3,hp:220,cost:{w:100,s:20,f:40},t:14,d:'cattle: the most food, but slow to grow. 1 farmer'},
+ well:{n:'Well',s:1,hp:160,cost:{w:30,s:40},t:8,d:'farms and pens within 6 tiles grow 25% faster, and never dry out'},
+ dock:{n:'Fishing dock',s:1,hp:120,cost:{w:60},t:8,d:'1 fisher. Build it at the edge of a pond'},
+ tavern:{n:'Tavern',s:2,hp:300,cost:{w:120,s:40},t:16,one:1,d:'cheers the town, hosts feasts, and a happy town draws survivors'},
+ mine:{n:'Mine',s:2,hp:320,cost:{w:120,s:60},t:16,d:'1 miner. Never runs out, and digs ore if a seam is within 4 tiles. The dead may climb out at night'},
+ bakery:{n:'Bakery',s:2,hp:240,cost:{w:90,s:50},t:14,d:'1 farmer bakes food into bread. Bread makes every worker 15% faster'},
+ smokehouse:{n:'Smokehouse',s:2,hp:220,cost:{w:90,s:20},t:12,d:'1 farmer cures pigs into salted meat. Meat makes your side hit 10% harder'},
+ weaver:{n:'Weaver',s:2,hp:220,cost:{w:90,s:20},t:12,d:'1 farmer weaves wool into cloth. Warm cloaks: your people take 8% less harm'},
  store:{n:'Storehouse',s:2,hp:300,cost:{w:60},t:12,drop:1,d:'drop-off'},
  barracks:{n:'Barracks',s:2,hp:550,cost:{w:100,s:30},t:18,d:'soldiers'},
  palisade:{n:'Palisade',s:1,hp:180,cost:{w:5},wall:1,d:'cheap wall'},
@@ -1349,10 +1418,11 @@ const ELITE={
   longbow:{n:'Longbowman',base:'archer',hp:50,dmg:17,cd:1.45,rng:9,spd:2,cost:{f:60,w:90},t:14,d:'range nine, heavy shafts, fragile'},
   crusader:{n:'Crusader',base:'sword',hp:165,dmg:17,cd:1,rng:1.25,spd:1.9,cost:{f:120,s:70},t:18,d:'mail and the cross, a holy knight trained at the chapel'},
   heavy:{n:'Heavy swordsman',base:'sword',hp:185,dmg:16,cd:1.05,rng:1.25,spd:1.7,cost:{f:110,w:30,s:50},t:16,d:'plate and tower shield, takes a fifth less'}};
-const tpl=t=>UT[t]||ELITE[t];
+const TRADE={builder:{n:'Builder',cost:{f:50,w:10},t:9,only:'build and repair',d:'builds and repairs, 30% faster'},miner:{n:'Miner',cost:{f:60,w:15},t:10,only:'mine stone and ore',d:'mines stone or ore, 30% faster'},farmer:{n:'Farmer',cost:{f:60,w:15},t:10,only:'work farms and pens',d:'works one farm or pen, 30% faster'},logger:{n:'Logger',cost:{f:60,w:15},t:10,only:'fell trees',d:'fells trees or works a forestry, 30% faster'},hunter:{n:'Hunter',cost:{f:60,w:15},t:10,only:'hunt deer',d:'hunts the deer in your woods for food'},fisher:{n:'Fisher',cost:{f:60,w:15},t:10,only:'fish from a dock',d:'fishes from a dock for food'}};
+const tpl=t=>UT[t]||ELITE[t]||TRADE[t];
 const MIL={...UT.villager,n:'Militia',dmg:7,rng:1.25};     // a villager under arms: a little tougher with a pike than with a spade
 const ut=u=>u.mil?MIL:(u.el&&ELITE[u.el])||UT[u.type];
-const utn=u=>ut(u).n;
+const utn=u=>u.trade&&TRADE[u.trade]?SKILL[skillOf(u)]+' '+TRADE[u.trade].n.toLowerCase():ut(u).n;
 const ZT={walker:{hp:45,dmg:6,cd:1.1,spd:.85},runner:{hp:30,dmg:5,cd:.8,spd:1.9},brute:{hp:230,dmg:22,cd:1.6,spd:.65},
   spitter:{hp:35,dmg:8,cd:2.4,spd:.8,rng:4.5,base:'walker'},bloater:{hp:90,dmg:4,cd:1.2,spd:.55,base:'brute',wide:1.2},
   screamer:{hp:55,dmg:4,cd:1,spd:1.15,base:'runner'},boss:{hp:1200,dmg:32,cd:1.8,spd:.6,base:'brute',size:2},
@@ -1449,7 +1519,7 @@ function newGame(){
   G.camps=['-1,-1','0,-1','1,-1','-1,0','1,0','-1,1','0,1','1,1'].sort(()=>Math.random()-.5).slice(0,2);
   explore(0,0,2);
   seedForts();seedCity();clearAlerts();
-  for(let i=0;i<4;i++)addUnit('villager',6.5+i,10.5);
+  for(let i=0;i<4;i++)tradeAs(addUnit('villager',6.5+i,10.5),['builder','logger','logger','miner'][i]);
   addUnit('sword',6.5,5.5);addUnit('sword',7.5,5.5);addUnit('archer',9.5,5.5);
   G.units.slice(0,2).forEach(u=>gatherNearest(u,1));G.units.slice(2,4).forEach(u=>gatherNearest(u,2));
   if(mode==='horde'){                                  // no first-day guide, a longer head start
@@ -1606,7 +1676,7 @@ const HPM=[1,1.3,1.7,2.2],TIER_NAME=['','Reinforced','Fortified','Royal'];
 const lv=b=>b&&b.lvl||0;
 const lvOf=type=>lv(G.blds.find(b=>b.type===type&&b.done));
 const UP_COST=[{w:40,s:40},{s:60,au:20},{mi:20,ru:20}],WALL_COST=[{w:5,s:5},{s:10,au:2},{mi:2,ru:1}];
-const GAIN={keep:'faster, wider healing and stronger arrows',house:'room for 3 more people, and one more shelters',camp:'room for 2 more people',farm:'more food',
+const GAIN={keep:'faster, wider healing and stronger arrows',house:'room for 3 more people, and one more shelters',camp:'room for 2 more people',farm:'more food',sty:'more food and room for 2 more pigs',well:'more health',dock:'more fish',tavern:'more health',mine:'faster digging',bakery:'more bread',smokehouse:'faster curing',weaver:'more cloth',fold:'more food and room for 2 more sheep',pasture:'more food and room for 2 more cattle',
   windmill:'more food from every farm',sawmill:'more wood',mason:'more stone',store:'+10% on everything dropped off here',barracks:'faster training',
   chapel:'faster training and stronger healing',tower:'more damage and range',ballista:'more damage and range',flametower:'hotter fire, longer reach',belltower:'slows harder, rings further',catapult:'heavier rocks, longer reach',smith:'cheaper gear',market:'better trades',
   library:'more research to choose from',forestry:'more wood',quarry:'more stone',oilforge:'hotter oil, faster Holy Fire',infirmary:'faster healing',stable:'faster marching',yard:'stronger veterans',beacon:'sees further, stronger rally',granary:'more food',outpost:'more arrows and room',
@@ -1632,7 +1702,7 @@ function upgrade(list,to){
   for(const b of todo){const max=Math.round(BT[b.type].hp*HPM[to]);b.hp+=max-b.max;b.max=max;b.lvl=to;}
   actsKey='';toast((todo.length>1?todo.length+' '+(BT[todo[0].type].wall?'wall pieces':BT[todo[0].type].n.toLowerCase()+'s')+' are':BT[todo[0].type].n+' is')+' now '+TIER_NAME[to].toLowerCase()+' (tier '+to+').');
 }
-const TRADES=[['Buy food',{w:60},'f'],['Buy stone',{w:60},'s'],['Buy wood',{f:60},'w'],['Sell stone',{s:60},'w']];
+const TRADES=[['Buy food',{w:60},'f'],['Buy stone',{w:60},'s'],['Buy wood',{f:60},'w'],['Sell stone',{s:60},'w'],['Sell wool',{wool:30},'ag']];
 
 /* ---------- night shelter ---------- */
 const ROOM={house:6,camp:6,keep:99};
@@ -1707,8 +1777,113 @@ function pathExact(u,x,y){
 }
 function orderMove(u,x,y){u.anchor={x,y};u.job={k:'move',x,y};u.path=pathExact(u,x,y);}
 function orderAttack(u,t){u.job={k:'attack',t:t.id,forced:true};u.think=0;u.path=[];}
-const isField=t=>t==='farm'||t==='forestry'||t==='quarry';
-const FIELD_ROLE={farm:'food',forestry:'wood',quarry:'stone'},ROLE_FIELD={food:'farm',wood:'forestry',stone:'quarry'};
+/* ---------- trades: miners, farmers and loggers, and pens of livestock ---------- */
+const PEN={sty:{a:'pig',cap:8,grow:20,food:1,n:'pigs'},fold:{a:'sheep',cap:8,grow:30,food:.8,wool:.08,n:'sheep'},pasture:{a:'cow',cap:5,grow:45,food:1.7,n:'cattle'}};
+const WORK2={mine:'miner',dock:'fisher',bakery:'farmer',smokehouse:'farmer',weaver:'farmer'};
+const TRADE_ROLES={builder:['mend','build','repair'],miner:['stone','ag','au','mi','ru'],logger:['wood'],farmer:['food'],hunter:['hunt'],fisher:['fish']},TRADE_DEF={builder:'mend',miner:'stone',logger:'wood',farmer:'food',hunter:'hunt',fisher:'fish'};
+const TRADE_TILE={1:'logger',2:'miner',3:'miner',4:'miner',5:'miner',6:'miner'},TILE_ROLE={1:'wood',2:'stone',3:'ag',4:'au',5:'mi',6:'ru'};
+function makeTrade(u,t){
+  if(!TRADE[t]){if(u.trade){delete u.trade;delete u.farmK;delete u.role;}return;}
+  if(u.trade===t)return;
+  u.trade=t;u.role=TRADE_DEF[t];if(t!=='farmer')delete u.farmK;
+  if(u.job&&u.job.k!=='shelter'&&u.job.k!=='flee'){u.job=null;u.path=[];}u.think=0;
+}
+const SKILL=['Apprentice','Journeyman','Master'];
+const skillOf=u=>(u.xp||0)>=500?2:(u.xp||0)>=150?1:0;
+/* everything that speeds a worker: their own skill, bread, a feast and a cheerful town */
+function workK(u){let k=1+.1*skillOf(u);if((G.bread||0)>0)k*=1.15;if(G.feastT&&G.time<G.feastT)k*=1.2;if((G.morale==null?60:G.morale)>=75)k*=1.1;return k;}
+const tradeK=(u,t)=>u.trade===t?1.3*workK(u):1;
+const tradeAs=(u,t)=>(makeTrade(u,t),u);
+/* the trade that fits what someone is doing now (old saves, rescued survivors) */
+function inferTrade(u){
+  const r=u.role,j=u.job||u.resume;
+  if(r==='wood')return 'logger';if(r==='food')return 'farmer';if(r==='build'||r==='repair')return 'builder';if(r&&ROLE_TILE[r])return 'miner';
+  if(j){if(j.k==='gather'&&G.terr[j.tile])return G.terr[j.tile]===1?'logger':'miner';
+    if(j.k==='deliver')return u.res===1?'logger':'miner';
+    if(j.k==='farm'){const b=ids.get(j.b);if(b)return fieldTrade(b.type)||'farmer';}
+    if(j.k==='build')return 'builder';}
+  if(!G.units.some(o=>o.trade==='builder'))return 'builder';
+  return u.last===1||!u.last?'logger':'miner';
+}
+const fieldTrade=type=>type==='forestry'?'logger':type==='quarry'?'miner':WORK2[type]||(type==='farm'||PEN[type]?'farmer':null);
+function fieldOk(u,b){
+  if(u.role==='food')return u.farmK?u.farmK===b.type:(b.type==='farm'||!!PEN[b.type]||WORK2[b.type]==='farmer');
+  if(u.role==='stone')return b.type==='quarry'||b.type==='mine';
+  if(ROLE_TILE[u.role]&&u.role!=='wood'){const o=b.type==='mine'&&mineOre(b);return !!o&&o.k===u.role;}
+  return b.type===ROLE_FIELD[u.role];
+}
+let tradeNagT=0;
+function tradeNag(u,t){
+  if(performance.now()-tradeNagT<1500)return;tradeNagT=performance.now();
+  toast(TRADE[u.trade].n+'s only '+TRADE[u.trade].only+'.'+(t?' Train a '+TRADE[t].n.toLowerCase()+' at the keep for that.':''));
+}
+/* a hand-given order for a tradesman: true means they won't do it */
+function tradeRefuse(u,b,z,x,y){
+  if(!u.trade||z)return false;
+  if(b&&!neutral(b)){
+    if(!b.done||b.hp<b.max)return false;      // anyone builds and mends
+    if(!isField(b.type))return false;
+    const ft=fieldTrade(b.type);if(ft!==u.trade){tradeNag(u,ft);return true;}
+    if(u.trade==='farmer'){u.role='food';if(u.farmK&&u.farmK!==b.type)u.farmK=b.type;}
+    else if(b.type==='mine'){const o=mineOre(b);u.role=o?o.k:'stone';}
+    else u.role=FIELD_ROLE[b.type]||(b.type==='forestry'?'wood':'stone');
+    return false;}
+  const t=G.terr[I(x,y)];
+  if(t&&TRADE_TILE[t]){if(TRADE_TILE[t]!==u.trade){tradeNag(u,TRADE_TILE[t]);return true;}u.role=TILE_ROLE[t];}
+  else if(t&&u.trade){tradeNag(u,null);return true;}
+  return false;
+}
+const penCap=b=>PEN[b.type].cap+2*Math.max(0,lv(b)-1);
+function herd(b){if(b.herd==null){b.herd=2;b.hpSeen=b.hp;b.tend=0;}return b.herd;}
+function penWork(u,b,dt){
+  const p=PEN[b.type];herd(b);
+  const full=b.herd/penCap(b),hand=tradeK(u,'farmer')*(u.sick>G.time?.5:1);
+  G.f+=dt*p.food*full*rules().food*(tech('tilth')?1.25:1)*(has('windmill')?1.5+.25*lvOf('windmill'):1)*(1+.25*lv(b))*gearW('villager')*farmYield()*hand*waterK(b);
+  if(p.wool)G.wool=(G.wool||0)+dt*p.wool*full*hand;
+  if(season()===3)return;                      // nothing is born in winter
+  b.tend=(b.tend||0)+dt*hand*(1+.2*lv(b));
+  const need=b.herd<2?60:p.grow;
+  if(b.tend>=need){b.tend=0;if(b.herd<penCap(b)){b.herd++;b.born=G.time;}}
+}
+/* water: a pond within reach, or a well within 6 tiles */
+function nearWater(b,r){
+  if(b.wetT!=null&&G.time-b.wetT<20&&b.wetR===r)return !!b.wet;
+  const s=BT[b.type].s;let wet=false;
+  if(window.TERRA&&TERRA.pondOf){const lx=fl(b.x/SEC),ly=fl(b.y/SEC);
+    for(let p=ly-1;p<=ly+1&&!wet;p++)for(let o=lx-1;o<=lx+1&&!wet;o++){const t=TERRA.pondOf(o,p);if(!t)continue;
+      for(const i of t){const x=X(i),y=Y(i);if(x>=b.x-r&&x<b.x+s+r&&y>=b.y-r&&y<b.y+s+r){wet=true;break;}}}}
+  b.wet=wet?1:0;b.wetT=G.time;b.wetR=r;return wet;
+}
+const watered=b=>G.blds.some(w=>w.type==='well'&&w.done&&dist(w.x+.5,w.y+.5,b.x+BT[b.type].s/2,b.y+BT[b.type].s/2)<=6.5)||nearWater(b,3);
+const waterK=b=>watered(b)?1.25:G.dryT&&G.time<G.dryT?.5:1;
+/* a mine digs the ore of the nearest seam within 4 tiles, or stone */
+function mineOre(b){
+  if(b.oreT!=null&&G.time-b.oreT<30)return b.ore?ORES.find(o=>o.k===b.ore):null;
+  let best=null,bd=99;
+  for(let y=b.y-4;y<b.y+6;y++)for(let x=b.x-4;x<b.x+6;x++){const t=G.terr[I(x,y)];if(t>=3&&t<=6){const d=dist(x,y,b.x+1,b.y+1);if(d<bd){bd=d;best=ORES[t-3];}}}
+  b.ore=best?best.k:'';b.oreT=G.time;return best;
+}
+function work2(u,b,dt){
+  const k=dt*tradeK(u,WORK2[b.type])*(u.sick>G.time?.5:1)*(1+.25*lv(b));
+  for(const g of ['bread','meat','wool','cloth'])if(G[g]==null)G[g]=0;
+  if(b.type==='mine'){const ore=mineOre(b);b.dug=(b.dug||0)+k;
+    if(ore)G[ore.k]=(G[ore.k]||0)+k*.2*ore.rate;else G.s+=k*.75*(has('mason')?1.5+.25*lvOf('mason'):1);return;}
+  if(b.type==='dock'){if(nearWater(b,1))G.f+=k*.9*rules().food*(season()===3?.6:1);return;}
+  if(b.type==='bakery'){if(G.f>=3){const use=Math.min(G.f-2,k*1.2);G.f-=use;G.bread+=use/3;}return;}
+  if(b.type==='smokehouse'){b.cure=(b.cure||0)+k;
+    if(b.cure>=25){const sty=G.blds.filter(o=>o.type==='sty'&&o.done&&(o.herd||0)>2).sort((a,c)=>c.herd-a.herd)[0];
+      if(sty){b.cure=0;sty.herd--;G.meat+=12;}else b.cure=25;}return;}
+  if(b.type==='weaver'){if(G.wool>=.3){const use=Math.min(G.wool,k*.3);G.wool-=use;G.cloth+=use*.7;}return;}
+}
+/* hunting: deer roam the woods of your lands */
+function huntWork(u){
+  const list=G.deer||[];let best=null,bd=40;
+  for(const d of list){const dd=dist(u.x,u.y,d.x,d.y)+(G.units.some(o=>o!==u&&o.hunt===d.id)?6:0);if(dd<bd){bd=dd;best=d;}}
+  if(!best){u.hunt=null;return false;}
+  u.hunt=best.id;u.huntT=G.time;orderMove(u,best.x+(u.x<best.x?-1.2:1.2),best.y);return true;
+}
+const isField=t=>t==='farm'||t==='forestry'||t==='quarry'||!!PEN[t]||!!WORK2[t];
+const FIELD_ROLE={farm:'food',forestry:'wood',quarry:'stone',sty:'food',fold:'food',pasture:'food',mine:'stone',dock:'fish',bakery:'food',smokehouse:'food',weaver:'food'},ROLE_FIELD={food:'farm',wood:'forestry',stone:'quarry',fish:'dock',ag:'mine',au:'mine',mi:'mine',ru:'mine'};
 function orderWork(u,b){u.job={k:!b.done?'build':isField(b.type)&&b.hp>=b.max?'farm':'build',b:b.id};
   u.path=findPath(u,b.x,b.y,BT[b.type].s,1);}
 
@@ -1721,13 +1896,17 @@ const ROLE_NONE={wood:'No trees in your lands.',stone:'No stone in your lands.',
   build:'Nothing to build yet. They will wait for your next building.',repair:'Nothing is damaged. They will wait until something is.'};
 /* find the next piece of work that suits this villager's job; false means there is none for now */
 function roleWork(u){
+  if(u.role==='hunt')return huntWork(u);
+  if(u.role==='mend'){u.role='build';let ok=roleWork(u);if(!ok){u.role='repair';ok=roleWork(u);}u.role='mend';return ok;}
+  /* WORK2 first: an empty mine, dock or workshop of this trade comes before loose rocks */
+  if(ROLE_FIELD[u.role]){const w=G.blds.find(b=>b.done&&!neutral(b)&&WORK2[b.type]&&WORK2[b.type]!=='farmer'&&fieldOk(u,b)&&!G.units.some(o=>o!==u&&o.job&&o.job.b===b.id));if(w){u.job={k:'farm',b:w.id};u.path=findPath(u,w.x,w.y,BT[w.type].s,1);return true;}}
   const tile=ROLE_TILE[u.role];
   if(tile){const i=nearestTile(u,tile);if(i!=null){orderGather(u,i);return true;}if(!ROLE_FIELD[u.role])return false;}
   const others=b=>G.units.filter(o=>o!==u&&o.job&&o.job.b===b.id).length;
   let best=null,bd=1e9;
   for(const b of G.blds){
     if(neutral(b))continue;
-    if(ROLE_FIELD[u.role]&&!(b.type===ROLE_FIELD[u.role]&&b.done&&!others(b)))continue;
+    if(ROLE_FIELD[u.role]&&!(fieldOk(u,b)&&b.done&&!others(b)))continue;
     if(u.role==='build'&&b.done)continue;
     if(u.role==='repair'&&!(b.done&&b.hp<b.max))continue;
     const d=edgeDist(u,b)+(u.role==='repair'?others(b)*4:0);if(d<bd){bd=d;best=b;}
@@ -2174,7 +2353,7 @@ function flee(u,dt){
 function villager(u,dt){
   let j=u.job;
   const z=nearest(G.zom,u.x,u.y,1.4);
-  if(z&&u.cd<=0){u.cd=1;u.tx=z.x;hurt(z,UT.villager.dmg*gearW('villager'));}
+  if(z&&u.cd<=0){u.cd=1;u.tx=z.x;hurt(z,UT.villager.dmg*gearW('villager')*(u.trade==='miner'?2:1));}
   if(flee(u,dt))return;
   j=u.job;
   if(walk(u,dt))return;
@@ -2193,7 +2372,7 @@ function villager(u,dt){
     const i=j.tile,x=X(i),y=Y(i);
     if(!G.terr[i]){gatherNearest(u,u.res);return;}
     if(dist(u.x,u.y,x+.5,y+.5)>1.6){u.path=findPath(u,x,y,1,.8);if(!u.path.length)gatherNearest(u,u.res);return;}
-    const ore=ORES[G.terr[i]-3],got=Math.min(dt*1.6*(ore?ore.rate:1)*gearW('villager'),G.amt[i]);const works=u.res===1?'sawmill':'mason';u.carry+=got*(!ore&&has(works)?1.5+.25*lvOf(works):1);G.amt[i]-=got;
+    const ore=ORES[G.terr[i]-3],got=Math.min(dt*1.6*(ore?ore.rate:1)*gearW('villager')*tradeK(u,G.terr[i]===1?'logger':'miner'),G.amt[i]);const works=u.res===1?'sawmill':'mason';u.carry+=got*(!ore&&has(works)?1.5+.25*lvOf(works):1);G.amt[i]-=got;
     if(G.amt[i]<=0){if(G.terr[i]===1)(G.stumps||(G.stumps={}))[i]=1;G.terr[i]=0;flowDirty=true;farStale(i);}
     if(u.carry>=10){const drops=G.blds.filter(b=>b.done&&BT[b.type].drop).sort((a,b)=>edgeDist(u,a)-edgeDist(u,b));
       if(drops[0]){const d=drops[0];u.job={k:'deliver',b:d.id,tile:i};u.path=findPath(u,d.x,d.y,BT[d.type].s,1);}}
@@ -2209,13 +2388,15 @@ function villager(u,dt){
     const b=ids.get(j.b);
     if(!b){u.job=null;return;}
     if(edgeDist(u,b)>1.6){u.path=findPath(u,b.x,b.y,BT[b.type].s,1);if(!u.path.length)u.job=null;return;}
+    if(j.k==='farm'&&PEN[b.type]){penWork(u,b,dt);return;}
+    if(j.k==='farm'&&WORK2[b.type]){work2(u,b,dt);return;}
     if(j.k==='farm'&&b.type!=='farm'){
-      const wood=b.type==='forestry',mk=wood?'sawmill':'mason',amt=dt*(wood?.7:.6)*(1+.25*lv(b))*(tech('tilth')?1.25:1)*gearW('villager')*(u.sick>G.time?.5:1)*(has(mk)?1.5+.25*lvOf(mk):1);
+      const wood=b.type==='forestry',mk=wood?'sawmill':'mason',amt=dt*(wood?.7:.6)*(1+.25*lv(b))*(tech('tilth')?1.25:1)*gearW('villager')*tradeK(u,wood?'logger':'miner')*(u.sick>G.time?.5:1)*(has(mk)?1.5+.25*lvOf(mk):1);
       if(wood){G.w+=amt;b.g=((b.g||0)+amt/10)%1;}else{G.s+=amt;b.dug=(b.dug||0)+amt;}
       return;}
-    if(j.k==='farm'){G.f+=dt*rules().food*(tech('tilth')?1.25:1)*(has('windmill')?1.5+.25*lvOf('windmill'):1)*(1+.25*lv(b))*gearW('villager')*farmYield()*(u.sick>G.time?.5:1);return;}
+    if(j.k==='farm'){G.f+=dt*rules().food*(tech('tilth')?1.25:1)*(has('windmill')?1.5+.25*lvOf('windmill'):1)*(1+.25*lv(b))*gearW('villager')*farmYield()*(u.sick>G.time?.5:1)*tradeK(u,'farmer')*waterK(b)*(season()===3?.5:1);return;}
     const t=BT[b.type];
-    b.hp=Math.min(b.max,b.hp+b.max/(t.t||20)*dt*gearW('villager')*(tech('hands')?1.3:1));
+    b.hp=Math.min(b.max,b.hp+b.max/(t.t||20)*dt*gearW('villager')*(tech('hands')?1.3:1)*(!u.trade||u.trade==='builder'?1.3*workK(u):1));
     if(b.hp>=b.max){const fresh=!b.done;b.done=true;flowDirty=true;
       if(isField(b.type)&&(!u.role||u.role===FIELD_ROLE[b.type])&&(!fresh||!G.units.some(o=>o!==u&&o.job&&o.job.k==='farm'&&o.job.b===b.id)))u.job={k:'farm',b:b.id};
       else{u.job=null;u.think=0;
@@ -2532,8 +2713,8 @@ function step(dt){
   for(const q of G.queue){if(G.queue.find(o=>o.b===q.b)!==q)continue;q.left-=dt*trainSpeed(ids.get(q.b));
     if(q.left<=0){const b=ids.get(q.b),s=BT[b.type].s;let spot=null;
       for(let r=1;r<5&&!spot;r++)for(let y=b.y+s-1+r;y>=b.y-r&&!spot;y--)for(let x=b.x-r;x<b.x+s+r;x++)if(walkable(x,y)){spot=[x,y];break;}
-      if(spot){const bq=ELITE[q.type]?ELITE[q.type].base:q.type,u=addUnit(bq,spot[0]+.5,spot[1]+.5,ELITE[q.type]?q.type:undefined);if(has('yard')&&(bq==='sword'||bq==='archer'||bq==='knight'))u.kills=[3,5,8,10][lvOf('yard')];if(b.rally)sendToRally(u,b);else if(q.type==='villager')gatherNearest(u,G.w<=G.s?1:2);
-        if(q.type==='villager'&&G.isNight)seekShelter(u);sfx('ready',u.x,u.y);q.done=true;}}}
+      if(spot){const bq=ELITE[q.type]?ELITE[q.type].base:TRADE[q.type]?'villager':q.type,u=addUnit(bq,spot[0]+.5,spot[1]+.5,ELITE[q.type]?q.type:undefined);if(TRADE[q.type])makeTrade(u,q.type);if(has('yard')&&(bq==='sword'||bq==='archer'||bq==='knight'))u.kills=[3,5,8,10][lvOf('yard')];if(b.rally)sendToRally(u,b);else if(TRADE[q.type]){if(!roleWork(u))u.think=0;}else if(q.type==='villager')gatherNearest(u,G.w<=G.s?1:2);
+        if(bq==='villager'&&G.isNight)seekShelter(u);sfx('ready',u.x,u.y);q.done=true;}}}
   G.queue=G.queue.filter(q=>!q.done);
   for(const s of G.shots){s.a+=dt*shotPace(s);if(s.a>=1)landed(s);}G.shots=G.shots.filter(s=>s.a<1);
   stepTurn(dt);
@@ -2587,7 +2768,7 @@ function end(won){
 }
 
 /* ---------- player actions ---------- */
-const GOODS={w:'wood',s:'stone',f:'food',ag:'silver',au:'gold',mi:'mithril',ru:'rune'};
+const GOODS={w:'wood',s:'stone',f:'food',ag:'silver',au:'gold',mi:'mithril',ru:'rune',bread:'bread',meat:'salted meat',wool:'wool',cloth:'cloth'};
 const afford=c=>Object.keys(c).every(k=>G[k]>=c[k]);
 const pay=c=>{for(const k in c)G[k]-=c[k];};
 const costText=c=>Object.keys(c).map(k=>c[k]+' '+GOODS[k]).join(', ');
@@ -2651,7 +2832,7 @@ function tryPlace(type,x,y,quiet){
       const o=[[1,0],[-1,0],[0,1],[0,-1]].find(([a,c])=>walkable(x+a,y+c));if(o){u.x=x+o[0]+.5;u.y=y+o[1]+.5;u.path=[];}}
   }else{
     let crew=G.units.filter(u=>u.type==='villager'&&sel.includes(u.id));
-    if(!crew.length){const rank=u=>u.role==='build'?0:!u.job?1:u.role?3:2;
+    if(!crew.length){const rank=u=>u.trade==='builder'?0:u.role==='build'?0:!u.job?1:u.role?3:2;
       const v=G.units.filter(u=>u.type==='villager').sort((a,c)=>rank(a)-rank(c)||edgeDist(a,b)-edgeDist(c,b));crew=v.slice(0,1);}
     if(crew.length)crew.forEach(u=>orderWork(u,b));else toast('Train a villager to build this');
   }
@@ -3035,7 +3216,7 @@ const TECH={
 const tech=k=>!!(G&&G.tech&&G.tech[k]);
 /* works buildings are studied in the library before they can be raised: [seconds, cost, library tier needed] */
 const STUDY={sawmill:[25,{w:40},0],mason:[25,{w:40},0],forestry:[40,{w:60,s:30},0],quarry:[40,{w:60,s:30},0],
-  longbow:[45,{w:90,s:40},1],crusader:[55,{w:60,s:90},1],heavy:[45,{w:60,s:80},1],windmill:[50,{w:80,s:40},1],smith:[55,{w:60,s:60},1],market:[60,{w:80,s:60},1],stable:[70,{w:100,s:60},2],yard:[80,{w:100,s:100},2]};
+  longbow:[45,{w:90,s:40},1],crusader:[55,{w:60,s:90},1],heavy:[45,{w:60,s:80},1],windmill:[50,{w:80,s:40},1],smith:[55,{w:60,s:60},1],market:[60,{w:80,s:60},1],stable:[70,{w:100,s:60},2],yard:[80,{w:100,s:100},2],bakery:[40,{w:60,s:30},0],smokehouse:[40,{w:60,s:30},0],weaver:[45,{w:60,s:40},0],mine:[60,{w:100,s:60},1]};
 const sName=id=>BT[id]?BT[id].n:ELITE[id].n;
 const sDesc=id=>BT[id]?'Lets you build the '+BT[id].n.toLowerCase()+': '+BT[id].d+'.':'Lets you train the '+ELITE[id].n.toLowerCase()+' at a '+(id==='crusader'?'chapel':'barracks')+': '+ELITE[id].d+'.';
 const libOf=()=>G.blds.find(b=>b.type==='library'&&b.done);
@@ -3226,10 +3407,11 @@ function command(wx,wy){
   const troop=us.filter(u=>u.type!=='villager'),spots=troop.length>1?formUp(troop,wx,wy):null,pace=spots&&paceOf(troop);
   us.forEach((u,k)=>{
     const vil=u.type==='villager';
+    if(vil&&u.trade&&tradeRefuse(u,b,z,x,y))return;
     if(!vil){delete u.order;delete u.post;delete u.anchor;u.foe=0;u.retreat=false;u.retreatOff=true;u.kite=0;}
     if(vil&&u.role){const site=b&&!neutral(b);
       const fits=!z&&(site?(u.role==='build'&&!b.done)||(u.role==='repair'&&b.done&&b.hp<b.max)||(isField(b.type)&&u.role===FIELD_ROLE[b.type]):!!ROLE_TILE[u.role]&&ROLE_TILE[u.role]===G.terr[I(x,y)]);
-      if(!fits)delete u.role;}
+      if(!fits&&!u.trade)delete u.role;}
     if(z&&u.type!=='priest')orderAttack(u,z);
     else if(b&&(b.type==='nest'||b.cw))vil||u.type==='priest'?orderMove(u,wx,wy):orderAttack(u,b);
     else if(vil&&b&&!neutral(b)&&(!b.done||b.hp<b.max||isField(b.type)))orderWork(u,b);
@@ -3704,7 +3886,7 @@ function kitRow(){
     b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
     b.querySelectorAll('i').forEach((d,n)=>{const tier=n?g.a:g.w;d.style.background=tier?ORES[tier-1].c[1]:'transparent';});}
 }
-const TABS={Muster:[],Village:['house','farm','store','barracks','chapel','infirmary','granary','outpost','road','unroad'],Works:['sawmill','mason','library','forestry','quarry','windmill','smith','market','stable','yard'],Defence:['palisade','wall','gate','tower','flametower','belltower','ballista','catapult','trap','oilforge','beacon']};
+const TABS={Muster:[],Village:['house','farm','sty','fold','pasture','well','dock','tavern','store','barracks','chapel','infirmary','granary','outpost','road','unroad'],Works:['sawmill','mason','library','forestry','quarry','mine','bakery','smokehouse','weaver','windmill','smith','market','stable','yard'],Defence:['palisade','wall','gate','tower','flametower','belltower','ballista','catapult','trap','oilforge','beacon']};
 for(const name in TABS){const b=document.createElement('button');b.textContent=name;b.className=name===tab?'on':'';
   b.onclick=()=>{if($('app').classList.contains('phone')){if(sheetOpen&&tab===name&&!sel.length){sheetOpen=false;}else sheetOpen=true;sel=[];aim=null;actsKey='';}tab=name;place=null;ghost=null;uiT=0;for(const o of $('tabs').children)o.classList.toggle('on',o===b);};$('tabs').append(b);}
 $('acts').addEventListener('wheel',e=>{$('acts').scrollLeft+=e.deltaY;},{passive:true});
@@ -3722,9 +3904,9 @@ function panel(){
   const builds=()=>TABS[tab].map(k=>({k,n:BT[k].n,sub:studied(k)?(costText(BT[k].cost)||'free'):studyQ().includes(k)?'studying':'needs research',extra:BT[k].dig?'free':undefined,tip:BT[k].d,cost:studied(k)?BT[k].cost:undefined,
     on:place===k,locked:(BT[k].one&&G.blds.some(b=>b.type===k))||!studied(k),progress:!studied(k)&&studyQ()[0]===k?(G.rp||0)/STUDY[k][0]:undefined,go:()=>{if(!studied(k)){toast(studyQ().includes(k)?'The library is still studying the '+BT[k].n.toLowerCase()+'.':libOf()?'Study the '+BT[k].n.toLowerCase()+' in the library first: select the library.':'Build a library, then study the '+BT[k].n.toLowerCase()+' there.');return;}place=place===k?null:k;ghost=null;actsKey='';uiT=0;if(place)toast(BT[k].n+': '+BT[k].d+(BT[k].wall||BT[k].road||BT[k].trap?'. Drag to draw a line, Cancel when done.':''));}}));
   if(one&&BT[one.type]&&!place){
-    const t=BT[one.type];title=t.n;detail=Math.ceil(one.hp)+'/'+one.max+' health'+(one.done?'':' · under construction');
+    const t=BT[one.type];title=t.n;detail=Math.ceil(one.hp)+'/'+one.max+' health'+(one.done?'':' · under construction');if(PEN[one.type]&&one.done){herd(one);detail+=' · '+one.herd+'/'+penCap(one)+' '+PEN[one.type].n+(G.units.some(o=>o.job&&o.job.k==='farm'&&o.job.b===one.id)?'':' · needs a farmer');}
     list=[];if(one.type==='keep')detail+=' · mood '+moodText();
-    const makes=one.type==='keep'?['villager']:one.type==='barracks'&&one.done?['sword','archer','knight'].concat(['longbow','heavy'].filter(studied)):(one.type==='chapel'||one.type==='infirmary')&&one.done?['priest'].concat(one.type==='chapel'&&studied('crusader')?['crusader']:[]):[];
+    const makes=one.type==='keep'?['builder','logger','miner','farmer','hunter','fisher']:one.type==='barracks'&&one.done?['sword','archer','knight'].concat(['longbow','heavy'].filter(studied)):(one.type==='chapel'||one.type==='infirmary')&&one.done?['priest'].concat(one.type==='chapel'&&studied('crusader')?['crusader']:[]):[];
     if(one.type==='library'&&one.done){
       const q=studyQ(),head=q[0];detail+=head?' · studying the '+sName(head).toLowerCase()+': '+Math.floor((G.rp||0)/STUDY[head][0]*100)+'%':' · study works buildings and permanent upgrades';
       const row=(o)=>list.push(Object.assign({row:true},o));
@@ -4235,6 +4417,7 @@ const HEAD={
   villager(v,walk,s){head(2,-176,{...v,covered:v.hat==='hood'||v.hat==='scarf'});
     if(v.hat==='straw'){E(2,-191,32,8.4,vol(-30,34,'#c8a452'),1.6,-.06);poly([-15,-193,-11,-209,4,-215,17,-207,19,-193],vol(-15,19,'#d8b660'));L(-14,-196,19,-197,v.band||'#7c4c24',4.6)}
     else if(v.hat==='cap'){poly([-17,-188,-15,-204,2,-211,18,-203,24,-188,8,-194],vol(-17,24,v.capc||'#7c3c28'));E(14,-191,14,4,vol(0,28,mix(v.capc||'#7c3c28',-.2)),1.4,.1)}
+    else if(v.hat==='mine'){poly([-19,-186,-17,-204,0,-214,16,-209,23,-189],vol(-19,23,'#4a3a2a'));L(-21,-187,25,-189,'#2a2018',5);E(-2,-205,6,3,'#6a5a44');poly([13,-205,20,-205,20,-196,13,-196],'#b8a060');E(16.5,-211,2.8,5.4,'#ffcf4a');E(16.5,-212,1.3,2.8,'#fff6c0')}
     else if(v.hat==='scarf'){poly([-19,-166,-19,-194,-6,-205,12,-204,21,-191,19,-184,6,-192,-9,-190,-11,-166,-18,-150],vol(-19,21,v.capc||'#d8d0c0'))}
     else if(v.hat==='hood'){poly([-20,-166,-22,-192,-6,-206,14,-203,23,-188,19,-180,8,-191,-8,-189,-11,-166,-6,-152,-24,-154],vol(-24,23,v.capc||'#6a5a3c'))}},
   sword(v,walk,s){head(2,-176,{...v,covered:v.helm!=='none'});if(v.coif)coif(2,-176);if(v.helm!=='none')helm(2,-176,v.helm,metalOf('#b4bcc6'),v)},
@@ -5120,6 +5303,61 @@ function drawBuilding(type,f,lit,mask,lvl){
     for(const [i,w] of[[0,80],[1,96],[2,112]])stones(150-w/2,-16+i*5,w,6,tone,6,20);torch(108,-78,f);torch(192,-78,!f);
     if(lvl>=1)for(let i=0;i<110;i++){E(70+rr(-4,28)+Math.sin(i/9)*7,-18-rr(0,100),rr(2,4.5),rr(1.6,3.4),hsl(rr(80,115),34,rr(18,36)))}}
   else if(type==='house'){hall(30,140,66,{chimney:1,rh:70,wall:lvl>=2?'stone':0});door(86,-58,30,44);win(46,-62,20,20,lit);win(134,-62,20,20,lit);flowers(44,-36,24);flowers(132,-36,24);barrel(182,-10,.8);if(lvl>=3)flag(100,-150,36,'#6a3a30',f)}
+  else if(PEN[type]){const w=W,mud=type==='sty';
+    ground_(2,-w+4,w-4,w-6,mud?'#6a4c2c':'#5a7a30');
+    if(mud)for(let i=0;i<10;i++)E(rr(24,w-24),rr(-w+50,-24),rr(10,22),rr(4,9),i%2?'#4a3220':'#5c3e22');
+    else for(let i=0;i<w*.7;i++){const x=rr(12,w-12),y=rr(-w+34,-8);L(x,y,x+rr(-3,3),y-rr(6,12),hsl(rr(76,102),46,rr(28,46)),2.2);}
+    // a shelter at the back
+    const sw=w*.36;
+    planks(12,-w+20,sw,38,'#7a5430');
+    poly([4,-w+24,sw+20,-w+24,sw+14,-w+6,10,-w+6],vol(4,sw+20,mud?'#8a6a3a':'#b8944a'));
+    for(let x=10;x<sw+14;x+=7)L(x,-w+8,x-2,-w+24,mud?'#5a4022':'#8a6a30',1.4);
+    rect_(12+sw*.38,-w+34,sw*.24,24,'#1c120a');
+    // a trough and some feed
+    rect_(w*.56,-40,w*.32,14,'#5a3a1c');rect_(w*.56+3,-40,w*.32-6,4,mud?'#7a6a3a':'#4a7ab0');L(w*.56,-26,w*.56+w*.32,-26,'#2a1a0c',2);
+    if(!mud){E(w*.82,-w*.58,17,12,vol(w*.82-17,w*.82+17,'#d8b860'),1.4);for(let i=-2;i<3;i++)L(w*.82+i*6,-w*.58-10,w*.82+i*6+2,-w*.58+10,'#a88a3a',1.2);}
+    if(type==='pasture'){barrel(w*.14,-30,.8);}
+    // the fence all round
+    const n=Math.round((w-16)/30);
+    for(let i=0;i<=n;i++){const x=8+i*(w-16)/n;beam(x,-4,x,-30,6);beam(x,-w+10,x,-w+32,5);}
+    for(let i=1;i<n;i++){const y=-w+10+i*(w-14)/n;beam(8,y+4,8,y-20,5);beam(w-8,y+4,w-8,y-20,5);}
+    beam(8,-12,w-8,-12,4);beam(8,-22,w-8,-22,4);beam(8,-w+16,w-8,-w+16,3.5);beam(8,-w+26,w-8,-w+26,3.5);
+    beam(8,-w+20,8,-14,3.5);beam(w-8,-w+20,w-8,-14,3.5);}
+  else if(type==='well'){ground_(10,-62,80,52,'#6e5a3c');
+    stones(20,-52,60,32,tone,8,14);E(50,-52,26,7,'#141c26');E(50,-53,20,4,'#2a4a66');
+    beam(24,-46,24,-118,6);beam(76,-46,76,-118,6);beam(18,-112,82,-112,5);
+    poly([10,-112,50,-140,90,-112,84,-106,50,-130,16,-106],vol(10,90,'#8a5a2a'));
+    L(50,-112,50,-74,'#3a2a1a',1.6);rect_(43,-78,14,12,'#6a4422');L(43,-78,57,-78,'#2a1a0c',2);}
+  else if(type==='dock'){ground_(0,-96,100,92,'#3a6a8a');
+    for(let i=0;i<6;i++)E(rr(12,88),rr(-80,-14),rr(8,16),rr(1.4,2.4),'#a8d0e888');
+    for(const x of [16,50,84])beam(x,-10,x,-58,7);
+    planks(8,-66,84,36,'#8a6a40');
+    beam(70,-66,70,-122,5);beam(54,-118,92,-118,4);for(let i=0;i<4;i++){const x=58+i*9;L(x,-118,x,-104,'#3a2a1a',1.2);E(x,-98,3.4,7,vol(x-3,x+3,'#b8c4cc'));}
+    barrel(24,-40,.7);L(30,-70,46,-124,'#6a4a2a',2.4);L(46,-124,60,-90,'#ddd8',1);}
+  else if(type==='tavern'){hall(12,176,78,{chimney:1,rh:70,wall:lvl>=2?'stone':0});door(84,-62,32,48);
+    win(32,-70,22,22,lit);win(146,-70,22,22,lit);win(52,-120,16,16,lit);win(132,-120,16,16,lit);
+    beam(178,-14,178,-128,5);beam(178,-120,196,-120,4);poly([182,-118,198,-118,198,-94,182,-94],vol(182,198,'#7a4a24'));E(190,-106,5,6,'#e8b83a',1.2);
+    barrel(18,-10,.8);barrel(36,-8,.8);barrel(27,-30,.75);}
+  else if(type==='mine'){ground_(0,-190,200,186,'#6e6458');
+    for(let i=0;i<9;i++){const x=rr(14,186),y=rr(-170,-40),r=rr(14,30);poly([x-r,y,x-r*.6,y-r*.8,x+r*.4,y-r,x+r,y-r*.2,x+r*.7,y+r*.3,x-r*.5,y+r*.3],vol(x-r,x+r,hsl(rr(20,40),8,rr(36,52))));}
+    poly([40,-20,52,-130,100,-160,150,-130,162,-20],vol(40,162,'#5e5650'));
+    poly([72,-20,74,-96,128,-96,130,-20],'#0c0a0a');
+    beam(70,-18,70,-102,9);beam(132,-18,132,-102,9);beam(62,-100,140,-100,9);beam(80,-100,90,-118,5);
+    L(78,-6,122,-6,'#3a3030',3);L(78,-14,122,-14,'#3a3030',3);for(let i=0;i<5;i++)L(80+i*10,-18,80+i*10,-2,'#5a3a22',3);
+    rect_(150,-40,36,22,'#5a3a22');E(156,-16,6,6,'#2a2420',1.4);E(180,-16,6,6,'#2a2420',1.4);for(let i=0;i<5;i++)E(156+i*6,-42,4,3,hsl(rr(20,40),8,rr(40,60)));
+    torch(64,-80,f);}
+  else if(type==='bakery'){hall(18,150,64,{wall:'stone',chimney:1,rh:60,roof:'tiles',rc:'#7a4a30'});door(62,-56,28,42);win(116,-60,20,18,lit);
+    stones(170,-62,26,48,tone,6,10);E(183,-30,8,7,lit||f?'#ffb040':'#ff7a2a');
+    for(let i=0;i<3;i++)E(36+i*12,-12,7,4.4,vol(29+i*12,43+i*12,'#c88a3a'),1.2);sack(150,-10);}
+  else if(type==='smokehouse'){hall(36,128,84,{wall:'wood',rh:52,roof:'thatch'});door(84,-60,30,46);
+    smoke(70,-170,f);smoke(110,-176,!f);
+    beam(14,-14,14,-96,5);beam(186,-14,186,-96,5);beam(10,-92,190,-92,4);
+    for(const x of [22,30,170,178])poly([x,-90,x+5,-90,x+7,-70,x+2,-62,x-2,-70],vol(x-2,x+7,'#9a3a24'));
+    barrel(170,-10,.8);log(30,-4,26);}
+  else if(type==='weaver'){hall(16,124,62,{rh:60});door(58,-54,26,40);win(104,-60,20,18,lit);
+    beam(152,-12,152,-92,5);beam(190,-12,190,-92,5);beam(148,-88,194,-88,4);beam(148,-22,194,-22,4);
+    for(let i=0;i<7;i++)L(156+i*5,-86,156+i*5,-24,i%2?'#e8dcc0':'#c84a3a',1.4);
+    for(let i=0;i<3;i++)E(30+i*16,-10,9,7,vol(21+i*16,39+i*16,'#efe8dc'),1.2);}
   else if(type==='farm'){ground_(2,-190,196,188,'#6a4c2c');
     for(let j=0;j<5;j++){const y=-150+j*32;L(16,y+8,184,y+8,'#46301a',11);L(16,y+4,184,y+4,'#8a6840',3);
       for(let i=22;i<180;i+=10){const sw=(f?2:-1)+rr(-2,2),green=lvl<1;L(i,y+4,i+sw,y-16,green?'#7a9c34':'#b89430',2.6);E(i+sw,y-19,3,7,hsl(green?80:44,62,rr(46,66)));}}
@@ -5347,6 +5585,32 @@ CAST.h_doctor=[{hero:'doctor',skin:SK[1],hair:HC[0],hat:'hood',robe:'#26221f',st
 Object.assign(EL_BASE,{h_aldric:'priest',h_marta:'sword',h_wynn:'archer',h_gorm:'sword',h_doctor:'priest'});
 function torchStick(x,y){seg(x+3,y+24,x-5,y-62,6,7,'#6a4422');seg(x+2,y+20,x-4,y-58,2.4,2.6,'#9a6a3a',0);cx.fillStyle='#2a1c10';cx.beginPath();cx.ellipse(x-5,y-64,8,11,-.1,0,7);cx.fill();cx.strokeStyle='#120a06';cx.lineWidth=1.6;cx.stroke();}
 for(const k of ['sword','guard','heavy','crusader','knight'])if(CAST[k]){CAST['t_'+k]=CAST[k].map(v=>Object.assign({},v,{torch:1,noshield:1}));if(k!=='knight')EL_BASE['t_'+k]=EL_BASE[k]||k;}
+/* the trades: villagers dressed for their work */
+CAST.v_builder=[
+ {skin:SK[1],hair:HC[1],hat:'cap',capc:'#5a4a3a',tunic:'#8a6a44',apron:'#6a4428',tool:'hammer',beard:'full',strap:1,pouch:1},
+ {skin:SK[3],hair:HC[0],style:'curly',hat:'none',tunic:'#7a5a3a',apron:'#5a3a22',tool:'hammer',beard:'stubble',knife:1},
+ {skin:SK[0],hair:HC[3],style:'braid',female:1,hat:'scarf',capc:'#a8884c',tunic:'#8a6040',apron:'#6a4428',tool:'hammer',strap:1}];
+CAST.v_miner=[
+ {skin:SK[1],hair:HC[0],hat:'mine',tunic:'#4a443c',apron:'#6a4a30',tool:'pick',beard:'full',strap:1},
+ {skin:SK[3],hair:HC[0],hat:'mine',tunic:'#3c4048',apron:'#5a4028',tool:'pick',beard:'stubble',knife:1},
+ {skin:SK[0],hair:HC[2],style:'braid',female:1,hat:'mine',tunic:'#4c4448',apron:'#6a4a30',tool:'pick',freckles:1}];
+CAST.v_farmer=[
+ {skin:SK[1],hair:HC[3],hat:'straw',band:'#a83a2a',tunic:'#6a7c3a',apron:'#d8c8a0',tool:'fork',beard:'stubble'},
+ {skin:SK[0],hair:HC[1],style:'braid',female:1,hat:'straw',band:'#3a6aa8',tunic:'#7a8a44',apron:'#e8dcc0',tool:'sickle',freckles:1},
+ {skin:SK[4],hair:HC[0],hat:'straw',tunic:'#5c6c30',apron:'#c8b48c',tool:'fork',beard:'full'}];
+CAST.v_logger=[
+ {skin:SK[1],hair:HC[2],hat:'cap',capc:'#8a1c18',tunic:'#a03424',tool:'axe',beard:'full',strap:1},
+ {skin:SK[3],hair:HC[0],style:'curly',hat:'hood',capc:'#3a5a2a',tunic:'#8a2a20',tool:'axe',beard:'long',pack:1},
+ {skin:SK[0],hair:HC[4],style:'long',female:1,hat:'cap',capc:'#5a3a1c',tunic:'#9a3a2a',tool:'axe',strap:1}];
+CAST.v_hunter=[
+ {skin:SK[1],hair:HC[1],hat:'hood',capc:'#3a4a24',tunic:'#5a4a2a',tool:'fork',beard:'full',pack:1,strap:1},
+ {skin:SK[3],hair:HC[0],hat:'hood',capc:'#4a3a22',tunic:'#4c5a30',tool:'fork',beard:'stubble',knife:1},
+ {skin:SK[0],hair:HC[2],style:'braid',female:1,hat:'hood',capc:'#3a4a24',tunic:'#5c5030',tool:'fork',strap:1}];
+CAST.v_fisher=[
+ {skin:SK[1],hair:HC[5],hat:'cap',capc:'#2c4a6a',tunic:'#4a6a7a',apron:'#c8bca0',tool:'fork',beard:'long',old:1},
+ {skin:SK[2],hair:HC[0],hat:'scarf',capc:'#4a7a9a',tunic:'#3a5a6a',apron:'#b8ac90',tool:'fork',beard:'stubble'},
+ {skin:SK[0],hair:HC[3],style:'long',female:1,hat:'scarf',capc:'#5a8aa8',tunic:'#4a6a7a',apron:'#d8ccb0',tool:'fork'}];
+Object.assign(EL_BASE,{v_builder:'villager',v_miner:'villager',v_farmer:'villager',v_logger:'villager',v_hunter:'villager',v_fisher:'villager'});
 CAST.climber=CAST.runner;CAST.breaker=CAST.brute;DK.climber=DK.runner;DK.breaker=DK.brute;
 return{frame,tick,CAST,DK,NF,PPT,building,wild,paintLand,BH,ORE_C,FR};
 })();
@@ -5378,7 +5642,7 @@ function realFigure(e,kind,full,s){
   }
   const work=act&&act.work;
   if(work){cycle=(T/(work==='sickle'?1.1:.8)+seed)%1;}
-  if(kind==='villager')tool=work||(act&&act.fight||striking?'pick':e.last===1?'axe':'pick');
+  if(kind==='villager')tool=work||(act&&act.fight||striking?'pick':e.trade?{miner:'pick',logger:'axe',farmer:'fork',builder:'hammer',hunter:'fork',fisher:'fork'}[e.trade]:e.last===1?'axe':'pick');
   if(moving){anim='walk';p=(l.walk*(STRIDES[kind]||1.7)+seed)%1;}
   else if(work){anim='work';p=(cycle+.86)%1;}
   else if(kind==='archer'){
@@ -5390,7 +5654,7 @@ function realFigure(e,kind,full,s){
   else if(act&&act.fight){anim='attack';p=0;}
   const n=ART.NF[anim],i=Math.min(n-1,Math.floor((p%1+1)%1*n));
   if(l.kind!==kind){l.kind=kind;l.vi=artVariant(e,kind);}
-  let ak=!zed&&e.rec&&ART.CAST['h_'+e.rec]?'h_'+e.rec:!zed&&e.el&&ART.CAST[e.el]?e.el:kind;if(!zed&&e.torch&&ART.CAST['t_'+ak])ak='t_'+ak;
+  let ak=!zed&&e.rec&&ART.CAST['h_'+e.rec]?'h_'+e.rec:!zed&&e.el&&ART.CAST[e.el]?e.el:!zed&&e.trade&&ART.CAST['v_'+e.trade]?'v_'+e.trade:kind;if(!zed&&e.torch&&ART.CAST['t_'+ak])ak='t_'+ak;
   if(l.ak!==ak){l.ak=ak;l.vi=artVariant(e,ak);}
   const f=ART.frame(ak,l.vi,anim,i,g.w,g.a,tool);
   const k=KIND_SIZE[ak]||1,wide=art==='brute'||kind==='knight';
@@ -5837,6 +6101,53 @@ function paintBuilding(type,frame,lit,mask){
     for(let i=0;i<2+d;i++)stones(46+(i%3)*6,86-((i/3)|0)*6,6,5);
     planks(48,54,12,6);r(50,60,4,4,'#14101c');r(51,61,2,2,'#8a8274');r(52,52,3,2,'#96909e');
     beam(6,40,3,30);beam(6,40,22,2);beam(6,58,8,2);r(26,42,1,16+frame*2,'#d8cfa8');r(24,58+frame*2,5,4,'#6a4422');
+  }else if(PEN[type]){const w=s*32,top=32,bot=s*32+32,mud=type==='sty';
+    r(1,top+2,w-2,bot-top-3,mud?'#6b4a2c':'#4f7a2c');
+    for(let k=0;k<w*3;k++)r(2+rn(k,1)*(w-5)|0,top+3+rn(k,2)*(bot-top-7)|0,mud?3:1,mud?1:2,rn(k,3)<.5?(mud?'#7c5a38':'#6a9a3a'):(mud?'#54381e':'#3c6024'));
+    const sw=w*.36|0;r(4,top+4,sw,10,'#8a5a2a');r(3,top+2,sw+2,3,mud?'#a87438':'#d8b040');r(4+sw*.4|0,top+8,sw*.25|0,6,'#22140c');
+    r(w*.58|0,bot-13,w*.3|0,5,'#6a4422');r((w*.58|0)+1,bot-13,(w*.3|0)-2,1,mud?'#8a7a3a':'#4a8ac8');
+    if(!mud){r(w*.76|0,top+14,8,6,'#d8b860');r(w*.76|0,top+14,8,1,'#f8e080');}
+    for(let x=1;x<w;x+=8){beam(Math.min(x,w-3),top-2,2,8);beam(Math.min(x,w-3),bot-9,2,8);}
+    for(let y=top;y<bot-6;y+=8){beam(1,y,2,6);beam(w-3,y,2,6);}
+    beam(1,top+1,w-2,2);beam(1,bot-6,w-2,2);
+  }else if(type==='well'){
+    disc(16,54,13,6,'#3a3242');stones(4,40,24,14);disc(16,41,11,4,'#1a2a3a');disc(16,41,8,2,'#3c6a9a');
+    beam(5,14,3,28);beam(24,14,3,28);beam(5,20,22,3);roof(16,8,6,30,10,P.tile);
+    r(15,23,2,12,'#b0a080');r(12,34,8,6,'#7c4c24');r(12,34,8,1,'#c4904c');r(26,24,4,2,'#5a5a62');
+  }else if(type==='dock'){
+    for(let y=36;y<62;y++)r(0,y,32,1,y%4?'#2c5a8a':'#3c72a8');for(let k=0;k<8;k++)r(rn(k,1)*28|0,38+(rn(k,2)*22|0),4,1,'#8ac0e8');
+    for(let i=0;i<5;i++){r(3+i*6,28,5,26,i%2?'#9c6a34':'#7c4c24');r(3+i*6,28,1,26,'#c4904c');}
+    for(const x of [2,28])beam(x,24,3,36);r(2,52,30,3,'#4a2c14');
+    r(18,20,1,14,'#6a4020');for(let i=0;i<9;i++)r(19+i,20+i,1,1,'#c8c0a0');r(6,34,8,4,'#c0c8d0');r(7,35,6,1,'#e8eef4');
+  }else if(type==='tavern'){
+    stones(4,86,56,7);
+    if(TIER>=2)stones(6,58,52,30,P.warm);else for(let i=6;i<58;i++)r(i,58,1,30,rn(i,7)<.15?'#d8bc8c':i<14?'#f6e4bc':i>48?'#c8a878':'#ead4a8');
+    for(const x of [6,30,54])beam(x,58,4,30);beam(6,70,52,3);
+    roof(32,26,20,64,34,P.straw);stones(46,16,8,22,P.brick);smoke(48,8);
+    door(25,66,15,22);win(11,64);win(46,64);
+    beam(58,50,6,2);r(60,52,1,4,'#3a2418');r(57,56,8,8,'#7c4c24');r(58,57,6,6,'#c4904c');r(59,58,4,4,'#ffd25a');
+    barrel(2,72);barrel(48,74);
+  }else if(type==='bakery'){
+    stones(4,86,56,7);stones(6,58,52,30,P.warm);roof(30,30,16,58,30,P.tile);
+    stones(42,48,18,40,P.brick);disc(51,78,6,6,'#1a0c08');disc(51,79,4,4,lit?'#ffb640':'#c0401c');stones(48,16,8,34,P.brick);smoke(50,8);
+    door(14,66,15,22);win(32,64);
+    for(let i=0;i<3;i++){disc(10+i*7,90,3,2,'#c48a3c');r(8+i*7,89,4,1,'#e8b86a');}
+  }else if(type==='smokehouse'){
+    stones(4,88,56,6);planks(8,52,48,36,P.wood);roof(32,26,18,60,28,P.slate);
+    stones(26,14,12,18,P.stone);smoke(28,6);smoke(36,10);
+    door(24,64,16,24);for(let i=0;i<3;i++){r(46+i*4,58,1,6,'#3a2418');disc(46+i*4,66,2,3,'#a84a3a');}
+    for(let k=0;k<6;k++)r(10+k*7,54,2,2,'#e8e4dc55');barrel(4,72);
+  }else if(type==='weaver'){
+    stones(4,86,56,7);stones(6,58,52,30,P.warm);roof(32,32,16,62,28,P.blue);
+    door(8,66,14,22);win(28,64);
+    beam(40,60,3,28);beam(56,60,3,28);beam(40,62,19,3);for(let i=0;i<7;i++)r(43+i*2,65,1,18,['#d8463c','#3f6fc4','#ffd25a','#e8e0d0'][i%4]);beam(40,82,19,3);
+    for(let i=0;i<3;i++){disc(10+i*9,92,4,3,'#f0ece0');r(8+i*9,90,4,1,'#ffffff');}
+  }else if(type==='mine'){
+    disc(32,74,30,22,'#5a4a3a');disc(30,66,26,20,'#6a5a48');for(let k=0;k<60;k++)r(6+rn(k,1)*50|0,50+rn(k,2)*40|0,3,2,rn(k,3)<.5?'#8a7a64':'#3a3026');
+    stones(12,36,18,14,P.stone);stones(36,30,16,18,P.slate);
+    r(20,58,24,32,'#0c0a10');r(22,60,20,30,'#1a1410');beam(17,56,4,34);beam(43,56,4,34);beam(15,53,34,4);
+    r(24,84,16,2,'#5a5a62');r(26,78,10,6,'#6a4020');disc(28,85,2,2,'#2a2a30');disc(34,85,2,2,'#2a2a30');for(let i=0;i<3;i++)r(27+i*3,76,2,2,'#bcb6b4');
+    r(14,46,1,7,'#4a3018');r(13,44,3,3,lit||frame%2?'#ffd25a':'#ffb640');
   }else if(type==='farm'){
     r(1,35,62,60,'#6b4a2c');for(let k=0;k<160;k++)r(2+rn(k,1)*59|0,36+rn(k,2)*57|0,2,1,rn(k,3)<.5?'#7c5a38':'#54381e');
     for(let j=0;j<5;j++){const y=44+j*11;r(4,y+4,56,3,'#46301a');r(4,y+7,56,1,'#8a6840');
@@ -6542,7 +6853,7 @@ function activity(e){
   if(!UT[e.type]||!j||e.path.length)return null;
   if(j.k==='attack'){const t=ids.get(j.t);return t?{fight:1,x:BT[t.type]?centre(t).x:t.x}:null;}
   if(j.k==='gather'){const x=X(j.tile)+.5,y=Y(j.tile)+.5;return G.terr[j.tile]&&dist(e.x,e.y,x,y)<=1.7?{work:G.terr[j.tile]===1?'axe':'pick',x,y}:null;}
-  if(j.k==='build'||j.k==='farm'){const b=ids.get(j.b);if(!b||edgeDist(e,b)>1.7)return null;const c=centre(b);return{work:j.k==='farm'?(b.type==='forestry'?'axe':b.type==='quarry'?'pick':'sickle'):'hammer',x:c.x,y:c.y};}
+  if(j.k==='build'||j.k==='farm'){const b=ids.get(j.b);if(!b||edgeDist(e,b)>1.7)return null;const c=centre(b);return{work:j.k==='farm'?(b.type==='forestry'?'axe':b.type==='quarry'?'pick':PEN[b.type]?'fork':'sickle'):'hammer',x:c.x,y:c.y};}
   return null;
 }
 function figure(e,kind,full){
@@ -6697,7 +7008,7 @@ function figure(e,kind,full){
   // chips and dust fly off when a tool lands
   if(act&&act.work){if(cycle>.74&&!l.clunk)sfx(act.work,e.x,e.y);l.clunk=cycle>.74;}
   if(zed&&Math.random()<.0009)sfx('groan',e.x,e.y);
-  if(act&&act.work&&cycle>.74){const p=(cycle-.74)/.26,col={axe:['#d8ac6c','#8a5a2a'],pick:['#dcd6c8','#77728a'],sickle:['#f8e080','#8cc850'],hammer:['#e0d4b4','#a89878']}[act.work];
+  if(act&&act.work&&cycle>.74){const p=(cycle-.74)/.26,col={axe:['#d8ac6c','#8a5a2a'],pick:['#dcd6c8','#77728a'],sickle:['#f8e080','#8cc850'],hammer:['#e0d4b4','#a89878'],fork:['#d8b860','#7a5a2a']}[act.work];
     for(let k=0;k<6;k++){const vx=(rn(k,e.id,31)-.5)*.8,vy=-.25-rn(k,e.id,32)*.45;rect(e.x+l.face*.62+vx*p,e.y-.1+vy*p+p*p*.6,2.5/32,2.5/32,col[k&1]);}}
 }
 function drawPerson(u){
@@ -7317,6 +7628,7 @@ function cropped(img){
 }
 function iconFor(a){
   let kind=null,glyph=null;
+  if(TRADE[a.k]||TRADE[a.unit]){const t=TRADE[a.k]?a.k:a.unit;a=Object.assign({},a,{k:'_trade',pic:'',unit:REAL&&ART.CAST['v_'+t]?'v_'+t:'villager'});}
   if(/^t_/.test(a.pic||''))glyph=a.pic;else if(BT[a.k])kind=a.k;else if(ELITE[a.k])kind=a.k;else if(UT[a.k])kind=a.k;else if(a.unit)kind=a.unit;else if(a.pic)kind=a.pic;
   else if(/^rally/.test(a.k))glyph='flag';else if(/^(norally|demolish)/.test(a.k))glyph='cross';else if(/^up/.test(a.k))glyph='up';
   else if(/^trade/.test(a.k))glyph='coin';else if(/^gear/.test(a.k))glyph='anvil';else glyph='door';
@@ -7390,7 +7702,7 @@ function dressCam(b,a){
   if(a.count){if(!n){n=document.createElement('span');n.className='badge';niche.append(n);}n.textContent=a.count;}else n?.remove();
 }
 /* ---- mustering from anywhere: the shortest line gets the order ---- */
-const MAKES={villager:'keep',sword:'barracks',archer:'barracks',knight:'barracks',priest:'chapel',longbow:'barracks',heavy:'barracks',crusader:'chapel'};
+const MAKES={builder:'keep',logger:'keep',miner:'keep',farmer:'keep',hunter:'keep',fisher:'keep',sword:'barracks',archer:'barracks',knight:'barracks',priest:'chapel',longbow:'barracks',heavy:'barracks',crusader:'chapel'};
 function muster(){
   return royalActs().map(a=>({...a,royal:0,unit:a.pic})).concat(Object.entries(MAKES).filter(([type])=>studied(type)).map(([type,from])=>{
     const homes=G.blds.filter(b=>(b.type===from||(type==='priest'&&b.type==='infirmary'))&&(b.done||from==='keep'));
@@ -8360,7 +8672,7 @@ newGame=function(){
   if(hasMod('rich')){G.w+=250;G.s+=200;G.f+=250;}
   if(hasMod('lean'))G.f=Math.round(G.f*.25);
   if(boonOn('stock')){G.w+=100;G.s+=100;}
-  if(boonOn('folk'))for(let i=0;i<2;i++)gatherNearest(addUnit('villager',10.5+i,10.5),1);
+  if(boonOn('folk'))for(let i=0;i<2;i++)gatherNearest(tradeAs(addUnit('villager',10.5+i,10.5),'logger'),1);
   if(boonOn('guard')){for(const t of ['sword','archer']){const u=addUnit(t,t==='sword'?5.5:12.5,6.5);u.kills=3;u.hp=u.max=maxHp(t,u);}}
   addHero('knight',8.5,6.5,SIRS,'Sir');
   if(boonOn('huntress'))addHero('archer',11.5,6.5,DAMES,'Dame');
@@ -8796,6 +9108,11 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+  {d:'2026-12-19',t:'update',h:'Clearer contract cards',b:'Daily and weekly contracts now show a card with a progress bar at a quarter, half and three quarters done, the rewards you will earn, your other contracts for today and when they reset.'},
+  {d:'2026-12-19',t:'update',h:'Trades: builders, miners, farmers and loggers',b:'Villagers now have trades. Builders build and repair, Loggers fell trees, Miners dig stone or ore, Farmers work farms and pens, Hunters stalk deer and Fishers fish. Each has their own look, works 30% faster and sticks to their trade. The keep trains all four, and old saves give everyone the trade that fits their work.'},
+  {d:'2026-12-19',t:'update',h:'Livestock',b:'Build a pig sty, sheep fold or cattle pasture and give it a farmer. The herd grows while it is tended and gives more food as it grows. Sheep give wool. Keep the dead out, or they will kill your animals.'},
+  {d:'2026-12-19',t:'update',h:'A living town',b:'Hunters, fishers, mines, wells, a bakery, smokehouse, weaver and tavern. Workers rise from Apprentice to Master, bread and feasts speed everyone up, builders mend walls at night, and summer dry spells, winter hay and spoiling food make the seasons matter. The mine and the workshops are researched at the library first. Tap Workers to see your whole town.'},
+  {d:'2026-12-19',t:'fix',h:'Smooth camera with the A key',b:'With soldiers chosen, A used to wait half a second before the camera moved left. A now always moves the camera, and the Attack order has moved to R.'},
   {d:'2026-12-19',t:'update',h:'A new look for the title',b:'The name on the title screen is now forged gold over a shield and crossed swords, with blood and rot dripping from the letters.'},
   {d:'2026-12-19',t:'update',h:'Balance: a fairer fight late on',b:'Easy, Normal and Nightmare now stay different all game, and a huge standing army draws more of the dead (1% more per soldier past 30). Endless horde waves grow to 450 on Normal and 550 on Nightmare.'},
   {d:'2026-12-19',t:'fix',h:'Endless horde rewards keep coming',b:'A wave now counts as beaten once 90% of its dead are down, or when the next wave arrives and your keep still stands, so stragglers outside your walls no longer block wave rewards and boons.'},
@@ -9423,8 +9740,8 @@ window.TERRA=TERRA;
 /* ---------- double tap or double click a unit to select every unit of that kind ---------- */
 const DBLSEL=(()=>{
   let last={id:-1,t:0};
-  const keyOf=u=>u.hero?'hero':u.mil?'mil':(u.el||u.type);
-  const plural=(u,n)=>{if(u.hero)return n===1?'hero':'heroes';const s=utn(u);if(n===1)return s;if(s==='Militia')return s;return /man$/.test(s)?s.replace(/man$/,'men'):s+'s'};
+  const keyOf=u=>u.hero?'hero':u.mil?'mil':(u.type==='villager'&&u.trade)?'v_'+u.trade:(u.el||u.type);
+  const plural=(u,n)=>{if(u.hero)return n===1?'hero':'heroes';const s=(u.type==='villager'&&u.trade&&TRADE[u.trade])?TRADE[u.trade].n:utn(u);if(n===1)return s;if(s==='Militia')return s;return /man$/.test(s)?s.replace(/man$/,'men'):s+'s'};
   const _tap=tap;
   tap=function(wx,wy,touch){
     _tap(wx,wy,touch);
@@ -10666,7 +10983,7 @@ addEventListener('keydown',e=>{
   }
   if(modal()||e.repeat)return;
   const f=fighters().length;
-  const act={a:f&&(()=>clickOrder('attack')),h:f&&(()=>clickOrder('hold')),g:f&&(()=>clickOrder('defend')),
+  const act={r:f&&(()=>clickOrder('attack')),h:f&&(()=>clickOrder('hold')),g:f&&(()=>clickOrder('defend')),
     t:f&&(()=>clickOrder('hunt')),x:f&&(()=>clickOrder('stop')),b:openBuild,q:()=>$('bArmy').click(),
     f:()=>$('bHome').click(),home:()=>$('bHome').click(),'.':()=>$('bIdle').click(),i:()=>$('bIdle').click(),
     p:togglePause,'=':()=>zoomAt(W/2,H/2,1.15),'+':()=>zoomAt(W/2,H/2,1.15),'-':()=>zoomAt(W/2,H/2,.87),
@@ -10687,7 +11004,7 @@ function edgeScroll(dt){
 /* the keys go in How to play, both on the title and in the game */
 const KEYS_HTML='<li class="pckeys"><b>Keys:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows move the camera, or push the mouse to the edge of the screen. Mouse wheel, <kbd>+</kbd> and <kbd>-</kbd> zoom. '+
   '<kbd>B</kbd> build (again for the next set), <kbd>Q</kbd> all soldiers, <kbd>F</kbd> find your keep, <kbd>I</kbd> idle villager. '+
-  'With soldiers chosen: <kbd>A</kbd> attack, <kbd>H</kbd> hold, <kbd>G</kbd> guard, <kbd>T</kbd> hunt, <kbd>X</kbd> stop. '+
+  'With soldiers chosen: <kbd>R</kbd> attack, <kbd>H</kbd> hold, <kbd>G</kbd> guard, <kbd>T</kbd> hunt, <kbd>X</kbd> stop. '+
   '<kbd>1</kbd>–<kbd>4</kbd> pick a group (<kbd>Shift</kbd> to save one). <kbd>Space</kbd> or <kbd>P</kbd> pause, <kbd>Esc</kbd> menu, <kbd>F1</kbd> this help.</li>'+
   '<li class="pckeys"><b>Controller</b> (Xbox, PlayStation, Steam Deck): left stick moves the pointer, right stick moves the camera. '+
   '<kbd>A</kbd>/<kbd>✕</kbd> select or place (hold to box select), <kbd>X</kbd>/<kbd>□</kbd> send units there, <kbd>B</kbd>/<kbd>○</kbd> cancel, '+
@@ -13042,11 +13359,43 @@ function conRefresh(){
     C.day=d;C.d=pick.map(id=>{const t=CONS[id][2];return{id,need:t[r()<.5?0:1],have:0,done:0};});dirty=1;}
   if(C.week!==w){const id=WEEKLY[w%WEEKLY.length];C.week=w;C.w={id,need:CONS[id][3],have:0,done:0,cos:WEEK_COS[w%WEEK_COS.length]};dirty=1;}
 }
+/* ---------- contract cards: a detailed card for progress and completion ---------- */
+const conQ=[];let conBusy=false,conEl=null;
+const cEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function conLeft(weekly){const n=new Date(),end=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);
+  if(weekly){const dow=(n.getDay()+6)%7;end.setDate(end.getDate()+6-dow);}
+  const m=Math.max(1,Math.round((end-n)/6e4)),d=m/1440|0,h=(m%1440)/60|0,mm=m%60;
+  return d?d+'d '+h+'h':h?h+'h '+mm+'m':mm+'m';}
+function conChips(weekly,c){
+  if(!weekly)return [['ren','+60 renown'],['stone','+25 stone'],['road','+150 Ash Road']];
+  const out=[['ren','+300 renown'],['shard','+1 relic shard'],['road','+600 Ash Road']];
+  try{const [t,id]=c.cos;out.splice(2,0,['cos',COS[t][id][0]+' '+COSN[t]]);}catch(e){}
+  return out;}
+function conPop(c,weekly,state){conQ.push([c,weekly,state,{have:c.have,need:c.need}]);if(!conBusy)conNext();}
+function conNext(){
+  const q=conQ.shift();if(!q){conBusy=false;if(conEl)conEl.hidden=true;return;}conBusy=true;
+  const [c,weekly,state,snap]=q,C=S.con,list=C.d||[],idx=list.indexOf(c),done=state==='done';
+  if(!conEl){conEl=document.createElement('div');conEl.id='conPop';document.body.append(conEl);}
+  const pct=Math.min(100,Math.round(snap.have/snap.need*100));
+  const kind=weekly?'Weekly contract':'Daily contract'+(idx>=0?' '+(idx+1)+' of '+list.length:'');
+  const head=done?kind+' complete':kind+' · '+pct+'%';
+  const rest=weekly?'':list.filter(o=>o!==c&&!o.done).map(o=>cEsc(conText(o))+' <i>'+fmt(o.have)+'/'+fmt(o.need)+'</i>');
+  const foot=weekly?(done?'A new weekly contract in '+conLeft(true):'Ends in '+conLeft(true)):
+    (rest.length?rest.length+' more today: '+rest.join(' · '):(done?'All of today\'s contracts done! New ones in '+conLeft(false):'New contracts in '+conLeft(false)));
+  conEl.className=(weekly?'wk':'dy')+(done?' done':'');
+  conEl.innerHTML='<div class="ch"><em>'+cEsc(head)+'</em><em class="r">'+(done?'Rewards earned':'Resets in '+conLeft(weekly))+'</em></div>'+
+    '<div class="cb"><i class="seal"></i><div><b>'+cEsc(conText(c))+'</b>'+
+    '<div class="bar"><u style="width:'+pct+'%"></u><s>'+fmt(snap.have)+' / '+fmt(snap.need)+'</s></div></div></div>'+
+    '<div class="rw">'+(done?'':'<span class="lbl">Reward</span>')+conChips(weekly,c).map(([k,t])=>'<span class="chip '+k+'"><i></i>'+cEsc(t)+'</span>').join('')+'</div>'+
+    '<small>'+foot+'</small>';
+  conEl.hidden=false;conEl.style.animation='none';void conEl.offsetWidth;conEl.style.animation='';
+  setTimeout(conNext,done?5600:4200);
+}
 function conDone(c,weekly){
   c.done=1;dirty=1;
   if(weekly){addRen(300);S.shards+=1;const [t,id]=c.cos;const gave=giveCos(t,id,true);addXp(600);
-    pop('Weekly contract done!','+300 renown, +1 relic shard'+(gave?', '+COS[t][id][0]+' '+COSN[t]:'')+', +600 Ash Road','boon');sfxS('fanfare');}
-  else{addRen(60);S.stone+=25;addXp(150);pop('Contract done: '+conText(c),'+60 renown, +25 stone, +150 Ash Road','deed');}
+    conPop(c,true,'done');sfxS('fanfare');}
+  else{addRen(60);S.stone+=25;addXp(150);conPop(c,false,'done');}
 }
 
 /* ---------- every deed in any mode flows through here: contracts, the Ash Road, lore ---------- */
@@ -13056,8 +13405,9 @@ function note(stat,n=1){
   S.stats[stat]=(S.stats[stat]||0)+n;dirty=1;
   if(XPV[stat])addXp(XPV[stat]*n);
   conRefresh();const C=S.con;
-  for(const c of C.d||[])if(!c.done&&CONS[c.id][1]===stat){c.have=Math.min(c.need,c.have+n);if(c.have>=c.need)conDone(c,false);}
-  const w=C.w;if(w&&!w.done&&CONS[w.id][1]===stat){w.have=Math.min(w.need,w.have+n);if(w.have>=w.need)conDone(w,true);}
+  const mark=(c,was)=>{const a=was/c.need,b=c.have/c.need;if([.25,.5,.75].some(t=>a<t&&b>=t))return true;return false;};
+  for(const c of C.d||[])if(!c.done&&CONS[c.id][1]===stat){const was=c.have;c.have=Math.min(c.need,c.have+n);if(c.have>=c.need)conDone(c,false);else if(mark(c,was))conPop(c,false,'prog');}
+  const w=C.w;if(w&&!w.done&&CONS[w.id][1]===stat){const was=w.have;w.have=Math.min(w.need,w.have+n);if(w.have>=w.need)conDone(w,true);else if(mark(w,was))conPop(w,true,'prog');}
 }
 const conUnseen=()=>{conRefresh();return (S.con.d||[]).filter(c=>c.done).length;};
 
@@ -13974,6 +14324,7 @@ function worldBox(wx,wy,s){const p=onScreen(wx,wy),h=Math.max(22,s*cam.z/2);retu
 function build(type,name,tab){   // the target for a "build this" step
   if(place===type)return null;
   const b=actBtn(name);if(vis(b))return b;
+  if(b&&b.offsetParent){try{b.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}if(vis(b))return b;}
   const t=tabBtn(tab);return vis(t)?t:null;
 }
 
@@ -13986,9 +14337,9 @@ const STEPS=[
    enter:()=>{T.cam={x:cam.x,y:cam.y,z:cam.z};},
    done:()=>Math.hypot(cam.x-T.cam.x,cam.y-T.cam.y)>2.5||Math.abs(cam.z-T.cam.z)>3,next:'Got it',auto:true},
   {h:'Choose a villager',
-   t:()=>'<p>'+(touch?'Tap':'Click')+' one of your <b>villagers</b> by the keep. Villagers gather, build and farm. Soldiers fight.</p>',enter:home,
-   target:()=>{const v=G.units.find(u=>u.type==='villager'&&!u.mil);return v?worldBox(v.x,v.y,1.4):null;},
-   done:()=>selected().some(u=>u.type==='villager')},
+   t:()=>'<p>'+(touch?'Tap':'Click')+' one of your <b>loggers</b> by the keep, with an axe. Your people each have a trade: builders build, loggers and miners gather, farmers farm. Soldiers fight.</p>',enter:home,
+   target:()=>{const v=G.units.find(u=>u.type==='villager'&&!u.mil&&u.trade==='logger')||G.units.find(u=>u.type==='villager'&&!u.mil);return v?worldBox(v.x,v.y,1.4):null;},
+   done:()=>selected().some(u=>u.type==='villager'&&u.trade==='logger')},
   {h:'Put them to work',
    t:()=>'<p>Now '+(touch?'tap':'<b>right-click</b>')+' a <b>tree</b> or a <b>rock</b>. They will chop wood or cut stone and carry it home by themselves.</p>',enter:()=>{const t=nearTree(),v=selected()[0];if(t&&v){const sx=(t.x+v.x)/2,sy=(t.y+v.y)/2;if(Math.abs(sx-cam.x)*cam.z>innerWidth*.35||Math.abs(sy-cam.y)*cam.z>innerHeight*.3){cam.x=sx;cam.y=sy;}}},
    target:()=>{const t=nearTree();return t?worldBox(t.x,t.y,1.6):null;},
@@ -14004,9 +14355,9 @@ const STEPS=[
    target:()=>build('barracks','Barracks','Village'),done:()=>mine('barracks').some(b=>b.done)},
   {h:'Train soldiers',
    t:()=>'<p>'+Tap()+' the <b>barracks</b>, then press <b>Swordsman</b> twice. New soldiers walk out when they are ready.</p>',
-   enter:()=>{T.sw=soldiers().length+G.queue.filter(q=>q.type!=='villager').length;place=null;home();},
+   enter:()=>{T.sw=soldiers().length+G.queue.filter(q=>q.type!=='villager'&&!TRADE[q.type]).length;place=null;home();},
    target:()=>{const b=actBtn('Swordsman');if(vis(b))return b;const br=mine('barracks')[0];return br?worldBox(br.x+BT.barracks.s/2,br.y+BT.barracks.s/2,BT.barracks.s):null;},
-   done:()=>soldiers().length+G.queue.filter(q=>q.type!=='villager').length>=T.sw+2},
+   done:()=>soldiers().length+G.queue.filter(q=>q.type!=='villager'&&!TRADE[q.type]).length>=T.sw+2},
   {h:'Command your army',
    t:()=>'<p>Press <b>All soldiers</b> to pick every fighter at once. You can also drag a box around them'+(touch?' with Box select':'')+'.</p>',
    target:()=>vis($('bArmy'))?$('bArmy'):null,done:()=>selected().filter(u=>u.type!=='villager').length>=2},
@@ -14375,6 +14726,305 @@ let tries=0;
 function go(){try{build();}catch(e){try{glitch('logo',e);}catch(_){}}try{dispatchEvent(new Event('resize'));}catch(e){}}
 go();
 if(document.fonts){document.fonts.ready.then(go);try{document.fonts.load('800 100px "Grenze Gotisch"').then(go);}catch(e){}}
+})();
+</script>
+
+<script>
+/* ---------- VILLAGERS: trades on the job bar, livestock in the pens ---------- */
+(()=>{
+ROLE_NONE.mend='Nothing to build or mend yet. They will wait for work.';
+const jobs=$('jobs');if(!jobs)return;
+const vils=()=>place?[]:sel.map(i=>ids.get(i)).filter(e=>e&&e.type==='villager');
+const mkB=(txt,cls,data,go)=>{const b=document.createElement('button');b.type='button';b.className=cls;Object.assign(b.dataset,data);b.textContent=txt;b.onclick=()=>{go();uiT=0;jobRow();};return b;};
+const sepA=document.createElement('b');sepA.className='jsep';
+const mend=mkB('Build & repair','jmend',{role:'mend'},()=>setRole(vils(),'mend'));
+jobs.insertBefore(mend,jobs.children[1]);
+const sepT=document.createElement('b');sepT.className='jsep';jobs.append(sepT);
+const TR=['builder','logger','miner','farmer','hunter','fisher'],trB=TR.map(t=>mkB(TRADE[t].n,'jtrade',{trade:t},()=>{
+  const list=vils().filter(u=>u.trade!==t);if(!list.length)return;
+  for(const u of list){makeTrade(u,t);roleWork(u);}
+  toast(list.length===1?nameOf(list[0])+' is now a '+TRADE[t].n.toLowerCase()+'.':list.length+' are now '+TRADE[t].n.toLowerCase()+'s.');}));
+jobs.append(...trB);
+const sepF=document.createElement('b');sepF.className='jsep';jobs.append(sepF);
+const FK=[['','Any farm'],['farm','Wheat'],['sty','Pigs'],['fold','Sheep'],['pasture','Cattle']];
+const fkB=FK.map(([k,n])=>mkB(n,'jfarm',{farm:k||'any'},()=>{
+  let ok=0;const fs=vils().filter(u=>u.trade==='farmer');
+  for(const u of fs){if(k)u.farmK=k;else delete u.farmK;u.role='food';if(u.job&&u.job.k==='farm'){const b=ids.get(u.job.b);if(b&&fieldOk(u,b)){ok++;continue;}}
+    u.job=null;u.path=[];if(roleWork(u))ok++;else u.think=1.5;}
+  if(fs.length&&!ok)toast(k?'No free '+BT[k].n.toLowerCase()+'. Build one and they will take it.':ROLE_NONE.food);}));
+jobs.append(...fkB);
+const _jobRow=jobRow;
+jobRow=function(){
+  _jobRow.apply(this,arguments);
+  const vs=vils();if(!vs.length)return;
+  const allow=r=>vs.some(u=>!u.trade?r!=='mend':TRADE_ROLES[u.trade].includes(r)&&!(u.trade==='farmer'&&r==='food')&&!(u.trade==='logger'&&r==='wood'));
+  for(const b of jobs.querySelectorAll('button[data-role]'))b.hidden=!allow(b.dataset.role);
+  const anyRole=[...jobs.querySelectorAll('button[data-role]')].some(b=>!b.hidden);
+  sepT.hidden=!anyRole;
+  const t0=vs[0].trade||'',sameT=vs.every(u=>(u.trade||'')===t0);
+  for(const b of trB){const on=sameT&&b.dataset.trade===t0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}
+  const fs=vs.filter(u=>u.trade==='farmer');sepF.hidden=!fs.length;
+  const f0=fs.length?fs[0].farmK||'any':'',sameF=fs.every(u=>(u.farmK||'any')===f0);
+  for(const b of fkB){b.hidden=!fs.length;const on=sameF&&b.dataset.farm===f0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}
+};
+const _setRole=setRole;
+setRole=function(list,role){
+  const keep=[];let wrong=0;
+  for(const u of list){
+    if(!u.trade){keep.push(u);continue;}
+    if(role==='any'){u.role=TRADE_DEF[u.trade];if(u.trade==='farmer')delete u.farmK;u.job=null;u.path=[];if(!roleWork(u))u.think=1.5;continue;}
+    if(TRADE_ROLES[u.trade].includes(role))keep.push(u);else wrong++;}
+  if(keep.length)_setRole(keep,role);
+  if(wrong&&!keep.length)toast('That is not their trade. Change their trade first.');
+};
+
+/* everyone has a trade: old saves and rescued survivors get the one that fits their work */
+function settle(u){if(!u||u.type!=='villager'||u.mil)return;
+  if(u.trade){const j=u.job;if(j&&(j.k==='gather'||j.k==='deliver')){const tt=j.k==='gather'?TRADE_TILE[G.terr[j.tile]]:TRADE_TILE[u.res];if(tt&&tt!==u.trade&&!(j.k==='deliver'&&u.carry>0)){u.job=null;u.path=[];u.carry=0;u.think=0;}}return;}
+  const t=inferTrade(u);u.trade=t;if(!(u.role&&TRADE_ROLES[t].includes(u.role)))u.role=TRADE_DEF[t];}
+let chk=0,nagT=-99;
+const _step=step;
+step=function(dt){
+  const r=_step.apply(this,arguments);
+  try{if(G&&!G.over&&(chk-=dt)<=0){chk=1;
+    for(const u of G.units)settle(u);for(const o of (G.indoors||[]))settle(o.u);
+    if(!G.tradeV){G.tradeV=1;const vs=G.units.filter(u=>u.type==='villager'&&!u.mil);
+      if(vs.length>=3&&!vs.some(u=>u.trade==='builder')){const n={};for(const u of vs)n[u.trade]=(n[u.trade]||0)+1;
+        const most=Object.keys(n).sort((a,b)=>n[b]-n[a])[0],u=vs.find(u=>u.trade===most);if(u){makeTrade(u,'builder');roleWork(u);}}}
+    for(const b of G.blds){if(!PEN[b.type]||!b.done)continue;herd(b);
+      if(b.hp>b.hpSeen)b.hpSeen=b.hp;
+      if(G.isNight&&b.hp>b.max*.5&&G.units.concat((G.indoors||[]).map(o=>o.u)).some(u=>u&&u.trade==='farmer')){b.hpSeen=Math.min(b.hpSeen,b.hp);continue;}
+      while(b.herd>0&&b.hp<b.hpSeen-b.max*.12){b.herd--;b.hpSeen-=b.max*.12;const c=centre(b);ring(c.x,c.y,.6,'#c0201a');
+        if(G.time-nagT>30){nagT=G.time;toast('The dead are killing your '+PEN[b.type].n+'!');}}}}}catch(e){glitch('vil',e);}
+  return r;
+};
+
+/* ---- the animals ---- */
+const ASPR=new Map();
+const OUT='#1a1010';
+function paintAnimal(g,a,fr){
+  const lw=2.6,st=()=>{g.lineWidth=lw;g.strokeStyle=OUT;g.stroke();};
+  const ell=(x,y,rx,ry,c,rot=0)=>{g.beginPath();g.ellipse(x,y,rx,ry,rot,0,7);g.fillStyle=c;g.fill();st();};
+  const leg=(x,y,h,c,w=6)=>{g.beginPath();g.rect(x-w/2,y,w,h);g.fillStyle=c;g.fill();st();};
+  const sw=fr===0?4:fr===1?-4:0,graze=fr===2;
+  if(a==='pig'){
+    for(const [x,o] of [[30,sw],[44,-sw],[62,-sw],[74,sw]])leg(x+o*.5,54,18,'#c87878',7);
+    g.beginPath();g.arc(18,40,5,0,4.5);g.lineWidth=2.4;g.strokeStyle='#c87878';g.stroke();
+    ell(52,46,31,18,'#eba4a4');ell(46,40,18,7,'#f6c4c0');
+    const hx=graze?84:82,hy=graze?56:42;ell(hx,hy,14,13,'#eba4a4');ell(hx+11,hy+3,6,5.5,'#d88484');
+    g.fillStyle=OUT;g.fillRect(hx+9,hy+2,1.6,2.4);g.fillRect(hx+13,hy+2,1.6,2.4);g.fillRect(hx+3,hy-5,2.4,2.4);
+    g.beginPath();g.moveTo(hx-7,hy-9);g.lineTo(hx-1,hy-18);g.lineTo(hx+3,hy-8);g.closePath();g.fillStyle='#d88484';g.fill();st();
+  }else if(a==='sheep'){
+    for(const [x,o] of [[32,sw],[44,-sw],[62,-sw],[72,sw]])leg(x+o*.5,52,22,'#2a2420',5);
+    g.fillStyle='#ece6d6';g.strokeStyle=OUT;g.lineWidth=lw;
+    const puffs=[[30,40,12],[44,32,13],[60,32,13],[72,42,11],[56,50,13],[38,52,12],[50,42,14]];
+    for(const [x,y,r] of puffs){g.beginPath();g.arc(x,y,r,0,7);g.stroke();}
+    for(const [x,y,r] of puffs){g.beginPath();g.arc(x,y,r-1.2,0,7);g.fill();}
+    g.fillStyle='#fffaf0';for(const [x,y,r] of puffs.slice(0,4)){g.beginPath();g.arc(x-3,y-4,r*.4,0,7);g.fill();}
+    const hx=graze?84:84,hy=graze?58:34;ell(hx,hy,9,12,'#2e2824',graze?.9:.5);ell(hx-8,hy-6,5,3,'#3a322c',-.4);
+    g.fillStyle='#f0e8d0';g.fillRect(hx+2,hy-4,2.4,2.4);
+  }else if(a==='deer'){
+    for(const [x,o] of [[30,sw],[40,-sw],[64,-sw],[72,sw]])leg(x+o*.6,46,30,'#7a4a28',5);
+    ell(50,40,27,13,'#9a6236');ell(48,46,18,6,'#e8dcc4');ell(24,34,5,6,'#f4ece0');
+    const hx=graze?82:80,hy=graze?58:20;g.beginPath();g.moveTo(66,34);g.lineTo(hx-4,hy+6);g.lineTo(hx+2,hy+10);g.lineTo(74,42);g.closePath();g.fillStyle='#9a6236';g.fill();st();
+    ell(hx,hy,8,7,'#9a6236');ell(hx+8,hy+3,5,3.5,'#8a5430');g.fillStyle=OUT;g.fillRect(hx+1,hy-2,2.2,2.2);
+    g.beginPath();g.moveTo(hx-3,hy-6);g.lineTo(hx-8,hy-20);g.moveTo(hx-6,hy-14);g.lineTo(hx-13,hy-18);g.moveTo(hx+2,hy-6);g.lineTo(hx+4,hy-21);g.moveTo(hx+3,hy-15);g.lineTo(hx+10,hy-19);
+    g.lineWidth=4;g.strokeStyle=OUT;g.stroke();g.lineWidth=2;g.strokeStyle='#e0d0b0';g.stroke();
+  }else{
+    for(const [x,o] of [[26,sw],[38,-sw],[66,-sw],[76,sw]])leg(x+o*.5,50,26,'#e8e0d0',7);
+    g.beginPath();g.moveTo(16,34);g.quadraticCurveTo(8,48,12,62);g.lineWidth=2.6;g.strokeStyle='#4a3020';g.stroke();
+    g.beginPath();g.roundRect?g.roundRect(14,24,70,34,14):g.rect(14,24,70,34);g.fillStyle='#f2ebdf';g.fill();st();
+    g.save();g.beginPath();g.roundRect?g.roundRect(14,24,70,34,14):g.rect(14,24,70,34);g.clip();
+    g.fillStyle='#6a3e24';for(const [x,y,rx,ry] of [[30,32,11,8],[58,46,13,9],[72,28,8,6],[22,52,7,5]]){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill();}g.restore();
+    ell(46,60,8,5,'#eaa0a0');
+    const hx=graze?90:90,hy=graze?60:28;
+    g.beginPath();g.moveTo(hx-5,hy-10);g.lineTo(hx-12,hy-20);g.moveTo(hx+5,hy-10);g.lineTo(hx+10,hy-21);g.lineWidth=4;g.strokeStyle=OUT;g.stroke();g.lineWidth=2;g.strokeStyle='#efe4c8';g.stroke();
+    ell(hx,hy,11,14,'#f2ebdf');ell(hx-3,hy-6,6,5,'#6a3e24');ell(hx+2,hy+9,9,6,'#e8a8a0');
+    g.fillStyle=OUT;g.fillRect(hx+3,hy-3,2.4,2.4);g.fillRect(hx,hy+9,1.6,2);g.fillRect(hx+5,hy+9,1.6,2);
+  }
+}
+function animalImg(a,fr){
+  const k=(REAL?'R':'C')+a+fr;let c=ASPR.get(k);if(c)return c;
+  const sc=REAL?.72:.26;c=document.createElement('canvas');c.width=Math.ceil(110*sc);c.height=Math.ceil(84*sc);
+  const g=c.getContext('2d');g.scale(sc,sc);g.translate(-4,2);paintAnimal(g,a,fr);ASPR.set(k,c);return c;
+}
+const SIZE={pig:.78,sheep:.76,cow:1.1,deer:.95};
+const _drawBld=drawBld;
+drawBld=function(b){
+  const r=_drawBld.apply(this,arguments);
+  try{if(b&&PEN[b.type]&&b.done&&!(G.isNight&&G.units.some(u=>u.trade==='farmer'))){const a=PEN[b.type].a,s=BT[b.type].s,n=herd(b),t=G.time||0,list=[];
+    const x0=b.x+.5,x1=b.x+s-.5,y0=b.y+(s<3?.85:1.05),y1=b.y+s-.3,D=7;
+    for(let i=0;i<n;i++){const off=rn(b.id,i,7)*D*5,q=(t+off)/D,seg=Math.floor(q),f=q-seg;
+      const P=k=>[x0+rn(b.id*13+i,k,3)*(x1-x0),y0+rn(b.id*13+i,k,5)*(y1-y0)];
+      const [ax,ay]=P(seg-1),[bx,by]=P(seg),m=Math.min(1,f/.3),e=m*m*(3-2*m);
+      const px=ax+(bx-ax)*e,py=ay+(by-ay)*e,moving=f<.3,face=bx>=ax?1:-1;
+      const fr=moving?((t*5+i)|0)%2:rn(b.id*7+i,seg,9)<.55?2:3;list.push([px,py,face,fr]);}
+    list.sort((p,q)=>p[1]-q[1]);
+    const w=SIZE[a]*(REAL?1:1.05),h=w*84/110;
+    cx.imageSmoothingEnabled=REAL;
+    for(const [px,py,face,fr] of list){const img=animalImg(a,fr);
+      cx.save();cx.translate(px,py);cx.scale(face,1);cx.fillStyle='#0003';cx.beginPath();cx.ellipse(0,-.02,w*.38,w*.08,0,0,7);cx.fill();
+      cx.drawImage(img,-w/2,-h,w,h);cx.restore();}
+  }}catch(e){glitch('pen',e);}
+  return r;
+};
+/* ---------- TOWN: goods, skills, night duties, mines, wells, deer, seasons, the tavern ---------- */
+const GD=['bread','meat','wool','cloth'];
+const mood=()=>G.morale==null?(G.morale=60):G.morale,addMood=d=>{G.morale=Math.max(0,Math.min(100,mood()+d));};
+const allPeople=()=>G.units.concat((G.indoors||[]).map(o=>o.u)).filter(Boolean);
+const hasB=t=>G.blds.some(b=>b.type===t&&b.done);
+/* the dead hit softer through warm cloaks; salted meat makes your side hit harder */
+const _hurt=hurt;
+hurt=function(t,dmg){try{if(G&&t){if(t.kind&&(G.meat||0)>0)dmg*=1.1;else if(UT[t.type]&&(G.cloth||0)>0)dmg*=.92;}}catch(e){}return _hurt.call(this,t,dmg);};
+/* builders stay out at night to mend the walls, while it is safe */
+const danger=(x,y,r)=>G.zom.some(z=>!z.crow&&Math.abs(z.x-x)<r&&Math.abs(z.y-y)<r&&dist(z.x,z.y,x,y)<r);
+function mendTarget(u){const k=theKeep();let best=null,bd=1e9;
+  for(const b of G.blds){if(!b.done||neutral(b)||b.hp>=b.max*.9)continue;const bt=BT[b.type];if(!(bt.wall||b.type==='tower'||b.type==='gate'||b.type==='palisade'))continue;
+    const c=centre(b);if(danger(c.x,c.y,4.5))continue;if(k&&dist(c.x,c.y,k.x,k.y)>18)continue;const d=dist(u.x,u.y,c.x,c.y);if(d<bd){bd=d;best=b;}}
+  return best;}
+const _ss=seekShelter;
+seekShelter=function(u){
+  try{if(u&&u.trade==='builder'&&G.isNight&&!danger(u.x,u.y,3.5)){const w=mendTarget(u);if(w){orderWork(u,w);u.nightMend=1;return;}}}catch(e){}
+  return _ss.apply(this,arguments);};
+let mendT=0,tk=0,deerT=0,spoilT=-999,hayT=0,surgeT=-99,dryAsked=-1;
+function townTick(dt){
+  for(const g of GD)if(G[g]==null)G[g]=0;
+  const ppl=people(),sol=G.units.filter(u=>UT[u.type]&&u.type!=='villager'&&!royal(u.type)).length;
+  G.bread=Math.max(0,G.bread-dt*.02*ppl/10);G.meat=Math.max(0,G.meat-dt*.03*sol/10);G.cloth=Math.max(0,G.cloth-dt*.01*ppl/10);
+  // builders out at night: back inside when the dead come close or the work is done
+  if(G.isNight)for(const u of G.units)if(u.trade==='builder'&&u.nightMend){
+    if(danger(u.x,u.y,3.5)||!u.job){const w=!danger(u.x,u.y,3.5)&&mendTarget(u);if(w)orderWork(u,w);else{u.nightMend=0;_ss(u);}}}
+  // builders sheltering come back out when a wall needs them and the dead are not close
+  if(G.isNight&&(mendT-=dt)<=0){mendT=5;
+    for(const o of (G.indoors||[]).slice()){if(!o.u||o.u.trade!=='builder')continue;const h=ids.get(o.b);if(!h)continue;const c=centre(h);
+      if(danger(c.x,c.y,5))continue;const w=mendTarget({x:c.x,y:c.y});if(!w)continue;comeOut([o],h);orderWork(o.u,w);o.u.nightMend=1;}}
+  if(!G.isNight)for(const u of G.units)u.nightMend=0;
+  // the dead climb out of the mines at night
+  if(G.isNight&&G.time-surgeT>25)for(const b of G.blds)if(b.type==='mine'&&b.done&&(b.surgeN!==G.night)&&Math.random()<.12){
+    b.surgeN=G.night;surgeT=G.time;const n=2+Math.min(4,G.night/6|0);for(let i=0;i<n;i++)addZom('walker',b.x+1+Math.random()*.8,b.y+2.2+Math.random()*.6);
+    toast('The dead are climbing out of the mine!');}
+  // winter: the herds eat hay from your stores
+  if(season()===3){let eat=0;for(const b of G.blds)if(PEN[b.type]&&b.done)eat+=(b.herd||0)*.015;G.f=Math.max(0,G.f-eat*dt);
+    if(G.f<=0&&eat>0&&(hayT+=dt)>=30){hayT=0;const b=G.blds.find(b=>PEN[b.type]&&b.done&&b.herd>0);if(b){b.herd--;toast('No hay left: one of your '+PEN[b.type].n+' starved.');}}}
+  // food beyond what your stores can hold slowly spoils; a granary keeps it
+  const cap=800+G.blds.filter(b=>b.type==='granary'&&b.done).reduce((a,b)=>a+1500+500*lv(b),0);
+  if(G.f>cap){G.f-=(G.f-cap)*.0012*dt;if(G.time-spoilT>240){spoilT=G.time;toast('Food is spoiling: your stores hold '+cap+'. A granary keeps more.');}}
+  // a tavern, bread and a full set of trades keep spirits up
+  {let m=0;if(hasB('tavern'))m+=.06;if(G.bread>0)m+=.03;
+    const tr=new Set(G.units.map(u=>u.trade));if(['builder','logger','miner','farmer'].every(t=>tr.has(t)))m+=.03;
+    if(m&&mood()<85)addMood(m*dt);}
+  // deer in the woods of your lands
+  if(!G.deer)G.deer=[];
+  if((deerT-=dt)<=0){deerT=8;const lands=Object.keys(G.own||{}),max=3+Math.min(12,lands.length*2);
+    if(G.deer.length<max&&!G.isNight&&lands.length){const key=lands[(Math.random()*lands.length)|0],[sx,sy]=landPos(key);
+      for(let k=0;k<30;k++){const x=sx*SEC+((Math.random()*SEC)|0),y=sy*SEC+((Math.random()*SEC)|0);if(G.terr[I(x,y)]!==1)continue;
+        const sp=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,c])=>[x+a,y+c]).find(([a,c])=>walkable(a,c));if(sp){G.deer.push({id:G.id++,x:sp[0]+.5,y:sp[1]+.5,tx:sp[0]+.5,ty:sp[1]+.5,f:1});break;}}}}
+}
+function deerStep(dt){
+  const herd=G.deer||[];
+  for(const d of herd){
+    let fx=0,fy=0,scared=false;
+    for(const u of G.units){const dd=dist(u.x,u.y,d.x,d.y);if(dd<3&&u.trade!=='hunter'||dd<1.6){fx+=(d.x-u.x)/(dd||1);fy+=(d.y-u.y)/(dd||1);scared=true;}}
+    for(const z of G.zom){const dd=Math.abs(z.x-d.x)+Math.abs(z.y-d.y);if(dd<4){fx+=d.x-z.x;fy+=d.y-z.y;scared=true;}}
+    // a frightened deer picks a way out and keeps to it for a moment, instead of re-deciding every frame
+    if(scared&&G.time>(d.fleeT||0)){const l=Math.hypot(fx,fy)||1;d.tx=d.x+fx/l*2.5;d.ty=d.y+fy/l*2.5;d.fleeT=G.time+.8;}
+    else if(!scared&&Math.hypot(d.tx-d.x,d.ty-d.y)<.1&&Math.random()<dt*.25){d.tx=d.x+(Math.random()-.5)*4;d.ty=d.y+(Math.random()-.5)*4;}
+    // deer keep a little room between them
+    let px=0,py=0;for(const o of herd){if(o===d)continue;const dd=Math.hypot(o.x-d.x,o.y-d.y);if(dd<.7){const k=(.7-dd)/.7;px+=(d.x-o.x)/(dd||.01)*k;py+=(d.y-o.y)/(dd||.01)*k;if(!dd)px+=d.id%2?1:-1;}}
+    if(px||py){const nx=d.x+px*dt*.8,ny=d.y+py*dt*.8;if(walkable(fl(nx),fl(ny))){d.x=nx;d.y=ny;}}
+    const dx=d.tx-d.x,dy=d.ty-d.y,l=Math.hypot(dx,dy);
+    if(l>.05){const s=Math.min(l,(scared?2.6:.7)*dt),mx=dx/l*s,my=dy/l*s;
+      let nx=d.x+mx,ny=d.y+my;
+      if(!walkable(fl(nx),fl(ny))){ // slide along whichever way is open, or give up and wander off
+        if(walkable(fl(d.x+mx),fl(d.y))){ny=d.y;}else if(walkable(fl(d.x),fl(d.y+my))){nx=d.x;}
+        else{nx=d.x;ny=d.y;const a=Math.random()*6.28;d.tx=d.x+Math.cos(a)*2;d.ty=d.y+Math.sin(a)*2;d.fleeT=G.time+.8;}}
+      const mvx=nx-d.x,moved=Math.abs(mvx)+Math.abs(ny-d.y)>1e-4;d.x=nx;d.y=ny;
+      if(Math.abs(mvx)>s*.35&&G.time-(d.turnT||-9)>.5){const f=mvx<0?-1:1;if(f!==d.f){d.f=f;d.turnT=G.time;}}
+      if(moved)d.mv=G.time;}
+  }
+  // hunters close in and take their deer
+  for(const u of G.units){if(u.trade!=='hunter'||!u.hunt)continue;const d=(G.deer||[]).find(o=>o.id===u.hunt);
+    if(!d){u.hunt=null;if(u.job&&u.job.k==='move'){u.job=null;u.path=[];}continue;}
+    if(dist(u.x,u.y,d.x,d.y)<2.3){G.deer=G.deer.filter(o=>o!==d);const food=Math.round(28*tradeK(u,'hunter'));G.f+=food;u.xp=(u.xp||0)+4;
+      ring(d.x,d.y,.5,'#c0201a');sfx('ready',u.x,u.y);u.hunt=null;u.job=null;u.path=[];u.think=.5;
+      if(onScreen(u))toast(nameOf(u)+' brought down a deer: +'+food+' food.');}
+    else if(G.time-(u.huntT||0)>2.5&&u.job&&u.job.k==='move'){u.huntT=G.time;orderMove(u,d.x+(u.x<d.x?-1.2:1.2),d.y);}}
+}
+let xpT=0;
+function skillTick(dt){
+  for(const u of G.units){if(u.type!=='villager'||!u.trade||u.path.length)continue;const j=u.job;if(!j)continue;
+    const working=j.k==='gather'||j.k==='farm'||(j.k==='build'&&u.trade==='builder');if(!working)continue;
+    const was=skillOf(u);u.xp=(u.xp||0)+dt;const now=skillOf(u);
+    if(now>was){ring(u.x,u.y,.5,'#ffd25a');if(onScreen(u))toast(nameOf(u)+' is now a '+SKILL[now].toLowerCase()+' '+TRADE[u.trade].n.toLowerCase()+'.');}}
+}
+const _stepT=step;
+step=function(dt){
+  const r=_stepT.apply(this,arguments);
+  try{if(G&&!G.over&&!titleOn){skillTick(dt);deerStep(dt);if((tk-=dt)<=0){townTick(1-tk);tk=1;}}}catch(e){glitch('town',e);}
+  return r;
+};
+/* summer dry spells, and survivors drawn to a happy town */
+const _dawnT=dawn;
+dawn=function(){
+  const r=_dawnT.apply(this,arguments);
+  try{if(season()===1&&Math.random()<.3){G.dryT=G.time+150;META.banner('A dry spell','Fields without a well or pond nearby grow at half speed for a while.','info');}
+    if(hasB('tavern')&&mood()>=70&&people()<popCap()&&Math.random()<.5){const k=theKeep();if(k){const n=1+(Math.random()<.4?1:0),tally={};
+      for(const t of ['builder','logger','miner','farmer'])tally[t]=G.units.filter(u=>u.trade===t).length;
+      const got=[];for(let i=0;i<n&&people()<popCap();i++){const t=Object.keys(tally).sort((a,b)=>tally[a]-tally[b])[0];tally[t]++;
+        const u=addUnit('villager',k.x+1.5+i*.6,k.y+3.6);makeTrade(u,t);roleWork(u);got.push(TRADE[t].n.toLowerCase());}
+      if(got.length)META.banner('Travellers arrive','Word of a cheerful town spreads. A '+got.join(' and a ')+' join you.','info');}}}catch(e){glitch('dawnT',e);}
+  return r;
+};
+/* a feast at the keep, once there is a tavern */
+const _royalT=royalActs;
+royalActs=function(){const out=_royalT.apply(this,arguments);try{if(!G)return out;const one=sel.length===1&&ids.get(sel[0]);
+  if(one&&one.type==='keep'&&hasB('tavern')){const cost={bread:20,meat:10},on=G.feastT&&G.time<G.feastT;
+    out.push({k:'x_feast'+(on?1:0),pic:'tavern',n:on?'Feasting':'Hold a feast',sub:on?Math.ceil(G.feastT-G.time)+'s left':'20 bread, 10 salted meat',tip:'A feast at the tavern: everyone works 20% faster for 3 minutes, and spirits rise.',
+      go:()=>{if(on)return;if(!afford(cost))return toast('A feast needs 20 bread and 10 salted meat. Build a bakery and a smokehouse.');pay(cost);G.feastT=G.time+180;addMood(15);sfx('fanfare');META.banner('A feast!','Bread, meat and ale at the tavern. Everyone works faster.','info');}});}}catch(e){}
+  return out;};
+/* ---- deer drawn in the world ---- */
+const _dp=drawCorpses;
+drawCorpses=function(){const r=_dp.apply(this,arguments);try{if(G&&G.deer&&G.deer.length){
+  const w=SIZE.deer,h=w*84/110;cx.imageSmoothingEnabled=REAL;
+  for(const d of G.deer){if(!isSeen(d.x,d.y))continue;const moving=G.time-(d.mv||-9)<.2,fr=moving?((G.time*6+d.id)|0)%2:((G.time/3+d.id)|0)%3===0?2:3;
+    cx.save();cx.translate(d.x,d.y);cx.scale(d.f||1,1);cx.fillStyle='#0003';cx.beginPath();cx.ellipse(0,-.02,w*.34,w*.07,0,0,7);cx.fill();cx.drawImage(animalImg('deer',fr),-w/2,-h,w,h);cx.restore();}}}catch(e){glitch('deer',e);}
+  return r;};
+/* ---- a little trade badge over each worker's head, with skill stars ---- */
+const BADGE={builder:['#8a6a44','H'],logger:['#a03424','A'],miner:['#4a4a54','P'],farmer:['#6a8a3a','W'],hunter:['#3a5a2a','D'],fisher:['#2c5a7a','F']};
+function badgeGlyph(t,x,y,s){cx.strokeStyle='#f4ead0';cx.fillStyle='#f4ead0';cx.lineWidth=s*.11;cx.lineCap='round';cx.beginPath();
+  if(t==='builder'){cx.moveTo(x-s*.25,y+s*.28);cx.lineTo(x+s*.15,y-s*.12);cx.stroke();cx.fillRect(x,y-s*.34,s*.32,s*.18);}
+  else if(t==='logger'){cx.moveTo(x-s*.25,y+s*.3);cx.lineTo(x+s*.15,y-s*.25);cx.stroke();cx.beginPath();cx.moveTo(x+s*.05,y-s*.3);cx.quadraticCurveTo(x+s*.38,y-s*.25,x+s*.3,y);cx.closePath();cx.fill();}
+  else if(t==='miner'){cx.moveTo(x,y+s*.32);cx.lineTo(x,y-s*.2);cx.stroke();cx.beginPath();cx.moveTo(x-s*.32,y-s*.08);cx.quadraticCurveTo(x,y-s*.42,x+s*.32,y-s*.08);cx.stroke();}
+  else if(t==='farmer'){cx.moveTo(x,y+s*.32);cx.lineTo(x,y-s*.3);cx.stroke();for(const k of[-1,1])for(const j of[0,1]){cx.beginPath();cx.ellipse(x+k*s*.11,y-s*.18+j*s*.2,s*.07,s*.12,k*.5,0,7);cx.fill();}}
+  else if(t==='hunter'){cx.arc(x-s*.1,y,s*.32,-1.2,1.2);cx.stroke();cx.beginPath();cx.moveTo(x-s*.2,y);cx.lineTo(x+s*.34,y);cx.stroke();}
+  else{cx.ellipse(x-s*.05,y,s*.24,s*.12,0,0,7);cx.fill();cx.beginPath();cx.moveTo(x+s*.15,y);cx.lineTo(x+s*.34,y-s*.14);cx.lineTo(x+s*.34,y+s*.14);cx.closePath();cx.fill();}}
+const _drawP=drawPerson;
+drawPerson=function(u){const r=_drawP.apply(this,arguments);try{
+  if(u&&u.trade&&BADGE[u.trade]&&(sel.includes(u.id)||cam.z>=44)&&!u.mil){const s=.3,x=u.x,y=u.y-(REAL?1.45:1.15),[c]=BADGE[u.trade];
+    cx.fillStyle='#1a1010';cx.beginPath();cx.arc(x,y,s*.62,0,7);cx.fill();cx.fillStyle=c;cx.beginPath();cx.arc(x,y,s*.52,0,7);cx.fill();badgeGlyph(u.trade,x,y,s);
+    const st=skillOf(u);for(let i=0;i<st;i++){const sx=x+(i-(st-1)/2)*s*.42,sy=y+s*.72;cx.fillStyle='#ffd25a';cx.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,rr_=k%2?s*.09:s*.2;cx.lineTo(sx+Math.cos(a)*rr_,sy+Math.sin(a)*rr_);}cx.closePath();cx.fill();cx.strokeStyle='#1a1010';cx.lineWidth=.02;cx.stroke();}}}catch(e){}
+  return r;};
+/* ---- the Workers panel ---- */
+const wb=document.createElement('button');wb.id='bWorkers';wb.type='button';wb.textContent='Workers';
+const idleB=$('bIdle');if(idleB)idleB.after(wb);
+const wp=document.createElement('div');wp.id='wkPanel';wp.hidden=true;document.body.append(wp);
+let wpT=0;
+function wpDraw(){if(wp.hidden||!G)return;
+  const rows=TR.map(t=>{const all=G.units.filter(u=>u.trade===t),inside=(G.indoors||[]).filter(o=>o.u&&o.u.trade===t).length,idle=all.filter(u=>!u.job&&!u.path.length).length,m=all.filter(u=>skillOf(u)===2).length;
+    return `<tr><td><i style="background:${BADGE[t][0]}"></i>${TRADE[t].n}s</td><td>${all.length+inside}</td><td>${idle?'<b>'+idle+' idle</b>':'busy'}</td><td>${m?m+' master'+(m>1?'s':''):''}</td><td><button type="button" data-sel="${t}">Select</button>${idle?`<button type="button" data-idle="${t}">Idle</button>`:''}</td></tr>`;}).join('');
+  const g=GD.map(k=>`<span><b>${Math.floor(G[k]||0)}</b> ${GOODS[k]}</span>`).join('');
+  wp.innerHTML=`<h3>Workers <button type="button" class="x" aria-label="Close">×</button></h3><table>${rows}</table><p class="goods">${g}</p><p class="hint">${G.feastT&&G.time<G.feastT?'Feasting: everyone works 20% faster. ':''}${(G.bread||0)>0?'Well fed: bread makes workers 15% faster. ':''}${G.dryT&&G.time<G.dryT?'Dry spell: fields without water grow slowly.':''}</p>`;
+  wp.querySelector('.x').onclick=()=>{wp.hidden=true;};
+  for(const b of wp.querySelectorAll('[data-sel],[data-idle]'))b.onclick=()=>{const t=b.dataset.sel||b.dataset.idle,idle=!!b.dataset.idle;
+    sel=G.units.filter(u=>u.trade===t&&(!idle||(!u.job&&!u.path.length))).map(u=>u.id);place=null;uiT=0;const u=ids.get(sel[0]);if(u&&idle)focus(u);};
+}
+wb.onclick=()=>{wp.hidden=!wp.hidden;wpDraw();};
+setInterval(()=>{if(!wp.hidden){if(titleOn||!G)wp.hidden=true;else wpDraw();}},700);
+/* a dock must touch a pond */
+const _pe=placeError;
+placeError=function(type,x,y){const e=_pe.apply(this,arguments);if(e||type!=='dock')return e;
+  try{return nearWater({type:'dock',x,y},1)?e:'A dock must be built at the edge of a pond';}catch(err){return e;}};
+
 })();
 </script>
 
