@@ -768,6 +768,7 @@ body.real #title .marquee:has(h1.hasLogo){top:calc(env(safe-area-inset-top,0px) 
 @keyframes conIn{0%{opacity:0;transform:translateX(40px)}6%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
 @media (max-height:520px){#conPop{top:auto;bottom:10px;transform-origin:bottom right}}
 </style>
+<style id="scrollFix">html,body{overscroll-behavior:none}#tpanel{overscroll-behavior:contain}#tpanel .card{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overscroll-behavior:contain}</style>
 </head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. A Great Siege mode pits thousands of soldiers against the dead pouring from a mountain gate. Plays with touch or mouse.">
@@ -9108,6 +9109,7 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+  {d:'2026-12-19',t:'fix',h:'What\'s new scrolls properly',b:'Scrolling to the bottom of a long panel such as What\'s new no longer drags the whole game screen down with it.'},
   {d:'2026-12-19',t:'update',h:'PC app: full screen and a locked mouse',b:'The PC app now opens full screen (F11 switches, and your choice is remembered). In full screen on Windows the mouse stays on the game screen, so it can no longer slip onto a second monitor. Alt+Tab lets it go.'},
   {d:'2026-12-19',t:'update',h:'Clearer contract cards',b:'Daily and weekly contracts now show a card with a progress bar at a quarter, half and three quarters done, the rewards you will earn, your other contracts for today and when they reset.'},
   {d:'2026-12-19',t:'update',h:'Trades: builders, miners, farmers and loggers',b:'Villagers now have trades. Builders build and repair, Loggers fell trees, Miners dig stone or ore, Farmers work farms and pens, Hunters stalk deer and Fishers fish. Each has their own look, works 30% faster and sticks to their trade. The keep trains all four, and old saves give everyone the trade that fits their work.'},
