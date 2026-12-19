@@ -15,10 +15,11 @@ function checkForUpdates(){
     autoUpdater.autoDownload=true;
     autoUpdater.autoInstallOnAppQuit=true;
     autoUpdater.on('error',()=>{}); // offline, or no release reachable: just play the installed version
-    autoUpdater.on('update-available',info=>send({state:'downloading',version:info.version,percent:0}));
-    autoUpdater.on('download-progress',p=>send({state:'downloading',version:upState.version,percent:p.percent}));
+    autoUpdater.on('update-available',info=>{if(upState.state==='ready'&&upState.version===info.version)return;send({state:'downloading',version:info.version,percent:0});});
+    autoUpdater.on('download-progress',p=>upState.state==='ready'?0:send({state:'downloading',version:upState.version,percent:p.percent}));
     autoUpdater.on('update-downloaded',info=>{
-      send({state:'ready',version:info.version});
+      const again=upState.state==='ready'&&upState.version===info.version;
+      send({state:'ready',version:info.version});if(again)return;
       if(uiReady)return;
       const opts={type:'info',title:'Ashen Marches',buttons:['Restart now','Later'],defaultId:0,cancelId:1,noLink:true,
         message:'A new version of Ashen Marches ('+info.version+') is ready.',
