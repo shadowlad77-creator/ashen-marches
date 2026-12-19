@@ -1,7 +1,7 @@
 const {app,BrowserWindow,Menu,shell,dialog,ipcMain,screen}=require('electron');
 let mainWin=null;
 const path=require('path');
-// Updates: on start, look for a newer release on GitHub, download it quietly,
+// Updates: on start, every 10 minutes and when the window comes back into focus, look for a newer release on GitHub, download it quietly,
 // then ask the player whether to restart now or let it install when they close the game.
 // The game page shows the news on its title screen (preload.js); an older page that cannot falls back to a plain dialog.
 let upState={state:'none'},uiReady=false;
@@ -26,7 +26,12 @@ function checkForUpdates(){
       const ask=(mainWin&&!mainWin.isDestroyed())?dialog.showMessageBox(mainWin,opts):dialog.showMessageBox(opts);
       ask.then(r=>{if(r.response===0)autoUpdater.quitAndInstall(true,true);}).catch(()=>{});
     });
-    autoUpdater.checkForUpdates().catch(()=>{});
+    // keep looking while the game is open, so every new release downloads and offers a restart, not just the first
+    let lastCheck=0;
+    const check=()=>{if(upState.state==='downloading')return;lastCheck=Date.now();autoUpdater.checkForUpdates().catch(()=>{});};
+    check();
+    setInterval(check,10*60*1000);
+    app.on('browser-window-focus',()=>{if(Date.now()-lastCheck>3*60*1000)check();});
   }catch(e){}
 }
 /* the game opens full screen; if the player leaves full screen with F11, the next start remembers that */
