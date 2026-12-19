@@ -625,7 +625,67 @@ body.padnav :focus{outline:3px solid #ffd25a!important;outline-offset:2px;box-sh
 #omHud.ph{left:8px;transform:none;text-align:left;font-size:11px;max-width:44%;padding:4px 7px}
 #omHud.ph .gems{justify-content:flex-start}
 </style>
-</head><body>
+<style>
+/* ---------- new players: the title menu fits its frame, a "Start here" path, and the guided first night ---------- */
+/* the menu's buttons stay inside the barricade on every screen */
+#title .tmenu{grid-template-columns:minmax(0,1fr);width:min(380px,94vw)}
+#title .tmenu>*{min-width:0}
+#title .tmenu .tpair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#title .tmenu .xslots>button,#title .tmenu .tdiff>button{flex:1 1 0;min-width:0}
+#title .tmenu .xslots>span{flex:none}
+#title .enter.fit{bottom:auto!important;transform:none!important}
+#title .enter.fit .tmenu{transform-origin:50% 0}
+@media (min-width:700px) and (min-height:561px){#title .tmenu{width:min(400px,94vw)}}
+
+/* the Great Siege: the order bar steps aside for the result and leave cards */
+#siege:has(#sgEnd:not([hidden])) .sbot,#siege:has(#sgSure:not([hidden])) .sbot{display:none}
+
+/* Start here */
+#title .tmenu .tstart{grid-column:1/-1;position:relative;margin:4px 0 2px;padding:10px 10px 10px;border:3px solid #120a04;
+  background:linear-gradient(#f2e2b8,#d8c08a);box-shadow:inset 0 2px #fff6d8,inset 0 -3px #a8884a,0 3px 0 #120a04;color:#3a1c08;text-align:center}
+#title .tmenu .tstart .tsk{display:block;font:15px/1 var(--pix);letter-spacing:.06em;color:#8a1a10;margin:0 0 6px}
+#title .tmenu .tstart .tsp{display:flex;justify-content:center;gap:6px;margin:0 0 8px;font:12px/1.2 var(--body,sans-serif);color:#4a2a14}
+#title .tmenu .tstart .tsp span{padding:2px 7px;border:1px solid #8a6a3a;background:#fff4d866;white-space:nowrap}
+#title .tmenu .tstart .tsp span.now{background:#8a1a10;color:#ffe9b8;border-color:#3a0a06}
+#title .tmenu .tstart .tsp span.ok{text-decoration:line-through;opacity:.6}
+#title .tmenu .tstart button.go{width:100%;font-size:22px;color:#ffe9b8;background:#2f6a2a;box-shadow:inset 0 2px #7ac06a,inset 0 -3px #12300e;border:2px solid #120a04;animation:tsGlow 2.4s ease-in-out infinite}
+#title .tmenu .tstart button.go small{display:block;font-size:12px;margin-top:4px;color:#e8f4c8;font-family:var(--body,sans-serif)}
+#title .tmenu .tstart button.skip{width:auto;margin:7px auto 0;display:block;font:13px/1 var(--body,sans-serif);padding:4px 10px;background:none;border:0;box-shadow:none;color:#5a3a1a;text-decoration:underline;text-shadow:none}
+#title .tmenu .tstart button.skip:before,#title .tmenu .tstart button.skip:after{display:none}
+#title .tmenu button.more{grid-column:1/-1;font-size:16px}
+@keyframes tsGlow{50%{filter:brightness(1.15)}}
+
+/* the guided first night */
+#tut{position:fixed;inset:0;z-index:60;pointer-events:none}
+#tut[hidden]{display:none}
+#tut .ring{position:fixed;border:3px solid #ffd25a;border-radius:10px;box-shadow:0 0 0 3px #1a0e06,0 0 22px #ffd25aaa,0 0 0 2000px #0a06041f;transition:left .25s,top .25s,width .25s,height .25s;animation:tutPulse 1.3s ease-in-out infinite;display:none}
+#tut .ring.dot{border-radius:50%}
+#tut .hand{position:fixed;width:34px;height:34px;display:none;font-size:30px;line-height:34px;text-align:center;filter:drop-shadow(0 2px 0 #1a0e06) drop-shadow(0 0 6px #000);animation:tutBob .9s ease-in-out infinite;color:#ffd25a}
+#tut .card{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;pointer-events:auto;
+  background:linear-gradient(#f4e6c0,#dcc48e);color:#2a1606;border:3px solid #120a04;box-shadow:inset 0 2px #fff6d8,inset 0 -3px #a8884a,0 0 0 3px #b8884a,0 0 0 6px #120a04,0 12px 30px #000a;padding:12px 14px 10px;
+  font:15px/1.35 var(--body,'Alegreya Sans',sans-serif);transition:top .3s,bottom .3s}
+#tut .card .k{display:flex;justify-content:space-between;align-items:center;font:13px/1 var(--pix);letter-spacing:.05em;color:#8a1a10;margin-bottom:4px}
+#tut .card .k i{flex:1;height:6px;margin:0 10px;background:#a8884a55;border:1px solid #6a4a22;position:relative;overflow:hidden}
+#tut .card .k i u{position:absolute;left:0;top:0;bottom:0;background:#8a1a10}
+#tut .card h3{margin:0 0 4px;font:24px/1.05 var(--pix);color:#3a1404}
+.real #tut .card h3{font:800 26px/1.05 'Grenze Gotisch',Georgia,serif}
+#tut .card p{margin:0 0 8px}
+#tut .card p b{color:#8a1a10}
+#tut .card .row{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+#tut .card button{font:17px/1 var(--pix);padding:9px 16px;border:2px solid #120a04;background:#8a1a10;color:#ffe9b8;box-shadow:inset 0 2px #d8443a,inset 0 -3px #3a0404;cursor:pointer}
+#tut .card button.alt{background:#6a4a22;box-shadow:inset 0 2px #a8804a,inset 0 -3px #2a1404}
+#tut .card button.quit{margin-right:auto;background:none;border:0;box-shadow:none;color:#5a3a1a;font:13px/1 var(--body,sans-serif);text-decoration:underline;padding:6px 2px}
+#tut .card.big{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)}
+#tut .card .ok{color:#2f6a2a;font-weight:800}
+#tut .card ul{margin:0 0 8px;padding-left:18px}
+#tut .card ul li{margin:2px 0;color:#2a1606;opacity:1}
+#tut .card.mini p.more{display:none}
+@keyframes tutPulse{50%{border-color:#fff4d0;box-shadow:0 0 0 3px #1a0e06,0 0 34px #ffd25a,0 0 0 2000px #0a06041f}}
+@keyframes tutBob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){#tut .ring,#tut .hand,#title .tmenu .tstart button.go{animation:none}}
+body.tutOn #goal{display:none!important}
+
+</style></head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. A Great Siege mode pits thousands of soldiers against the dead pouring from a mountain gate. Plays with touch or mouse.">
 <link rel="stylesheet" href="fonts.css">
@@ -8702,6 +8762,9 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+  {d:'2026-12-19',t:'update',h:'Learn to play: your first night, step by step',b:'New players get a Start here path on the title and a short guided lesson that walks through gathering, building, training soldiers, walls and surviving the first night. Find it again under How to play.'},
+  {d:'2026-12-19',t:'fix',h:'Tidier title menu and Siege results',b:'The title menu now fits inside its frame on every screen and no longer covers the subtitle, and the Great Siege result buttons are no longer hidden behind the order bar on phones.'},
+  {d:'2026-12-19',t:'fix',h:'Smoother title screen and Great Siege',b:'The town behind the title screen and the Great Siege is no longer drawn when it cannot be seen, which saves battery and frame time on phones.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: a tidier setup on phones',b:'On phones the Siege setup is split into Battle, Field and Army tabs with a help button, battlefields show as little paintings of the field with the lord who waits there, and the To battle button stays pinned at the bottom with a summary of your choices.'},
 {d:'2026-12-18',t:'fix',h:'Siege battlefields drawn in the right place',b:'The river and bridge, town ruins, snow, abbey ruins and bogs were drawn off to one side. They now sit where they really block and slow your men.'},
 {d:'2026-12-18',t:'update',h:'The Great Siege: the war',b:'A six-siege campaign where your army carries over, mustering your own army with new crossbowmen and pikemen, siege towers and sappers, rest, scavenge or scout between assaults, a lord for every battlefield, two new battlefields (the ruined abbey and the mire), close-up sword blows, a camp wall that breaks, replays and a photo mode.'},
@@ -13746,4 +13809,308 @@ window.claude?.hot?.snapshot(()=>({G,cam}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
 
+<script>
+/* ================= NEW PLAYERS: a guided first night, a "Start here" path on the title, and fixes from the bug sweep ================= */
+const TUT=(()=>{
+const TK='ashen-tut';   // 'done' or 'skipped' once a player has been through it
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const touch=matchMedia('(pointer:coarse)').matches;
+const tutState=()=>lsGet(TK);
+const Tap=()=>touch?'Tap':'Click';
+// has this player played anything yet?
+function veteran(){
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+    if(/^ashen-(save|last|story|om|siege-camp|daily)/.test(k))return true;}
+    if((+JSON.parse(localStorage.getItem('ashen-renown')||'0'))>0)return true;}catch(e){}
+  return false;
+}
+const campaignStarted=()=>!!lsGet('ashen-tut-camp')||!!lsGet('ashen-save')||!!lsGet('ashen-save-slot2')||!!lsGet('ashen-save-slot3');
+
+/* ---------- fixes from the bug sweep ---------- */
+// 1. the hidden town is no longer drawn behind the title screen and the Great Siege
+const sgEl=()=>document.getElementById('siege');
+const _drawT=draw;
+draw=function(){
+  if(titleOn&&!$('title').classList.contains('gone'))return;
+  const s=sgEl();if(s&&!s.hidden)return;
+  return _drawT.apply(this,arguments);
+};
+// 2. the title menu sits below the name and never covers it; on short screens it shrinks to fit
+function fitTitle(){
+  const t=$('title');if(!t||t.hidden)return;
+  const en=t.querySelector('.enter'),mq=t.querySelector('.marquee'),menu=$('tmenu');if(!en||!mq||!menu)return;
+  en.classList.remove('fit');en.style.top='';menu.style.zoom='';
+  const H=innerHeight,mh=menu.offsetHeight;
+  if(H<=560){   // short landscape screens: the menu sits at the bottom, shrunk if it would run off the top
+    if(mh>H-24)menu.style.zoom=Math.max(.55,(H-24)/mh).toFixed(3);return;}
+  const top=mq.getBoundingClientRect().bottom+26,room=H-top-10;
+  en.classList.add('fit');
+  if(mh<=room)en.style.top=Math.round(top+(room-mh)*.3)+'px';
+  else{en.style.top=Math.round(top)+'px';menu.style.zoom=Math.max(.7,room/mh).toFixed(3);}
+}
+addEventListener('resize',()=>{if(titleOn)requestAnimationFrame(fitTitle);});
+if(document.fonts)document.fonts.ready.then(()=>{if(titleOn)fitTitle();});
+
+/* ---------- the title: Start here ---------- */
+let more=false;
+const HIDE_NEW=['nhorde','siege','daily','deeds','story','custom','march','war'];
+const _tmT=titleMenu;
+titleMenu=function(focusKey){
+  _tmT(focusKey);
+  try{dressMenu(focusKey);}catch(e){glitch('tut-menu',e);}
+  requestAnimationFrame(fitTitle);
+};
+function dressMenu(focusKey){
+  const menu=$('tmenu');if(!menu)return;
+  const st=tutState(),vet=veteran(),fresh_=!st&&!vet,stepTwo=st==='done'&&!campaignStarted();
+  if(fresh_||stepTwo){
+    const box=document.createElement('div');box.className='tstart';
+    const steps=[['Learn to play',st==='done'],['First campaign',campaignStarted()],['Everything else',false]];
+    const now=steps.findIndex(s=>!s[1]);
+    box.innerHTML='<span class="tsk">'+(fresh_?'New here? Start here':'Next step')+'</span><div class="tsp">'+steps.map((s,i)=>'<span class="'+(s[1]?'ok':i===now?'now':'')+'">'+(i+1)+'. '+s[0]+'</span>').join('')+'</div>';
+    const go=document.createElement('button');go.type='button';go.className='go';go.dataset.key='tut';
+    if(fresh_){go.innerHTML='Learn to play<small>Your first night, step by step · about 5 minutes</small>';go.onclick=()=>{sfx('click');start();};}
+    else{go.innerHTML='Start your first campaign<small>On Easy: nights are kinder while you learn</small>';go.onclick=()=>{sfx('click');lsSet('ashen-tut-camp','1');pickDiff('easy');newFromTitle('campaign');};}
+    box.append(go);
+    if(fresh_){const sk=document.createElement('button');sk.type='button';sk.className='skip';sk.textContent='I know how to play, show me everything';
+      sk.onclick=()=>{lsSet(TK,'skipped');more=true;titleMenu('ncampaign');};box.append(sk);}
+    menu.prepend(box);
+    // the save slots sit above, so the Start here box comes right after them
+    const slots=menu.querySelector('.xslots');if(slots)slots.after(box);
+  }
+  if(fresh_&&!more){
+    // a brand new player sees the few things that matter; the rest waits behind one button
+    let hid=0;
+    for(const k of HIDE_NEW){const b=menu.querySelector('[data-key="'+k+'"]');if(!b)continue;b.hidden=true;hid++;
+      const pr=b.parentElement;if(pr&&pr!==menu&&[...pr.children].every(c=>c.hidden))pr.hidden=true;}
+    // a pair left with one button stretches it across
+    for(const pr of menu.querySelectorAll('.tpair')){const vis=[...pr.children].filter(c=>!c.hidden);if(vis.length===1)vis[0].style.gridColumn='1/-1';}
+    if(hid){const m=document.createElement('button');m.type='button';m.className='more';m.dataset.key='more';m.textContent='More ways to play ('+hid+')';
+      m.onclick=()=>{more=true;titleMenu('more');};
+      const how=menu.querySelector('[data-key="how"]');const anchor=how&&how.parentElement!==menu?how.parentElement:how;
+      if(anchor)anchor.before(m);else menu.append(m);}
+  }
+  const f=focusKey&&menu.querySelector('[data-key="'+focusKey+'"]:not([hidden])');
+  if(f)f.focus({preventScroll:true});else if(fresh_){const g=menu.querySelector('[data-key="tut"]');if(g&&(!document.activeElement||!menu.contains(document.activeElement)||document.activeElement.hidden))g.focus({preventScroll:true});}
+}
+// How to play also offers the lesson, for anyone who wants it again
+const _tpT=titlePanel;
+titlePanel=function(which){
+  _tpT(which);
+  if(which==='set'){const st=$('tpBody').querySelector('.stack')||$('tpBody');
+    const b=document.createElement('button');b.type='button';b.textContent=tutState()==='done'?'Replay the tutorial':'Play the tutorial';
+    b.onclick=()=>{sfx('click');start();};st.append(b);return;}
+  if(which!=='how')return;
+  const body=$('tpBody');
+  // on a phone or tablet the keyboard and controller lists are noise
+  if(touch&&!(navigator.getGamepads&&[...navigator.getGamepads()].some(Boolean)))for(const li of body.querySelectorAll('li'))if(/^(Keys|Controller)/.test(li.textContent.trim()))li.remove();
+  const b=document.createElement('button');b.type='button';b.className='main';b.textContent=tutState()==='done'?'Play the lesson again':'Learn to play, step by step';
+  b.style.cssText='width:100%;margin:0 0 10px';b.onclick=()=>{sfx('click');start();};body.prepend(b);
+};
+
+/* ---------- the guided first night ---------- */
+const root=document.createElement('div');root.id='tut';root.hidden=true;
+root.innerHTML='<div class="ring"></div><div class="hand" aria-hidden="true">&#9660;</div><div class="card" role="dialog" aria-live="polite" aria-labelledby="tutH"><div class="k"><span class="n"></span><i><u></u></i><span class="t"></span></div><h3 id="tutH"></h3><div class="txt"></div><div class="row"></div></div>';
+document.body.append(root);
+const ring=root.querySelector('.ring'),hand=root.querySelector('.hand'),card=root.querySelector('.card');
+let T=null,pending=false,timer=0,raf=0;
+
+const vis=el=>{if(!el||el.hidden)return false;const r=el.getBoundingClientRect();return r.width>2&&r.height>2&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&getComputedStyle(el).visibility!=='hidden'&&!!el.offsetParent;};
+const tabBtn=n=>[...$('tabs').children].find(b=>b.textContent.trim()===n);
+const actBtn=n=>{n=n.toLowerCase();return[...$('acts').children].find(b=>{const p=(b.querySelector('.plate')||b).textContent.trim().toLowerCase();return p===n||p==='train '+n;});};
+const keep=()=>G.blds.find(b=>b.type==='keep');
+const home=()=>{const k=keep();if(!k)return;const h=(BT.keep.s||3)/2;cam.x=k.x+h;cam.y=k.y+h+(innerWidth<700?2:0);cam.z=Math.max(cam.z,22);};
+const mine=type=>G.blds.filter(b=>b.type===type&&b.tut);
+const soldiers=()=>G.units.filter(u=>u.type!=='villager'&&UT[u.type]&&u.type!=='king'&&u.type!=='guard');
+const selected=()=>sel.map(i=>ids.get(i)).filter(Boolean);
+function nearTree(){
+  const k=keep();if(!k)return null;let best=null,bd=1e9;
+  for(let r=2;r<14&&!best;r++)for(let y=k.y-r;y<=k.y+r;y++)for(let x=k.x-r;x<=k.x+r;x++){
+    const t=G.terr[I(x,y)];if(t!==1&&t!==2)continue;const d=Math.hypot(x-k.x,y-k.y);if(d<bd){bd=d;best={x:x+.5,y:y+.5};}}
+  return best;
+}
+// a place in the world, as a point on the screen
+function onScreen(wx,wy){const r=cv.getBoundingClientRect();return{x:r.left+r.width/2+(wx-cam.x)*cam.z,y:r.top+r.height/2+(wy-cam.y)*cam.z};}
+function worldBox(wx,wy,s){const p=onScreen(wx,wy),h=Math.max(22,s*cam.z/2);return{x:p.x-h,y:p.y-h,w:h*2,h:h*2,dot:true};}
+function build(type,name,tab){   // the target for a "build this" step
+  if(place===type)return null;
+  const b=actBtn(name);if(vis(b))return b;
+  const t=tabBtn(tab);return vis(t)?t:null;
+}
+
+const STEPS=[
+  {h:'Welcome to the Marches',
+   t:()=>'<p>This is <b>your keep</b>. The dead walk at night, so the day is for gathering, building and walling in.</p><p>This lesson takes about five minutes. The night will wait until you are ready.</p>',
+   next:'Show me',big:true},
+  {h:'Look around',
+   t:()=>touch?'<p><b>Drag</b> with one finger to move the view. <b>Pinch</b> to zoom in and out.</p>':'<p>Use <b>WASD</b> or the <b>arrow keys</b>, or push the mouse to the edge of the screen, to move the view. <b>Scroll</b> to zoom.</p><p>Left-drag draws a box to pick several units at once.</p>',
+   enter:()=>{T.cam={x:cam.x,y:cam.y,z:cam.z};},
+   done:()=>Math.hypot(cam.x-T.cam.x,cam.y-T.cam.y)>2.5||Math.abs(cam.z-T.cam.z)>3,next:'Got it',auto:true},
+  {h:'Choose a villager',
+   t:()=>'<p>'+(touch?'Tap':'Click')+' one of your <b>villagers</b> by the keep. Villagers gather, build and farm. Soldiers fight.</p>',enter:home,
+   target:()=>{const v=G.units.find(u=>u.type==='villager'&&!u.mil);return v?worldBox(v.x,v.y,1.4):null;},
+   done:()=>selected().some(u=>u.type==='villager')},
+  {h:'Put them to work',
+   t:()=>'<p>Now '+(touch?'tap':'<b>right-click</b>')+' a <b>tree</b> or a <b>rock</b>. They will chop wood or cut stone and carry it home by themselves.</p>',enter:()=>{const t=nearTree(),v=selected()[0];if(t&&v){const sx=(t.x+v.x)/2,sy=(t.y+v.y)/2;if(Math.abs(sx-cam.x)*cam.z>innerWidth*.35||Math.abs(sy-cam.y)*cam.z>innerHeight*.3){cam.x=sx;cam.y=sy;}}},
+   target:()=>{const t=nearTree();return t?worldBox(t.x,t.y,1.6):null;},
+   done:()=>T.gathered||!!(G.flags&&G.flags.vil),back:2,backIf:()=>!selected().some(u=>u.type==='villager')&&!T.gathered&&!(G.flags&&G.flags.vil)},
+  {h:'Food first: a farm',
+   t:()=>place==='farm'?'<p>Now '+Tap().toLowerCase()+' open ground near the keep to put the farm there.</p>':'<p>Open the <b>Village</b> tab and choose <b>Farm</b>. Farms feed your people.</p>',
+   target:()=>build('farm','Farm','Village'),done:()=>mine('farm').length>0},
+  {h:'Room to grow: a house',
+   t:()=>place==='house'?'<p>'+Tap()+' open ground to build the house.</p>':'<p>Choose <b>House</b> in the Village tab. Every house makes room for more people.</p>',
+   target:()=>build('house','House','Village'),done:()=>mine('house').length>0},
+  {h:'A barracks for soldiers',
+   t:()=>place==='barracks'?'<p>'+Tap()+' open ground for the barracks.</p>':'<p>Choose <b>Barracks</b> in the Village tab. In a real game villagers take a while to build things. Today it goes up at once.</p>',
+   target:()=>build('barracks','Barracks','Village'),done:()=>mine('barracks').some(b=>b.done)},
+  {h:'Train soldiers',
+   t:()=>'<p>'+Tap()+' the <b>barracks</b>, then press <b>Swordsman</b> twice. New soldiers walk out when they are ready.</p>',
+   enter:()=>{T.sw=soldiers().length+G.queue.filter(q=>q.type!=='villager').length;place=null;home();},
+   target:()=>{const b=actBtn('Swordsman');if(vis(b))return b;const br=mine('barracks')[0];return br?worldBox(br.x+BT.barracks.s/2,br.y+BT.barracks.s/2,BT.barracks.s):null;},
+   done:()=>soldiers().length+G.queue.filter(q=>q.type!=='villager').length>=T.sw+2},
+  {h:'Command your army',
+   t:()=>'<p>Press <b>All soldiers</b> to pick every fighter at once. You can also drag a box around them'+(touch?' with Box select':'')+'.</p>',
+   target:()=>vis($('bArmy'))?$('bArmy'):null,done:()=>selected().filter(u=>u.type!=='villager').length>=2},
+  {h:'Send them out',
+   t:()=>'<p>'+(touch?'Tap':'<b>Right-click</b>')+' the ground to <b>march them there</b>. The buttons below give them orders too, like <b>Defend</b> a spot or <b>Hunt</b> the dead.</p>',
+   done:()=>T.sent,back:8,backIf:()=>!selected().some(u=>u.type!=='villager')&&!T.sent},
+  {h:'Wall them out',
+   t:()=>place==='palisade'?'<p><b>Drag</b> a line across a road to the keep. Then press <b>Cancel</b>. You need 4 pieces.</p><p>'+Math.min(4,mine('palisade').length)+' of 4 placed.</p>':'<p>Open the <b>Defence</b> tab and choose <b>Palisade</b>. Walls hold the dead while your soldiers strike.</p>',
+   enter:()=>{sel=[];},
+   target:()=>build('palisade','Palisade','Defence'),done:()=>mine('palisade').length>=4},
+  {h:'Night is coming',
+   t:()=>'<p>When dusk falls, <b>red skulls</b> at the edge of the screen show where the dead are coming from. Villagers run inside by themselves.</p><p>Keep your soldiers between the dead and the keep. Archers on walls and towers shoot further.</p>',
+   enter:()=>{place=null;sel=[];},next:'Bring on the night',big:true,
+   leave:()=>{T.night=true;G.clock=Math.min(G.clock,14);}},
+  {h:'Survive the night',
+   t:()=>'<p>Hold out until dawn. Select soldiers and '+(touch?'tap':'right-click')+' the dead to attack them. Press <b>Pause</b> any time to think.</p>',
+   mini:true,done:()=>G.night>=1&&!G.isNight},
+];
+
+function start(){
+  pending=true;more=true;
+  $('tpanel').hidden=true;
+  pickMode('campaign');pickDiff('easy');fresh=true;leaveTitle();$('bStart').onclick();
+}
+const _ngT=newGame;
+newGame=function(){
+  T=null;_ngT.apply(this,arguments);
+  if(!pending){T=null;hide();return;}
+  pending=false;
+  G.tut=1;G.guide=-1;G.intro=0;G.pendingEvent=null;G.flags||(G.flags={});delete G.flags.vil;delete G.flags.army;
+  G.w=Math.max(G.w,400);G.s=Math.max(G.s,150);G.f=Math.max(G.f,250);
+  T={i:-1,gathered:false,sent:false,night:false,cam:null};
+  setTimeout(()=>go(0),400);
+};
+// the lesson never touches your real saves
+const _saveT=save;save=function(){if(G&&G.tut)return;return _saveT.apply(this,arguments);};
+// the autosave timer holds an older copy of save(), so the lesson's town is also kept out at the storage itself
+const _setT=Storage.prototype.setItem;
+Storage.prototype.setItem=function(k,v){if(this===window.localStorage&&typeof G!=='undefined'&&G&&G.tut&&/^ashen-(save|last)/.test(k))return;return _setT.apply(this,arguments);};
+const _resT=resumable;resumable=function(){const r=_resT();return G&&G.tut?r.filter(x=>!x.live):r;};
+const _ogT=orderGather;orderGather=function(u){if(T&&u&&sel.includes(u.id))T.gathered=true;return _ogT.apply(this,arguments);};
+const _omT=orderMove;orderMove=function(u){if(T&&u&&u.type!=='villager')T.sent=true;return _omT.apply(this,arguments);};
+const _goT=giveOrder;giveOrder=function(list,order){if(T&&order!=='stop')T.sent=true;return _goT.apply(this,arguments);};
+const _addT=addBld;addBld=function(type,x,y,done){const b=_addT.apply(this,arguments);if(T&&G&&G.tut&&b){b.tut=1;
+  if(!b.done&&(type==='barracks'||type==='house'||type==='farm')){b.done=true;b.hp=b.max;try{flowDirty=true;}catch(e){}}}return b;};
+
+function active(){return !!(T&&G&&G.tut&&!titleOn&&!G.over);}
+function tick(){
+  if(!T)return;
+  if(!G||!G.tut||G.over){hide();T=null;return;}
+  if(titleOn){root.hidden=true;return;}
+  // before the night: no clock, no raids, no surprises, and enough to build with
+  if(!T.night){
+    G.clock=Math.max(G.clock,120);G.pendingEvent=null;
+    G.w=Math.max(G.w,160);G.s=Math.max(G.s,60);G.f=Math.max(G.f,120);
+    const k=keep();if(k)for(let j=G.zom.length-1;j>=0;j--){const z=G.zom[j];if(Math.hypot(z.x-k.x,z.y-k.y)<18&&!z.home){G.zom.splice(j,1);ids.delete(z.id);}}
+  }else{const k=keep();if(k&&k.hp<k.max*.35)k.hp=k.max*.35;}   // a first night is a lesson, not a defeat
+  const S=STEPS[T.i];if(!S)return;
+  if(S.backIf&&S.backIf()){go(S.back);return;}
+  if(S.done&&S.done()){sfx('ready');go(T.i+1);return;}
+  render();
+}
+function go(i){
+  const prev=STEPS[T.i];if(prev&&prev.leave)prev.leave();
+  if(i>=STEPS.length){win();return;}
+  T.i=i;const S=STEPS[i];if(S.enter)S.enter();T.key='';
+  root.hidden=false;document.body.classList.add('tutOn');render();
+  clearInterval(timer);timer=setInterval(()=>{try{tick();}catch(e){glitch('tut',e);}},250);
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(place_);
+}
+function render(){
+  const S=STEPS[T.i],html=S.t(),key=T.i+'|'+html;
+  if(key===T.key)return;T.key=key;
+  const n=STEPS.length;
+  card.querySelector('.n').textContent='Lesson '+(T.i+1)+' of '+n;
+  card.querySelector('.k u').style.width=Math.round(T.i/n*100)+'%';
+  card.querySelector('.t').textContent='';
+  card.querySelector('h3').textContent=S.h;card.querySelector('.txt').innerHTML=html;
+  card.classList.toggle('big',!!S.big);card.classList.toggle('mini',!!S.mini);
+  const row=card.querySelector('.row');row.replaceChildren();
+  const q=document.createElement('button');q.type='button';q.className='quit';q.textContent='Leave the lesson';q.onclick=quit;row.append(q);
+  if(S.next){const b=document.createElement('button');b.type='button';b.textContent=S.next;b.onclick=()=>{sfx('click');go(T.i+1);};row.append(b);
+    if(S.big)setTimeout(()=>b.focus({preventScroll:true}),30);}
+}
+// keep the ring and the card next to whatever the step points at
+function place_(){
+  if(!T||root.hidden)return;raf=requestAnimationFrame(place_);
+  const S=STEPS[T.i];if(!S)return;
+  let t=null;try{t=S.target?S.target():null;}catch(e){t=null;}
+  let box=null;
+  if(t&&t.getBoundingClientRect){let r=t.getBoundingClientRect();
+    const pr=t.closest('#acts')?$('acts').getBoundingClientRect():{left:0,top:0,right:innerWidth,bottom:innerHeight};
+    if((r.bottom>Math.min(innerHeight,pr.bottom)+2||r.top<Math.max(0,pr.top)-2||r.right>Math.min(innerWidth,pr.right)+2||r.left<Math.max(0,pr.left)-2)&&T.scrolled!==t){T.scrolled=t;try{t.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}r=t.getBoundingClientRect();}
+    box={x:r.left-4,y:r.top-4,w:r.width+8,h:r.height+8};}
+  else if(t)box=t;
+  if(box&&(box.x+box.w<0||box.y+box.h<0||box.x>innerWidth||box.y>innerHeight))box=null;
+  if(box&&!S.big){ring.style.display='block';ring.classList.toggle('dot',!!box.dot);
+    ring.style.left=box.x+'px';ring.style.top=box.y+'px';ring.style.width=box.w+'px';ring.style.height=box.h+'px';
+    hand.style.display='block';const above=box.y>60;hand.style.left=(box.x+box.w/2-17)+'px';
+    hand.style.top=(above?box.y-38:box.y+box.h+4)+'px';hand.innerHTML=above?'&#9660;':'&#9650;';}
+  else{ring.style.display='none';hand.style.display='none';}
+  if(S.big){card.style.top='';card.style.bottom='';card.style.left='';return;}
+  // the card goes to whichever half of the screen the target is not in
+  const top=$('top'),tb=top&&!top.hidden?top.getBoundingClientRect().bottom:0;
+  const vr=cv.getBoundingClientRect();card.style.left=Math.round(vr.left+vr.width/2)+'px';
+  const lower=box?box.y+box.h/2>innerHeight*.5:innerWidth<700;
+  if(lower){card.style.top=Math.round(tb+(innerWidth<700?54:12))+'px';card.style.bottom='auto';}
+  else{card.style.top='auto';card.style.bottom=Math.round(innerHeight*(innerWidth<700?.36:.06))+'px';}
+}
+function hide(){root.hidden=true;document.body.classList.remove('tutOn');clearInterval(timer);cancelAnimationFrame(raf);}
+function quit(){
+  sfx('click');hide();T=null;showTitle();
+}
+function win(){
+  lsSet(TK,'done');T.i=STEPS.length;
+  clearInterval(timer);ring.style.display='none';hand.style.display='none';
+  const show=()=>{
+    if(document.querySelector('.veil:not([hidden])')||(document.getElementById('pcCard')&&!document.getElementById('pcCard').hidden)){setTimeout(show,800);return;}
+    try{sfx('fanfare');}catch(e){}
+    root.hidden=false;card.classList.add('big');card.classList.remove('mini');
+    card.querySelector('.n').textContent='Lesson complete';card.querySelector('.k u').style.width='100%';
+    card.querySelector('h3').textContent='You held the keep!';
+    card.querySelector('.txt').innerHTML='<p class="ok">You know enough to survive. Here is what a real campaign adds:</p><ul>'+
+      '<li>Each night the horde grows, and every fourth night brings a <b>blood moon</b> and a lord of the dead.</li>'+
+      '<li>Clear grave pits to <b>reclaim lands</b>, forge gear at the blacksmith, and study at the library.</li>'+
+      '<li>Win by burning the <b>Plague City</b>. Press <b>Esc</b> or Menu for goals and help any time.</li></ul>'+
+      '<p>Later, try the Great Siege, the Long March and the daily challenge from the title.</p>';
+    const row=card.querySelector('.row');row.replaceChildren();
+    const t=document.createElement('button');t.type='button';t.className='alt';t.textContent='Back to the title';
+    t.onclick=()=>{sfx('click');hide();T=null;showTitle();};
+    const c=document.createElement('button');c.type='button';c.textContent='Start my campaign';
+    c.onclick=()=>{sfx('click');hide();T=null;lsSet('ashen-tut-camp','1');showTitle();pickDiff('easy');newFromTitle('campaign');};
+    row.append(t,c);setTimeout(()=>c.focus({preventScroll:true}),30);
+  };
+  setTimeout(show,2200);
+}
+// coming back to the title mid-lesson puts the lesson away
+const _shT=showTitle;showTitle=function(){if(T){hide();T=null;}return _shT.apply(this,arguments);};
+
+if(titleOn)titleMenu();
+return{start,get T(){return T;},STEPS,fitTitle};
+})();
+
+</script>
 </body></html>
