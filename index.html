@@ -2345,8 +2345,10 @@ function nextWave(){
   toast('Wave '+n+(lords?', led by '+(lords>1?lords+' lords':'the '+BOSSES[bossType(n)].nm):'')+(nests.length?', from the '+[...new Set(nests.map(dirOf))].join(' and '):'')+'.');
 }
 /* every one of the dead that came for you is down */
+let forceWave=0;
 function waveDone(){
-  if(!G.night||G.paid>=G.night||abroad())return;
+  if(!G.night||G.paid>=G.night)return;
+  if(!forceWave){if(G.pending&&G.pending.length)return;let left=0;for(const z of G.zom)if(!z.home)left++;if(left>Math.max(3,Math.round(nightSize(G.night)*.1)))return;}
   const n=G.paid=G.night,loot={w:20+n*6,s:15+n*5,f:20+n*5};
   if(n%3===0)loot.ag=8+n;if(n%6===0)loot.au=6+(n/2|0);if(n%10===0)loot.mi=n;
   if(pk('plenty'))for(const k in loot)loot[k]=Math.round(loot[k]*(1+.3*pk('plenty')));
@@ -2467,7 +2469,7 @@ function stepTurn(dt){
 function step(dt){
   if(G.over||G.pendingEvent)return;stepExtras(dt);
   G.time+=dt;G.clock-=dt;
-  if(G.clock<=0){if(endless())nextWave();else if(G.isNight){const was=season();G.isNight=false;dawn();G.clock=rules().day;G.raided=false;rollSky();toast('Dawn. Repair, rebuild and push out.'+(season()!==was?' '+SEASONS[season()]+' has come.':''));sfx('horn');}else{nightFall();rollSky();turnBitten();}}
+  if(G.clock<=0){if(endless()){if(G.night>(G.paid||0)&&!G.over){forceWave=1;try{waveDone();}finally{forceWave=0;}}nextWave();}else if(G.isNight){const was=season();G.isNight=false;dawn();G.clock=rules().day;G.raided=false;rollSky();toast('Dawn. Repair, rebuild and push out.'+(season()!==was?' '+SEASONS[season()]+' has come.':''));sfx('horn');}else{nightFall();rollSky();turnBitten();}}
   maybeEvent();
   if(endless())waveDone();
   else if(rules().raids&&!G.isNight&&G.night&&!G.raided&&G.clock<40){G.raided=true;raid();}
@@ -8065,7 +8067,11 @@ function victory(){
 
 /* ---------- scouting: the dead choose their pits at dawn, and your scouts see which ---------- */
 const nightNests=n=>n<2?2:n<5?3:n<12?4:n<25?5:6;
-const nightSize=n=>endless()?Math.min(Math.round((6+n*4+n*n*.35)*rules().horde),300):Math.min(Math.round((4+n*8+age(n)**2*.3+Math.max(0,n-12)*n*.6)*(n%4===0?1.4:1)*rules().horde*(G.beacon?.65:1)*(G.won?.8:1)),n>=30?460:n>=20?380:300);
+/* a big standing army draws the dead: 1% more for every soldier past 30, up to +60% */
+const drawn=()=>{let n=0;for(const u of G.units)if(u.type!=='villager'&&u.type!=='king'&&u.type!=='guard')n++;return 1+Math.min(.6,Math.max(0,n-30)*.01);};
+/* the difficulty multiplier is applied after the cap, so Easy and Nightmare stay apart late on */
+const HCAP={easy:300,normal:450,nightmare:550};
+const nightSize=n=>endless()?Math.min(Math.round((6+n*4+n*n*.35)*rules().horde*drawn()),HCAP[G.diff]||450):Math.round(Math.min((4+n*8+age(n)**2*.3+Math.max(0,n-12)*n*.6)*(n%4===0?1.4:1)*(G.beacon?.65:1)*(G.won?.8:1),n>=30?460:n>=20?380:300)*rules().horde*drawn());
 function tonight(){
   const n=G.night+1;
   if(!G.plan||G.plan.night!==n)G.plan={night:n,nests:pickNests(nightNests(n)).map(b=>b.id)};
@@ -8762,6 +8768,9 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+  {d:'2026-12-19',t:'update',h:'Balance: a fairer fight late on',b:'Easy, Normal and Nightmare now stay different all game, and a huge standing army draws more of the dead (1% more per soldier past 30). Endless horde waves grow to 450 on Normal and 550 on Nightmare.'},
+  {d:'2026-12-19',t:'fix',h:'Endless horde rewards keep coming',b:'A wave now counts as beaten once 90% of its dead are down, or when the next wave arrives and your keep still stands, so stragglers outside your walls no longer block wave rewards and boons.'},
+  {d:'2026-12-19',t:'fix',h:'Great Siege: bigger armies get a stronger camp',b:'The camp holds out half as long again for a Host and two and a half times as long for a Legion, so a bigger army is no longer harder to win with.'},
   {d:'2026-12-19',t:'update',h:'Learn to play: your first night, step by step',b:'New players get a Start here path on the title and a short guided lesson that walks through gathering, building, training soldiers, walls and surviving the first night. Find it again under How to play.'},
   {d:'2026-12-19',t:'fix',h:'Tidier title menu and Siege results',b:'The title menu now fits inside its frame on every screen and no longer covers the subtitle, and the Great Siege result buttons are no longer hidden behind the order bar on phones.'},
   {d:'2026-12-19',t:'fix',h:'Smoother title screen and Great Siege',b:'The town behind the title screen and the Great Siege is no longer drawn when it cannot be seen, which saves battery and frame time on phones.'},
@@ -12798,7 +12807,7 @@ function startBattle(){
   n=0;free=[];nextUid=1;alive.fill(0);armed=false;armedV=false;boxMode=false;boxR=null;paused_=false;speed_=1;syncCtl();
   B={size:SIZES[pick.size],diff:DIFFS[pick.diff],sizeKey:pick.size,diffKey:pick.diff,t:0,wave:0,kills:0,lost:0,knightKills:0,regs:[],packs:[],pack:null,arrows:[],fires:[],burns:[],bursts:[],fx:[],towers:[],hfire:[],rec:[],recT:0,bossT:4,ward:0,shifted:-1,scout:0,replay:null,bossName:null,bossArt:null,log:[],killer:-1,kreg:-1,hard:1,raidT:8,wallHp:0,wallMax:0,built:0,routThis:0,punch:null,wx:null,obs:[],globs:[],clouds:[],boulders:[],fallen:[],champs:[],cats:[],renown:0,supplies:60,horns:2,up:{},prep:true,build:null,frenzy:0,burT:12,stuck:[],
     fire:2,camp:0,campMax:0,lull:0,plan:null,acc:0,regT:0,countT:0,deadN:0,armyN:0,boss:null,bossMax:1,shake:0,rally:0,over:false,intro:5,hintDone:false};
-  B.campMax=B.camp=Math.round(40+B.size.a*.04);
+  B.campMax=B.camp=Math.round((40+B.size.a*.04)*({host:1.5,legion:2.5}[B.sizeKey]||1));
   B.campaign=!!pick.camp;B.map=MAPS[B.campaign?campStage():pick.map]||MAPS.maw;B.endless=!B.campaign&&!!pick.endless;B.rpk=300/B.size.a;applyHonours();
   field=getField();
   decal=document.createElement('canvas');decal.width=WW*S;decal.height=WH*S;dq=decal.getContext('2d');
