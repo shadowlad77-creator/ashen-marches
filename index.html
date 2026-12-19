@@ -685,7 +685,35 @@ body.padnav :focus{outline:3px solid #ffd25a!important;outline-offset:2px;box-sh
 @media (prefers-reduced-motion:reduce){#tut .ring,#tut .hand,#title .tmenu .tstart button.go{animation:none}}
 body.tutOn #goal{display:none!important}
 
-</style></head><body>
+</style><style>
+/* LOGO: knightly, rotting title name (realistic look only) */
+.marquee h1 .lgTxt{display:inline}
+.marquee h1 svg.logo{display:none}
+body.real #title .marquee h1.hasLogo{font-size:0;line-height:0;text-shadow:none}
+body.real #title .marquee h1.hasLogo .lgTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.real #title .marquee h1.hasLogo svg.logo{display:block;margin:0 auto;overflow:visible;width:min(96vw,calc(clamp(52px,13vmin,112px)*5.4));height:auto}
+@media (max-height:460px){body.real #title .marquee h1.hasLogo svg.logo{width:min(96vw,300px)}}
+body.real #title:not(.gone) .marquee h1.hasLogo{animation:tIn .9s ease-out both,lgGlow 4s ease-in-out 1s infinite}
+@keyframes lgGlow{0%,100%{filter:drop-shadow(0 0 8px #ff6a2a33) drop-shadow(0 0 2px #000)}50%{filter:drop-shadow(0 0 18px #ff6a2a99) drop-shadow(0 0 30px #6aff2a22) drop-shadow(0 0 2px #000)}}
+svg.logo .drip{transform-box:fill-box;transform-origin:50% 0;animation:lgDrip 7s ease-in-out infinite}
+svg.logo .drop{transform-box:fill-box;animation:lgDrop 7s ease-in infinite}
+@keyframes lgDrip{0%,100%{transform:scaleY(.72)}55%{transform:scaleY(1)}62%{transform:scaleY(.8)}}
+@keyframes lgDrop{0%,56%{transform:translateY(0);opacity:0}58%{opacity:1}80%{transform:translateY(70px);opacity:1}86%,100%{transform:translateY(90px);opacity:0}}
+svg.logo .eyes{animation:lgEyes 3.6s ease-in-out infinite}
+@keyframes lgEyes{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){svg.logo .drip,svg.logo .drop{animation:none}svg.logo .drop{opacity:0}}
+/* the strapline: a riband with sword ends */
+body.real #title .marquee h1.hasLogo+p{display:inline-flex;align-items:center;gap:12px;margin-top:0}
+body.real #title .marquee h1.hasLogo+p::before,body.real #title .marquee h1.hasLogo+p::after{content:'';flex:0 0 auto;width:clamp(26px,7vmin,64px);height:10px;
+ background:linear-gradient(#0000 4px,#c8a050 4px,#ffe6a0 5px,#8a6020 6px,#0000 6px),radial-gradient(circle at 50% 50%,#ffd25a 0 3px,#6a3a0c 3.5px 4.5px,#0000 5px);background-size:100% 100%,10px 10px;background-repeat:no-repeat;filter:drop-shadow(0 1px 0 #1a0810)}
+body.real #title .marquee h1.hasLogo+p::before{background-position:0 0,100% 0}
+body.real #title .marquee h1.hasLogo+p::after{background-position:0 0,0 0}
+@media (max-width:520px){body.real #title .marquee h1.hasLogo+p::before,body.real #title .marquee h1.hasLogo+p::after{display:none}}
+body.real #title .marquee:has(h1.hasLogo){top:calc(env(safe-area-inset-top,0px) + 2vh)}
+@media (max-width:520px) and (min-height:600px){body.real #title .marquee h1.hasLogo svg.logo{width:94vw}}
+@media (max-height:800px) and (min-width:700px){body.real #title .marquee h1.hasLogo svg.logo{width:min(96vw,calc(clamp(52px,13vmin,112px)*4.9))}}
+</style>
+</head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. A Great Siege mode pits thousands of soldiers against the dead pouring from a mountain gate. Plays with touch or mouse.">
 <link rel="stylesheet" href="fonts.css">
@@ -8768,6 +8796,7 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+  {d:'2026-12-19',t:'update',h:'A new look for the title',b:'The name on the title screen is now forged gold over a shield and crossed swords, with blood and rot dripping from the letters.'},
   {d:'2026-12-19',t:'update',h:'Balance: a fairer fight late on',b:'Easy, Normal and Nightmare now stay different all game, and a huge standing army draws more of the dead (1% more per soldier past 30). Endless horde waves grow to 450 on Normal and 550 on Nightmare.'},
   {d:'2026-12-19',t:'fix',h:'Endless horde rewards keep coming',b:'A wave now counts as beaten once 90% of its dead are down, or when the next wave arrives and your keep still stands, so stragglers outside your walls no longer block wave rewards and boons.'},
   {d:'2026-12-19',t:'fix',h:'Great Siege: bigger armies get a stronger camp',b:'The camp holds out half as long again for a Host and two and a half times as long for a Legion, so a bigger army is no longer harder to win with.'},
@@ -14122,4 +14151,231 @@ return{start,get T(){return T;},STEPS,fitTitle};
 })();
 
 </script>
+<script>
+/* ---------- LOGO: a knightly, rotting title name drawn as SVG over the real h1 text ---------- */
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const FS=200; // font size in svg units
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+// ink columns of one glyph at its bottom (or top) edge, found on a scratch canvas
+function inkRuns(ch,font,edge){
+  const c=document.createElement('canvas'),W=FS*1.6,H=FS*1.6;c.width=W;c.height=H;const x=c.getContext('2d');
+  x.font=font;x.fillStyle='#000';x.textBaseline='alphabetic';x.fillText(ch,FS*.2,FS*1.1);
+  const d=x.getImageData(0,0,W,H).data,ink=(i,j)=>d[(j*W+i)*4+3]>128;
+  let yEdge=-1;
+  if(edge==='bottom'){for(let j=H-1;j>=0&&yEdge<0;j--)for(let i=0;i<W;i++)if(ink(i,j)){yEdge=j;break;}}
+  else{for(let j=0;j<H&&yEdge<0;j++)for(let i=0;i<W;i++)if(ink(i,j)){yEdge=j;break;}}
+  if(yEdge<0)return null;
+  const row=edge==='bottom'?Math.max(0,yEdge-Math.round(FS*.04)):Math.min(H-1,yEdge+Math.round(FS*.04));
+  const runs=[];let s=-1;for(let i=0;i<=W;i++){const k=i<W&&ink(i,row);if(k&&s<0)s=i;if(!k&&s>=0){runs.push([s-FS*.2,i-FS*.2]);s=-1;}}
+  return {y:yEdge+.5-FS*1.1,runs};
+}
+function build(){
+  const h=document.querySelector('#title .marquee h1');if(!h)return;
+  const name=(h.querySelector('.lgTxt')||h).textContent.trim()||'Ashen Marches';
+  const cs=getComputedStyle(h),fam=cs.fontFamily,font='800 '+FS+'px '+fam;
+  const old=h.querySelector('svg.logo');if(old)old.remove();
+  if(!h.querySelector('.lgTxt')){h.textContent='';const s=document.createElement('span');s.className='lgTxt';s.textContent=name;h.appendChild(s);}
+  const svg=el('svg',{class:'logo','aria-hidden':'true',focusable:'false'});h.appendChild(svg);h.classList.add('hasLogo');
+  svg.style.cssText='position:absolute;visibility:hidden;width:1000px';
+  const T=el('text',{x:0,y:0,'font-size':FS,'font-weight':800},svg);T.style.fontFamily=fam;T.textContent=name;
+  const n=name.length,ext=[];for(let i=0;i<n;i++){try{ext.push(T.getExtentOfChar(i));}catch(e){ext.push({x:0,y:-FS*.8,width:FS*.5,height:FS});}}
+  const tw=T.getComputedTextLength();T.remove();
+  // glyph tops and bottoms
+  const meas=document.createElement('canvas').getContext('2d');meas.font=font;
+  const mm=meas.measureText(name),asc=mm.actualBoundingBoxAscent||FS*.72,desc=mm.actualBoundingBoxDescent||FS*.05;
+  const capTop=-asc,base=0;
+  const D=el('defs',null,svg),uid='lg'+Math.random().toString(36).slice(2,7),U=s=>'url(#'+uid+s+')';
+  // metal: old gold with a dark band, like a polished helm in torchlight
+  const g=el('linearGradient',{id:uid+'g',x1:0,y1:capTop,x2:0,y2:desc,gradientUnits:'userSpaceOnUse'},D);
+  [[0,'#fff8d0'],[.22,'#ffe080'],[.46,'#e0a032'],[.5,'#7a4410'],[.56,'#c88a28'],[.8,'#ffd25a'],[1,'#8a5010']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g));
+  const st=el('linearGradient',{id:uid+'s',x1:0,y1:0,x2:1,y2:0},D);
+  [[0,'#5a6270'],[.45,'#e8eef4'],[.55,'#9aa4b0'],[1,'#3a404a']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},st));
+  const sh=el('linearGradient',{id:uid+'h',x1:0,y1:0,x2:0,y2:1},D);
+  [[0,'#a8201a'],[1,'#4a0808']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},sh));
+  // grime and rot: noise clipped to the letters
+  const cp=el('clipPath',{id:uid+'c'},D);const ct=el('text',{x:0,y:0,'font-size':FS,'font-weight':800},cp);ct.style.fontFamily=fam;ct.textContent=name;
+  const f1=el('filter',{id:uid+'n',x:0,y:0,width:1,height:1,'color-interpolation-filters':'sRGB'},D);
+  el('feTurbulence',{type:'fractalNoise',baseFrequency:'.045 .07',numOctaves:3,seed:7},f1);
+  el('feColorMatrix',{values:'0 0 0 0 .26  0 0 0 0 .36  0 0 0 0 .08  0 0 0 14 -9.1'},f1);
+  const f2=el('filter',{id:uid+'k',x:0,y:0,width:1,height:1,'color-interpolation-filters':'sRGB'},D);
+  el('feTurbulence',{type:'fractalNoise',baseFrequency:'.9',numOctaves:2,seed:3},f2);
+  el('feColorMatrix',{values:'0 0 0 0 .1  0 0 0 0 .03  0 0 0 0 .02  0 0 0 26 -17.6'},f2);
+  const f3=el('filter',{id:uid+'b',x:'-20%',y:'-20%',width:'140%',height:'140%'},D);el('feGaussianBlur',{stdDeviation:10},f3);
+  const left=-FS*.12,right=tw+FS*.12;
+  // where the words split
+  const sp=name.indexOf(' '),mid=sp>0?ext[sp].x+ext[sp].width/2:tw/2,cy=capTop*.5;
+  const back=el('g',null,svg),ecy=capTop-FS*.08;
+  // halo
+  el('ellipse',{cx:mid,cy:ecy+FS*.2,rx:FS*1.2,ry:FS*.9,fill:'#000',opacity:.55,filter:U('b')},back);
+  // ---- crossed longswords behind a heater shield (drawn at FS=200 units) ----
+  const gd=(id,x1,y1,x2,y2,stops,user)=>{const g=el('linearGradient',Object.assign({id:uid+id,x1,y1,x2,y2},user?{gradientUnits:'userSpaceOnUse'}:{}),D);stops.forEach(([o,c,a])=>el('stop',Object.assign({offset:o,'stop-color':c},a!=null?{'stop-opacity':a}:{}),g));};
+  const rg=(id,cx,cy,r,stops)=>{const g=el('radialGradient',{id:uid+id,cx,cy,r},D);stops.forEach(([o,c,a])=>el('stop',Object.assign({offset:o,'stop-color':c},a!=null?{'stop-opacity':a}:{}),g));};
+  gd('bl',0,0,1,0,[[0,'#f4f8fc'],[.5,'#b8c2cc'],[1,'#8a96a2']]);
+  gd('br',0,0,1,0,[[0,'#6a7480'],[1,'#3a424c']]);
+  gd('au',0,0,0,1,[[0,'#fff0a8'],[.45,'#e0a838'],[.55,'#9a6418'],[1,'#e8b848']]);
+  gd('lt',0,0,1,0,[[0,'#2a140a'],[.5,'#5a3418'],[1,'#22100a']]);
+  gd('stl',0,0,1,1,[[0,'#eef2f6'],[.4,'#9aa4b0'],[.6,'#5a626e'],[1,'#c8d0d8']]);
+  rg('gem',.35,.3,.75,[[0,'#ffb0a0'],[.35,'#d0201a'],[1,'#3a0404']]);
+  rg('gmg',.35,.3,.75,[[0,'#e0ffb0'],[.35,'#5ac81a'],[1,'#0a2a04']]);
+  rg('bone',.4,.3,.8,[[0,'#fffaf0'],[.6,'#e0d2b0'],[1,'#9a8660']]);
+  rg('shd',.3,.22,.95,[[0,'#ffffff',.22],[.5,'#ffffff',0],[1,'#000000',.55]]);
+  gd('fl',0,0,1,0,[[0,'#c0281e'],[.5,'#a01c16'],[.5,'#5a0a0c'],[1,'#3a0608']]);
+  function sword(rot,gem){
+    const s=el('g',{transform:`translate(${mid} ${ecy+FS*.28}) rotate(${rot}) scale(${FS*1.25/200})`},back);
+    const S='#0e1014';
+    const bg=el('g',{transform:'translate(0 -104) scale(1 .6) translate(0 104)'},s);
+    // blade: two bevels, a fuller, a sharpened edge line
+    el('path',{d:'M-17 -104 L-15 214 L0 262 L15 214 L17 -104Z',fill:S,stroke:S,'stroke-width':8,'stroke-linejoin':'round'},bg);
+    el('path',{d:'M-16 -104 L-14 214 L0 260 L0 -104Z',fill:U('bl')},bg);
+    el('path',{d:'M16 -104 L14 214 L0 260 L0 -104Z',fill:U('br')},bg);
+    el('path',{d:'M-13 -100 L-11 212 L-1 248',stroke:'#ffffff',opacity:.7,'stroke-width':2,fill:'none'},bg);
+    el('path',{d:'M0 -100 L0 168',stroke:'#2a3038','stroke-width':7,'stroke-linecap':'round'},bg);
+    el('path',{d:'M-2 -98 L-2 164',stroke:'#e8eef4','stroke-width':1.6,opacity:.8},bg);
+    // maker's mark and runes near the guard
+    el('path',{d:'M-6 -78 h12 M0 -84 v12 M-5 -58 l5 -6 l5 6 M-5 -44 h10',stroke:'#d8a040','stroke-width':2,fill:'none'},bg);
+    // battle nicks
+    [[-15,40,1],[15,92,-1],[-14,150,1],[14,180,-1]].forEach(([x,y,d])=>el('path',{d:`M${x} ${y-5} l${d*6} 5 l${-d*6} 5Z`,fill:S},bg));
+    // rust and old blood towards the point
+    [[6,20,3],[-8,120,2.5],[9,140,2]].forEach(([x,y,r])=>el('circle',{cx:x,cy:y,r,fill:'#7a3a14',opacity:.7},bg));
+    el('path',{d:'M-14 170 C-6 176 6 166 14 176 L14 214 L0 258 L-14 214Z',fill:'#6a0808',opacity:.75},bg);
+    el('path',{d:'M-10 176 v18 M4 172 v26',stroke:'#3a0404','stroke-width':3,'stroke-linecap':'round',opacity:.8},bg);
+    // ricasso
+    el('rect',{x:-19,y:-114,width:38,height:14,rx:2,fill:U('br'),stroke:S,'stroke-width':4},s);
+    // crossguard: swept quillons with ball ends
+    el('path',{d:'M-80 -132 C-60 -116 -30 -112 -14 -118 L-14 -108 L14 -108 L14 -118 C30 -112 60 -116 80 -132 C86 -120 72 -100 46 -102 C30 -102 22 -100 14 -96 L-14 -96 C-22 -100 -30 -102 -46 -102 C-72 -100 -86 -120 -80 -132Z',fill:U('au'),stroke:S,'stroke-width':5,'stroke-linejoin':'round'},s);
+    el('path',{d:'M-74 -124 C-56 -110 -32 -106 -16 -110 M74 -124 C56 -110 32 -106 16 -110',stroke:'#fff4c0','stroke-width':2,fill:'none',opacity:.8},s);
+    [[-84,-136],[84,-136]].forEach(([x,y])=>{el('circle',{cx:x,cy:y,r:9,fill:U('au'),stroke:S,'stroke-width':4},s);el('circle',{cx:x-3,cy:y-3,r:2.5,fill:'#fff8d0'},s);});
+    // the guard's centre block with a gem
+    el('path',{d:'M0 -132 L18 -110 L0 -88 L-18 -110Z',fill:U('au'),stroke:S,'stroke-width':5,'stroke-linejoin':'round'},s);
+    el('path',{d:'M0 -122 L9 -110 L0 -98 L-9 -110Z',fill:U(gem),stroke:S,'stroke-width':2.5},s);
+    el('circle',{cx:-3,cy:-114,r:2,fill:'#fff'},s);
+    // grip: leather wrapped in a cross pattern with gold wire bands
+    el('path',{d:'M-11 -132 L-13 -196 L13 -196 L11 -132Z',fill:U('lt'),stroke:S,'stroke-width':5},s);
+    for(let y=-190;y<-134;y+=9){el('path',{d:`M-12 ${y} L12 ${y+7}`,stroke:'#1a0a04','stroke-width':3},s);el('path',{d:`M-12 ${y+2} L12 ${y+9}`,stroke:'#8a5a30','stroke-width':1.5,opacity:.7},s);}
+    [[-136],[-192]].forEach(([y])=>el('rect',{x:-14,y:y-4,width:28,height:8,rx:2,fill:U('au'),stroke:S,'stroke-width':3},s));
+    // wheel pommel with a ring and a gem
+    el('circle',{cx:0,cy:-214,r:22,fill:U('au'),stroke:S,'stroke-width':5},s);
+    el('circle',{cx:0,cy:-214,r:15,fill:'none',stroke:'#7a4a10','stroke-width':3},s);
+    for(let a=0;a<8;a++){const t=a*Math.PI/4;el('circle',{cx:Math.cos(t)*18.5,cy:-214+Math.sin(t)*18.5,r:1.8,fill:'#fff0b0'},s);}
+    el('circle',{cx:0,cy:-214,r:9,fill:U(gem),stroke:S,'stroke-width':2.5},s);
+    el('circle',{cx:-3,cy:-217,r:2.5,fill:'#fff',opacity:.9},s);
+    el('path',{d:'M-6 -238 h12 v-8 h-12Z',fill:U('au'),stroke:S,'stroke-width':3},s);
+  }
+  sword(-42,'gem');sword(42,'gmg');
+  // ---- the shield ----
+  const SW=FS*.92,SH=FS*1.1,sx=mid-SW/2,sy=ecy-SH*.5;
+  const shPath=(i)=>`M${sx+i} ${sy+i} Q${mid} ${sy+i+SH*.06} ${sx+SW-i} ${sy+i} V${sy+SH*.45} C${sx+SW-i} ${sy+SH*.8} ${mid+SW*.18} ${sy+SH*.92-i*.5} ${mid} ${sy+SH-i*1.2} C${mid-SW*.18} ${sy+SH*.92-i*.5} ${sx+i} ${sy+SH*.8} ${sx+i} ${sy+SH*.45}Z`;
+  const outer=shPath(0),inner=shPath(10);
+  el('path',{d:outer,fill:'#000',opacity:.6,transform:'translate(6 10)'},back);
+  el('path',{d:outer,fill:U('stl'),stroke:'#0e1014','stroke-width':8,'stroke-linejoin':'round'},back);
+  const fc=el('clipPath',{id:uid+'sf'},D);el('path',{d:inner},fc);
+  const field=el('g',{'clip-path':U('sf')},back);
+  el('rect',{x:sx,y:sy,width:SW,height:SH,fill:U('fl')},field);
+  // planks and wood grain showing through the paint
+  for(let i=1;i<5;i++){const x=sx+SW*i/5;el('path',{d:`M${x} ${sy} V${sy+SH}`,stroke:'#1a0404','stroke-width':2.5,opacity:.55},field);}
+  for(let i=0;i<22;i++){const x=sx+5+i*SW/22,w=(i*7)%5+2;el('path',{d:`M${x} ${sy} C${x+w} ${sy+SH*.3} ${x-w} ${sy+SH*.6} ${x+w*.5} ${sy+SH}`,stroke:'#000',opacity:.12,'stroke-width':1.2,fill:'none'},field);}
+  // a gold chief with three black crosses
+  el('rect',{x:sx,y:sy,width:SW,height:SH*.2,fill:U('au')},field);
+  el('path',{d:`M${sx} ${sy+SH*.2} H${sx+SW}`,stroke:'#3a2004','stroke-width':3},field);
+  [.22,.5,.78].forEach(f=>{const x=sx+SW*f,y=sy+SH*.115;el('path',{d:`M${x-7} ${y} h14 M${x} ${y-7} v14`,stroke:'#1a0810','stroke-width':4.5,'stroke-linecap':'square'},field);});
+  // claw marks scraped to bare wood, a crack, blood and rot
+  const cx2=sx+SW*.72,cy2=sy+SH*.5;
+  [0,9,18].forEach(o=>{el('path',{d:`M${cx2-14+o} ${cy2-22} Q${cx2-6+o} ${cy2+6} ${cx2-18+o} ${cy2+38}`,stroke:'#c8a070','stroke-width':4,fill:'none','stroke-linecap':'round'},field);
+    el('path',{d:`M${cx2-12+o} ${cy2-20} Q${cx2-4+o} ${cy2+6} ${cx2-16+o} ${cy2+36}`,stroke:'#3a1004','stroke-width':1.5,fill:'none'},field);});
+  el('path',{d:`M${sx+SW*.3} ${sy} l6 ${SH*.12} l-9 ${SH*.08} l8 ${SH*.1} l-5 ${SH*.08}`,stroke:'#120202','stroke-width':3,fill:'none'},field);
+  [[.2,.62,7],[.26,.7,4],[.15,.55,3],[.3,.58,2.5]].forEach(([a,b,r])=>el('circle',{cx:sx+SW*a,cy:sy+SH*b,r,fill:'#4a0204'},field));
+  el('ellipse',{cx:mid,cy:sy+SH*.94,rx:SW*.22,ry:SH*.1,fill:'#4a6a14',opacity:.85},field);
+  el('ellipse',{cx:mid-10,cy:sy+SH*.9,rx:SW*.08,ry:SH*.05,fill:'#7aa02a',opacity:.8},field);
+  el('rect',{x:sx,y:sy,width:SW,height:SH,fill:U('shd')},field);
+  // steel rim highlight and rivets round the edge
+  el('path',{d:inner,fill:'none',stroke:'#0e1014','stroke-width':3},back);
+  el('path',{d:outer,fill:'none',stroke:'#ffffff',opacity:.35,'stroke-width':2,transform:'translate(-1 -1)'},back);
+  try{const tmp=el('path',{d:shPath(5)},svg),TL=tmp.getTotalLength();
+    for(let i=0;i<18;i++){const p=tmp.getPointAtLength(TL*i/18);el('circle',{cx:p.x,cy:p.y,r:3.2,fill:'#e8eef4',stroke:'#0e1014','stroke-width':1.5},back);}
+    tmp.remove();}catch(e){}
+  // the skull
+  const k=el('g',{transform:`translate(${mid} ${sy+SH*.47}) scale(${FS*1.3/200})`},back);
+  el('path',{d:'M-34 2 C-40 -40 40 -40 34 2 C34 14 26 16 24 22 L22 30 C14 34 -14 34 -22 30 L-24 22 C-26 16 -34 14 -34 2Z',fill:U('bone'),stroke:'#1a0810','stroke-width':4},k);
+  el('path',{d:'M-20 -26 q-4 10 2 16 l-4 6 M10 -30 l4 8 l-4 6',stroke:'#5a4630','stroke-width':1.8,fill:'none'},k);
+  // brow and sockets
+  el('path',{d:'M-27 -2 C-26 -14 -6 -14 -4 -4 C-4 6 -10 12 -16 12 C-24 12 -28 6 -27 -2Z',fill:'#140806'},k);
+  el('path',{d:'M27 -2 C26 -14 6 -14 4 -4 C4 6 10 12 16 12 C24 12 28 6 27 -2Z',fill:'#140806'},k);
+  const ey=el('g',{class:'eyes'},k);
+  el('circle',{cx:-15,cy:1,r:5,fill:'#9aff3a'},ey);el('circle',{cx:15,cy:1,r:5,fill:'#9aff3a'},ey);
+  el('circle',{cx:-15,cy:1,r:9,fill:'#9aff3a',opacity:.25},ey);el('circle',{cx:15,cy:1,r:9,fill:'#9aff3a',opacity:.25},ey);
+  el('path',{d:'M-28 -12 C-18 -18 -8 -16 -3 -8 M28 -12 C18 -18 8 -16 3 -8',stroke:'#fffaf0','stroke-width':2,fill:'none',opacity:.8},k);
+  el('path',{d:'M0 12 C-5 16 -6 21 -3 22 L0 20 L3 22 C6 21 5 16 0 12Z',fill:'#140806'},k);
+  el('path',{d:'M-24 14 C-18 18 -14 18 -10 16 M24 14 C18 18 14 18 10 16',stroke:'#8a7650','stroke-width':1.8,fill:'none'},k);
+  // teeth
+  el('path',{d:'M-17 24 H17 V33 H-17Z',fill:'#140806'},k);
+  for(let i=0;i<6;i++){const x=-16+i*5.4;el('rect',{x:x+.4,y:24,width:4.6,height:i==2?5:7.5,rx:1,fill:'#f4ecd8',stroke:'#1a0810','stroke-width':1},k);}
+  el('path',{d:'M-20 34 C-12 40 12 40 20 34 L18 40 C10 44 -10 44 -18 40Z',fill:U('bone'),stroke:'#1a0810','stroke-width':3},k);
+  // the letters: shadow, dark edge, rim, metal
+  const txt=(a)=>{const t=el('text',Object.assign({x:0,y:0,'font-size':FS,'font-weight':800,'stroke-linejoin':'round'},a),svg);t.style.fontFamily=fam;t.textContent=name;return t;};
+  txt({fill:'#000',stroke:'#000','stroke-width':26,transform:'translate(0 10)',opacity:.75});
+  txt({fill:'#1a0810',stroke:'#1a0810','stroke-width':24});
+  txt({fill:'#6a3a0c',stroke:'#6a3a0c','stroke-width':11});
+  txt({fill:'none',stroke:'#ffe9a8','stroke-width':4,opacity:.55,transform:'translate(-1 -2)'});
+  txt({fill:U('g')});
+  const dirt=el('g',{'clip-path':U('c')},svg);
+  el('rect',{x:left,y:capTop-20,width:right-left,height:asc+desc+40,filter:U('n'),opacity:.7},dirt);
+  el('rect',{x:left,y:capTop-20,width:right-left,height:asc+desc+40,filter:U('k'),opacity:.75},dirt);
+  // sword nicks and cracks
+  const cr=el('g',{stroke:'#2a1006','stroke-width':3,fill:'none','stroke-linecap':'round'},dirt);
+  [[.08,.3],[.46,.18],[.6,.62],[.86,.25]].forEach(([a,b],i)=>{const x=left+(right-left)*a,y=capTop+asc*b;
+    el('path',{d:`M${x} ${y} l${10+i*3} ${18} l-6 ${12} l${14} ${16}`},cr);});
+  // drips: blood and green rot running off the bottoms of the letters
+  const drips=el('g',null,svg);
+  const plan=[[2,'b',1],[4,'g',0],[6,'b',0],[8,'g',0],[10,'b',1],[12,'g',1]];
+  let lowest=base+desc,di=0;
+  for(const [ci,kind,which] of plan){
+    if(ci>=n||name[ci]===' ')continue;
+    const r=inkRuns(name[ci],font,'bottom');if(!r||!r.runs.length)continue;
+    const run=r.runs[Math.min(which?r.runs.length-1:0,r.runs.length-1)],x=ext[ci].x+(run[0]+run[1])/2,w=Math.max(10,Math.min(26,(run[1]-run[0])*.7)),y=r.y;
+    const L=FS*(.16+((ci*37)%5)*.05),col=kind==='b'?['#8a0e0e','#d83a2a']:['#4a6a14','#9ad83a'];
+    const dg=el('g',{class:'drip',style:`animation-delay:${-di*1.3}s`},drips);
+    el('path',{d:`M${x-w*.8} ${y-6} Q${x-w*.5} ${y+4} ${x-w*.3} ${y+L*.5} L${x-w*.3} ${y+L-w*.4} A${w*.42} ${w*.42} 0 1 0 ${x+w*.3} ${y+L-w*.4} L${x+w*.3} ${y+L*.45} Q${x+w*.5} ${y+4} ${x+w*.8} ${y-6}Z`,fill:col[0],stroke:'#1a0810','stroke-width':4},dg);
+    el('path',{d:`M${x-w*.12} ${y+4} L${x-w*.12} ${y+L*.8}`,stroke:col[1],'stroke-width':3,'stroke-linecap':'round',opacity:.8},dg);
+    const dp=el('circle',{class:'drop',cx:x,cy:y+L+w*.1,r:w*.28,fill:col[0],stroke:'#1a0810','stroke-width':3,style:`animation-delay:${-di*1.3}s`},drips);
+    lowest=Math.max(lowest,y+L+w*.5);di++;
+  }
+  // a rotting hand hooked over the top of the M, and an arrow stuck in the A
+  const mi=name.indexOf('M');
+  if(mi>=0){const r=inkRuns('M',font,'top');if(r&&r.runs.length){
+    const run=r.runs[r.runs.length-1],x=ext[mi].x+(run[0]+run[1])/2,y=r.y,s=FS/200;
+    const hd=el('g',{transform:`translate(${x} ${y+2}) scale(${s})`},svg);
+    // back of the hand just above the letter, rotten and torn to the bone
+    el('path',{d:'M-46 2 C-48 -14 -38 -30 -22 -36 C-10 -42 14 -42 28 -34 C42 -26 46 -12 44 2Z',fill:'#5e7a3a',stroke:'#1a0810','stroke-width':5},hd);
+    el('path',{d:'M-14 -34 C-6 -24 4 -24 12 -32 C8 -18 -4 -16 -14 -34Z',fill:'#e8dcc0',stroke:'#1a0810','stroke-width':3},hd);
+    el('path',{d:'M-30 -16 q8 -6 14 2 M18 -20 q8 0 12 8',stroke:'#3a4a20','stroke-width':4,fill:'none'},hd);
+    el('path',{d:'M-24 -26 q6 -4 10 0',stroke:'#8a1010','stroke-width':4,fill:'none'},hd);
+    // four fingers hooked over the edge, with claws
+    [[-38,30,-12],[-14,40,-4],[10,40,4],[33,30,12]].forEach(([fx,len,rot],i)=>{const fg=el('g',{transform:`rotate(${rot} ${fx} 0)`},hd);
+      el('path',{d:`M${fx-6} -4 C${fx-7} ${len*.4} ${fx-6} ${len*.8} ${fx-3} ${len} L${fx+3} ${len} C${fx+6} ${len*.8} ${fx+6} ${len*.4} ${fx+6} -4Z`,fill:i%2?'#6a8a40':'#58743a',stroke:'#1a0810','stroke-width':4},fg);
+      el('path',{d:`M${fx-5} ${len*.45} h10`,stroke:'#3a4a20','stroke-width':3},fg);
+      el('path',{d:`M${fx-3} ${len-1} L${fx} ${len+11} L${fx+4} ${len-1}Z`,fill:'#e8dcc0',stroke:'#1a0810','stroke-width':2.5},fg);});
+    // knuckles
+    [-38,-14,10,33].forEach(fx=>el('ellipse',{cx:fx,cy:-2,rx:7,ry:5,fill:'#7a9a4a',stroke:'#1a0810','stroke-width':3},hd));
+  }}
+  const ai=name.indexOf('A');
+  if(ai>=0){const x=ext[ai].x+ext[ai].width*.62,y=capTop+asc*.38,s=FS/200;
+    const ar=el('g',{transform:`translate(${x} ${y}) rotate(-28) scale(${s})`},svg);
+    el('path',{d:'M0 0 L-120 0',stroke:'#1a0810','stroke-width':11,'stroke-linecap':'round'},ar);
+    el('path',{d:'M0 0 L-120 0',stroke:'#8a5a2a','stroke-width':5},ar);
+    el('path',{d:'M-104 0 l-22 -14 l-8 0 l16 14 l-16 14 l8 0Z',fill:'#e8e0d0',stroke:'#1a0810','stroke-width':3},ar);
+    el('path',{d:'M-90 0 l-22 -12 M-90 0 l-22 12',stroke:'#c8301a','stroke-width':4},ar);
+    el('path',{d:'M-6 -9 l10 9 l-10 9',fill:'#5a1010',opacity:.8},ar);
+  }
+  const top=Math.min(cy-FS*1.0,capTop-30),bot=Math.max(lowest+12,base+desc+20);
+  let vt=capTop-24,vb=bot;try{const bb=back.getBBox();vt=Math.min(vt,bb.y+FS*.1);vb=Math.max(bot,bb.y+bb.height-FS*.05);}catch(e){}svg.setAttribute('viewBox',`${left} ${vt} ${right-left} ${vb-vt}`);
+  svg.style.cssText='';
+}
+let tries=0;
+function go(){try{build();}catch(e){try{glitch('logo',e);}catch(_){}}try{dispatchEvent(new Event('resize'));}catch(e){}}
+go();
+if(document.fonts){document.fonts.ready.then(go);try{document.fonts.load('800 100px "Grenze Gotisch"').then(go);}catch(e){}}
+})();
+</script>
+
 </body></html>
