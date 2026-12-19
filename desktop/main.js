@@ -1,4 +1,4 @@
-const {app,BrowserWindow,Menu,shell,dialog,ipcMain}=require('electron');
+const {app,BrowserWindow,Menu,shell,dialog,ipcMain,screen}=require('electron');
 let mainWin=null;
 const path=require('path');
 // Updates: on start, look for a newer release on GitHub, download it quietly,
@@ -33,12 +33,29 @@ function checkForUpdates(){
 const fs_=require('fs'),prefFile=()=>path.join(app.getPath('userData'),'window.json');
 const loadPref=()=>{try{return JSON.parse(fs_.readFileSync(prefFile(),'utf8'));}catch(e){return {};}};
 const savePref=p=>{try{fs_.writeFileSync(prefFile(),JSON.stringify(Object.assign(loadPref(),p)));}catch(e){}};
+/* in full screen the mouse stays on the game's screen (Windows), so it can't drift onto a second monitor.
+   Alt+Tab, the Windows key or leaving full screen with F11 lets it go. */
+let clip=null;
+if(process.platform==='win32'){try{const koffi=require('koffi'),user32=koffi.load('user32.dll');
+  koffi.struct('RECT',{left:'long',top:'long',right:'long',bottom:'long'});
+  const ClipCursor=user32.func('bool __stdcall ClipCursor(const RECT *r)');clip=r=>ClipCursor(r);}catch(e){clip=null;}}
+function lockMouse(win){
+  if(!clip)return;let held=false;
+  const free=()=>{if(!held)return;held=false;try{clip(null);}catch(e){}};
+  const apply=()=>{try{
+    if(win.isDestroyed()||!win.isFocused()||win.isMinimized()||!win.isFullScreen())return free();
+    const b=screen.dipToScreenRect(win,win.getContentBounds());clip({left:b.x,top:b.y,right:b.x+b.width,bottom:b.y+b.height});held=true;}catch(e){}};
+  for(const ev of ['focus','show','restore','move','resize','enter-full-screen'])win.on(ev,apply);
+  for(const ev of ['blur','minimize','hide','leave-full-screen','closed'])win.on(ev,free);
+  const t=setInterval(()=>{if(win.isDestroyed())return clearInterval(t);apply();},1000);   // Windows drops the clip on some system events
+}
 function open(){
   const full=loadPref().full!==false;
   const win=mainWin=new BrowserWindow({width:1280,height:800,fullscreen:full,minWidth:800,minHeight:500,backgroundColor:'#120a06',title:'Ashen Marches',
     icon:path.join(__dirname,'build','icon.png'),autoHideMenuBar:true,
     webPreferences:{contextIsolation:true,sandbox:true,nodeIntegration:false,backgroundThrottling:false,preload:path.join(__dirname,'preload.js')}});
   Menu.setApplicationMenu(null);
+  lockMouse(win);
   win.loadFile(path.join(__dirname,'game','index.html'));
   // F11 toggles full screen, as players expect from a PC game
   win.webContents.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){const f=!win.isFullScreen();win.setFullScreen(f);savePref({full:f});e.preventDefault();}});
