@@ -769,6 +769,11 @@ body.real #title .marquee:has(h1.hasLogo){top:calc(env(safe-area-inset-top,0px) 
 @media (max-height:520px){#conPop{top:auto;bottom:10px;transform-origin:bottom right}}
 </style>
 <style id="scrollFix">html,body{overscroll-behavior:none}#tpanel{overscroll-behavior:contain}#tpanel .card{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overscroll-behavior:contain}</style>
+<style id="newsTopCss">
+#tpanel .card .tpTop{position:sticky;top:-2px;z-index:2;display:flex;justify-content:flex-end;margin:-6px -6px 4px;padding:6px 6px 8px;background:#2a1a10;box-shadow:0 4px 8px #0008}
+#tpanel .card .tpTop button{margin:0;padding:6px 16px;width:auto;min-width:0}
+#tpanel .card .tpTop small{flex:1;align-self:center;font-size:12px;opacity:.75}
+</style>
 </head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. A Great Siege mode pits thousands of soldiers against the dead pouring from a mountain gate. Plays with touch or mouse.">
@@ -5377,14 +5382,62 @@ function drawBuilding(type,f,lit,mask,lvl){
     win(32,-70,22,22,lit);win(146,-70,22,22,lit);win(52,-120,16,16,lit);win(132,-120,16,16,lit);
     beam(178,-14,178,-128,5);beam(178,-120,196,-120,4);poly([182,-118,198,-118,198,-94,182,-94],vol(182,198,'#7a4a24'));E(190,-106,5,6,'#e8b83a',1.2);
     barrel(18,-10,.8);barrel(36,-8,.8);barrel(27,-30,.75);}
-  else if(type==='mine'){ground_(0,-190,200,186,'#6e6458');
-    for(let i=0;i<9;i++){const x=rr(14,186),y=rr(-170,-40),r=rr(14,30);poly([x-r,y,x-r*.6,y-r*.8,x+r*.4,y-r,x+r,y-r*.2,x+r*.7,y+r*.3,x-r*.5,y+r*.3],vol(x-r,x+r,hsl(rr(20,40),8,rr(36,52))));}
-    poly([40,-20,52,-130,100,-160,150,-130,162,-20],vol(40,162,'#5e5650'));
-    poly([72,-20,74,-96,128,-96,130,-20],'#0c0a0a');
-    beam(70,-18,70,-102,9);beam(132,-18,132,-102,9);beam(62,-100,140,-100,9);beam(80,-100,90,-118,5);
-    L(78,-6,122,-6,'#3a3030',3);L(78,-14,122,-14,'#3a3030',3);for(let i=0;i<5;i++)L(80+i*10,-18,80+i*10,-2,'#5a3a22',3);
-    rect_(150,-40,36,22,'#5a3a22');E(156,-16,6,6,'#2a2420',1.4);E(180,-16,6,6,'#2a2420',1.4);for(let i=0;i<5;i++)E(156+i*6,-42,4,3,hsl(rr(20,40),8,rr(40,60)));
-    torch(64,-80,f);}
+  else if(type==='mine'){castShadow(10,-8,180,150);
+    const rock=(x,y,r,h,lt)=>{const pts=[],n=7;for(let i=0;i<n;i++){const a=Math.PI*(1+i/(n-1)),k=rr(.78,1.08);pts.push(x+Math.cos(a)*r*k,y+Math.sin(a)*r*.82*k);}
+      poly(pts,lin(x,y-r,x,y,hsl(h,9,lt+16),hsl(h,10,lt),hsl(h,12,lt-14)),1.4);
+      cx.beginPath();cx.moveTo(pts[2],pts[3]);cx.lineTo(pts[6],pts[7]);cx.lineTo(x+r*.1,y-r*.25);cx.closePath();cx.fillStyle=hsl(h,8,lt+22,.55);cx.fill();
+      L(x-r*.3,y-r*.2,x+r*.2,y-r*.55,hsl(h,12,lt-22,.7),1.2);};
+    // a craggy hillside: a broken skyline of rock, not a dome
+    const sky=[];for(let i=0;i<=24;i++){const x=-6+i*212/24,t=(x+6)/212,base=Math.sin(t*Math.PI)**.7*150+Math.sin(t*9.4)*10+Math.sin(t*23)*5;sky.push(x,-6-Math.max(4,base)+rr(-5,5));}
+    cx.beginPath();cx.moveTo(-6,0);for(let i=0;i<sky.length;i+=2)cx.lineTo(sky[i],sky[i+1]);cx.lineTo(206,0);cx.closePath();
+    cx.fillStyle=lin(0,-170,0,0,'#7e766a','#5e574e','#38332e');cx.fill();edge(1.8);
+    // big slabs that make up the hill, lit from the upper left
+    for(const [x,y,w,h] of [[10,-70,44,40],[150,-74,48,46],[28,-118,40,34],[128,-128,44,36],[70,-150,34,22],[104,-156,36,24],[176,-40,30,28],[0,-34,34,26]]){
+      const p=[x,y+h,x+rr(-2,4),y+rr(6,12),x+w*.3,y,x+w*.8,y+rr(-2,4),x+w,y+h*.4,x+w-rr(0,4),y+h];
+      poly(p,lin(x,y,x+w,y+h,'#8e867a','#6a625a','#46403a'),1.3);
+      cx.beginPath();cx.moveTo(p[2],p[3]);cx.lineTo(p[4],p[5]);cx.lineTo(p[6],p[7]);cx.lineTo(x+w*.55,y+h*.35);cx.closePath();cx.fillStyle='rgba(220,212,196,.22)';cx.fill();
+      L(x+w*.25,y+h*.55,x+w*.6,y+h*.3,'rgba(20,16,14,.55)',1.2);L(x+w*.6,y+h*.3,x+w*.7,y+h*.75,'rgba(20,16,14,.4)',1);}
+    // moss, grass and a few shrubs on the ledges
+    for(let i=0;i<sky.length-2;i+=2){const x=sky[i],y=sky[i+1];if(x<6||x>194)continue;for(let k=0;k<3;k++)E(x+rr(-6,6),y+rr(1,7),rr(4,8),rr(2,3.4),hsl(rr(78,104),rr(30,44),rr(22,34)));
+      if(R()<.45)for(let k=0;k<3;k++)L(x+rr(-4,4),y+3,x+rr(-6,6),y-rr(4,9),hsl(rr(80,100),46,rr(30,44)),1.5);}
+    for(const [x,y] of [[24,-96],[176,-96],[60,-140]]){E(x,y,10,7,hsl(100,34,22),1);E(x-4,y-3,6,5,hsl(96,38,30));E(x+4,y-4,5,4,hsl(92,40,34));}
+    // the dressed rock face round the adit
+    poly([58,-8,60,-104,78,-126,122,-126,140,-104,142,-8],lin(0,-126,0,-8,'#6e665c','#57504a'),1.6);
+    for(let y=-118;y<-10;y+=11)L(62,y+rr(-2,2),138,y+rr(-2,2),'rgba(20,16,14,.35)',1.1);
+    // the tunnel: dark, with timber sets fading into it
+    cx.beginPath();cx.moveTo(74,-8);cx.lineTo(74,-82);cx.quadraticCurveTo(100,-104,126,-82);cx.lineTo(126,-8);cx.closePath();
+    const g=cx.createRadialGradient(100,-46,4,100,-46,52);g.addColorStop(0,'#000');g.addColorStop(.6,'#0c0908');g.addColorStop(1,'#241c16');cx.fillStyle=g;cx.fill();
+    for(const [k,a] of [[.55,.22],[.72,.4],[.86,.62]]){const w=52*k,h=74*k,x=100-w/2,b=-8-(1-k)*30;
+      cx.globalAlpha=a;rect_(x,b-h,4*k+1,h,'#4a3220');rect_(x+w-4*k-1,b-h,4*k+1,h,'#4a3220');rect_(x-1,b-h-3*k,w+2,4*k+1,'#5a3c24');cx.globalAlpha=1;}
+    if(lit||f%2===0){const lg=cx.createRadialGradient(100,-30,1,100,-30,14);lg.addColorStop(0,'rgba(255,190,90,.55)');lg.addColorStop(1,'rgba(255,190,90,0)');cx.fillStyle=lg;cx.fillRect(84,-46,32,32);}
+    // rails running out of the dark
+    const rail=(x0,x1)=>{L(x0,-30,x1,0,'#2a2622',3.4);L(x0,-31,x1,-1,'#8a8a90',1.4);};
+    for(let i=0;i<7;i++){const t=i/6,y=-28+t*28,hw=7+t*15,cxp=100+t*14;L(cxp-hw-4,y,cxp+hw+4,y,'#4a3018',3+t*2.4);}
+    rail(93,100);rail(107,128);
+    // timber frame with bark and grain
+    const post=(x,top)=>{rect_(x-6,top,12,-4-top,lin(x-6,0,x+6,0,'#8a6038','#6a4426','#3e2614'));for(let y=top+6;y<-8;y+=9)L(x-4,y,x-2,y+5,'#2a1a0c',1);edge(0);
+      cx.strokeStyle='#140e0c';cx.lineWidth=1.4;cx.strokeRect(x-6,top,12,-4-top);};
+    post(70,-96);post(130,-96);
+    rect_(58,-106,84,13,lin(0,-106,0,-93,'#9a7048','#6a4426','#3e2614'));cx.strokeStyle='#140e0c';cx.lineWidth=1.6;cx.strokeRect(58,-106,84,13);
+    for(const x of[60,140])E(x,-99.5,3.4,6,'#c49a66',1.2);
+    beam(76,-92,88,-104,4);beam(124,-92,112,-104,4);
+    // a sign with crossed picks
+    rect_(86,-124,28,16,'#7a5430');cx.strokeRect(86,-124,28,16);L(92,-112,108,-122,'#2a2622',2);L(92,-122,108,-112,'#2a2622',2);L(90,-124,96,-130,'#3a2a18',1.4);L(110,-124,104,-130,'#3a2a18',1.4);
+    // a hanging lantern
+    L(130,-93,138,-84,'#2a2622',1.4);rect_(134,-84,8,11,'#2a2622');rect_(135.5,-82,5,7,lit?'#ffd27a':'#c8902a');
+    if(lit){const lg=cx.createRadialGradient(138,-78,1,138,-78,26);lg.addColorStop(0,'rgba(255,200,110,.5)');lg.addColorStop(1,'rgba(255,200,110,0)');cx.fillStyle=lg;cx.fillRect(110,-106,56,56);}
+    // spoil heap of broken rock
+    for(let i=0;i<46;i++){const t=rr(0,1),x=8+rr(0,46),y=-6-Math.max(0,22-Math.abs(x-30)*.9)*rr(.2,1);E(x,y,rr(2.6,5),rr(2,3.6),hsl(30,8,rr(30,56)),.6);}
+    // the cart full of ore on the rails
+    {const x=140,y=-12,ore=window.G&&G.blds?null:null;
+      poly([x-2,y-20,x+40,y-20,x+36,y,x+2,y],lin(x,0,x+40,0,'#7a5a3a','#5a3e24','#3a2614'),1.6);
+      L(x-2,y-14,x+39,y-14,'#2a2622',2.2);L(x+1,y-5,x+37,y-5,'#2a2622',2.2);
+      for(let i=0;i<9;i++)E(x+5+i*3.6+rr(-1,1),y-21-rr(0,6),rr(3,5),rr(2.4,4),i%3?hsl(30,8,rr(40,58)):hsl(rr(30,48),rr(40,70),rr(46,64)),.8);
+      for(const wx of[x+8,x+30]){E(wx,y+2,6,6,'#2a2622',1.4);E(wx,y+2,2,2,'#8a8a90');}}
+    // a pick and a shovel against the post
+    L(60,-8,52,-50,'#6a4426',3);poly([44,-52,60,-48,61,-51,45,-56],'#8a8e96',1);
+    L(146,-30,158,-74,'#6a4426',2.6);poly([142,-28,150,-26,148,-14,140,-16],'#8a8e96',1);
+    torch(62,-76,f);}
   else if(type==='bakery'){hall(18,150,64,{wall:'stone',chimney:1,rh:60,roof:'tiles',rc:'#7a4a30'});door(62,-56,28,42);win(116,-60,20,18,lit);
     stones(170,-62,26,48,tone,6,10);E(183,-30,8,7,lit||f?'#ffb040':'#ff7a2a');
     for(let i=0;i<3;i++)E(36+i*12,-12,7,4.4,vol(29+i*12,43+i*12,'#c88a3a'),1.2);sack(150,-10);}
@@ -9156,6 +9209,8 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+  {d:'2026-12-20',t:'update',h:'Quicker way out of What\'s new',b:'What\'s new now has a Back button that stays at the top while you scroll, and Esc takes you back to the main menu from any title panel.'},
+  {d:'2026-12-20',t:'update',h:'A new look for the mine',b:'The mine is now cut into a mossy hillside, with a timbered tunnel fading into the dark, rails, a cart of ore, a spoil heap, tools and a hanging lantern.'},
   {d:'2026-12-20',t:'update',h:'Wooden walls',b:'A palisade upgraded to tier 3 can be rebuilt as a wooden wall for 40 wood a piece, or the whole wall at once. Log walls have more than twice the health, can be upgraded again, and archers can stand on them. A tier 3 wooden wall can then be rebuilt in stone for 60 stone a piece, becoming a tier 2 stone wall.'},
   {d:'2026-12-19',t:'fix',h:'Title name after switching looks',b:'Starting in the classic look and switching to the realistic look no longer blows the title name up to fill the screen.'},
   {d:'2026-12-19',t:'fix',h:'What\'s new scrolls properly',b:'Scrolling to the bottom of a long panel such as What\'s new no longer drags the whole game screen down with it.'},
@@ -15082,4 +15137,20 @@ placeError=function(type,x,y){const e=_pe.apply(this,arguments);if(e||type!=='do
 })();
 </script>
 
+<script id="newsTop">
+/* What's new: a Back button that stays at the top while you scroll, and Esc goes back from any title panel */
+(()=>{
+  const card=()=>document.querySelector('#tpanel .card');
+  const drop=()=>{const t=document.querySelector('#tpanel .tpTop');if(t)t.remove();};
+  const _tp=titlePanel;
+  titlePanel=function(which){const r=_tp.apply(this,arguments);drop();
+    if(which==='news'){const c=card();if(c){const t=document.createElement('div');t.className='tpTop';
+      t.innerHTML='<small>Esc to go back</small>';const b=document.createElement('button');b.type='button';b.textContent='Back';b.onclick=()=>closePanel();t.append(b);
+      c.prepend(t);const cs=getComputedStyle(c),pt=parseFloat(cs.paddingTop)||0;t.style.top=(-pt)+'px';t.style.marginTop=(-pt)+'px';t.style.paddingTop=(pt*.5+4)+'px';c.scrollTop=0;}}
+    return r;};
+  const _cp=closePanel;closePanel=function(){drop();return _cp.apply(this,arguments);};
+  addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=$('tpanel');if(!p||p.hidden||!titleOn)return;
+    e.preventDefault();e.stopImmediatePropagation();closePanel();},true);
+})();
+</script>
 </body></html>
