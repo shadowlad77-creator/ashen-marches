@@ -774,6 +774,30 @@ body.real #title .marquee:has(h1.hasLogo){top:calc(env(safe-area-inset-top,0px) 
 #tpanel .card .tpTop button{margin:0;padding:6px 16px;width:auto;min-width:0}
 #tpanel .card .tpTop small{flex:1;align-self:center;font-size:12px;opacity:.75}
 </style>
+<style id="qol3-css">
+#queue .qRep{margin-left:auto;font-size:11px;padding:3px 8px;opacity:.85;white-space:nowrap}
+#queue .qRep.on{background:#c89a2a!important;color:#1a0e06!important;opacity:1;text-shadow:none!important;font-weight:700}
+#queue .qRep.on *{text-shadow:none!important}
+#toast.go{pointer-events:auto;cursor:pointer}
+#toast.go::after{content:' ⌖ click to look';opacity:.7;font-size:.9em}
+#dock #bLog.on{background:#c89a2a;color:#1a0e06}
+#logPanel{position:absolute;left:8px;bottom:44px;z-index:6;width:min(380px,calc(100% - 16px));max-height:min(60%,420px);display:flex;flex-direction:column;
+  background:#1a120ae8;border:2px solid #8a6a2a;box-shadow:0 6px 18px #000a;color:#f0e4c8;font-size:13px;padding:8px 10px}
+#logPanel[hidden]{display:none}
+#logPanel h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
+#logPanel h3 small{font-size:10px;opacity:.6;border:1px solid #fff4;padding:0 4px}
+#logPanel h3 .x{margin-left:auto;padding:0 8px;font-size:16px;line-height:1.3}
+#logPanel ol{list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;flex:1}
+#logPanel li{padding:4px 2px;border-bottom:1px solid #ffffff14;line-height:1.3}
+#logPanel li em{font-style:normal;opacity:.55;font-size:11px;margin-right:6px}
+#logPanel li b{color:#ff9a6a;margin-right:4px}
+#logPanel li i{opacity:.6;font-style:normal}
+#logPanel li.go{cursor:pointer}
+#logPanel li.go:hover{background:#ffffff10}
+#logPanel li.big{color:#ffe08a}
+#logPanel .hint{margin:6px 0 0;font-size:11px;opacity:.65}
+#app.phone #logPanel{bottom:110px;font-size:12px}
+</style>
 </head><body>
 <title>Ashen Marches</title>
 <meta name="claude:search" content="A medieval zombie apocalypse real-time strategy game. Gather wood, stone and food, raise walls and towers, train an army, survive the night hordes and reclaim the land region by region. A Great Siege mode pits thousands of soldiers against the dead pouring from a mountain gate. Plays with touch or mouse.">
@@ -2730,8 +2754,8 @@ function step(dt){
     if(q.left<=0){const b=ids.get(q.b),s=BT[b.type].s;let spot=null;
       for(let r=1;r<5&&!spot;r++)for(let y=b.y+s-1+r;y>=b.y-r&&!spot;y--)for(let x=b.x-r;x<b.x+s+r;x++)if(walkable(x,y)){spot=[x,y];break;}
       if(spot){const bq=ELITE[q.type]?ELITE[q.type].base:TRADE[q.type]?'villager':q.type,u=addUnit(bq,spot[0]+.5,spot[1]+.5,ELITE[q.type]?q.type:undefined);if(TRADE[q.type])makeTrade(u,q.type);if(has('yard')&&(bq==='sword'||bq==='archer'||bq==='knight'))u.kills=[3,5,8,10][lvOf('yard')];if(b.rally)sendToRally(u,b);else if(TRADE[q.type]){if(!roleWork(u))u.think=0;}else if(q.type==='villager')gatherNearest(u,G.w<=G.s?1:2);
-        if(bq==='villager'&&G.isNight)seekShelter(u);sfx('ready',u.x,u.y);q.done=true;}}}
-  G.queue=G.queue.filter(q=>!q.done);
+        if(bq==='villager'&&G.isNight)seekShelter(u);sfx('ready',u.x,u.y);q.done=true;QOL3.finished(b,q.type);}}}
+  G.queue=G.queue.filter(q=>!q.done);QOL3.step();
   for(const s of G.shots){s.a+=dt*shotPace(s);if(s.a>=1)landed(s);}G.shots=G.shots.filter(s=>s.a<1);
   stepTurn(dt);
   G.units=G.units.filter(u=>{if(u.hp>0)return true;infect(u);fell(u);topple(u,u.type);sfx('fall',u.x,u.y);if(u.type==='king')toast('The King has fallen! Crown another at the keep.');ids.delete(u.id);return false;});
@@ -7664,8 +7688,8 @@ function draw(){
   if(G.ping){const a=(performance.now()-G.ping.t)/500;if(a<1){cx.strokeStyle='#ffd766';cx.lineWidth=.08;cx.beginPath();cx.arc(G.ping.x,G.ping.y,.8*(1-a)+.15,0,7);cx.stroke();}}
   if(place&&ghost){const s=BT[place].s,cells=drag&&drag.from?line(drag.from,ghost):[ghost];
     for(const c of cells){const bad=placeError(place,c.x,c.y)||!afford(BT[place].cost);rect(c.x,c.y,s,s,bad?'#e0453a77':'#d9f29a77');}
-    if(BT[place].range){cx.strokeStyle='#fff6';cx.lineWidth=.06;cx.beginPath();cx.arc(ghost.x+.5,ghost.y+.5,BT[place].range,0,7);cx.stroke();}}
-  cx.setTransform(DPR,0,0,DPR,0,0);
+    QOL3.ghost();}
+  cx.setTransform(DPR,0,0,DPR,0,0);QOL3.labelDraw();
   drawWeather();drawSeasonAir();drawThreatArrows();drawAlerts();qolTick();
   if(box){cx.strokeStyle='#ffd766';cx.lineWidth=1.5;cx.strokeRect(box.a.x,box.a.y,box.b.x-box.a.x,box.b.y-box.a.y);}
   const boss=G.zom.find(z=>z.kind==='boss'&&(!z.lord||dist(z.x,z.y,cam.x,cam.y)<20));
@@ -9209,6 +9233,9 @@ return {fx,LIMBS,RINGS,load};
 /* ================= what's new: the update log shown on the title screen ================= */
 /* ADD NEW ENTRIES AT THE TOP. Each: {d:'YYYY-MM-DD', t:'update'|'fix', h:'headline', b:'one or two plain sentences'} */
 const CHANGELOG=[
+  {d:'2026-12-22',t:'update',h:'Repeat training',b:'The keep, barracks, chapel and infirmary have a Repeat button by the queue. With it on, each unit that finishes is queued again, so you can keep loggers or archers coming. If you are short of food or room it waits and says what it needs.'},
+  {d:'2026-12-22',t:'update',h:'See the reach before you build',b:'While placing, towers and other defences show their reach and where your others already cover. A well shows the farms it would water, farms say if they are watered, a mine points to the ore seam it would dig, and a dock marks the good spots on the pond edge.'},
+  {d:'2026-12-22',t:'update',h:'Jump to alerts and a message log',b:'Press V to look at the latest attack, or click an under attack message. The new Messages button (or L) keeps the last 60 warnings and news, and clicking one with a marker takes you there.'},
   {d:'2026-12-20',t:'update',h:'Quicker way out of What\'s new',b:'What\'s new now has a Back button that stays at the top while you scroll, and Esc takes you back to the main menu from any title panel.'},
   {d:'2026-12-20',t:'update',h:'A new look for the mine',b:'The mine is now cut into a mossy hillside, with a timbered tunnel fading into the dark, rails, a cart of ore, a spoil heap, tools and a hanging lantern.'},
   {d:'2026-12-20',t:'update',h:'Wooden walls',b:'A palisade upgraded to tier 3 can be rebuilt as a wooden wall for 40 wood a piece, or the whole wall at once. Log walls have more than twice the health, can be upgraded again, and archers can stand on them. A tier 3 wooden wall can then be rebuilt in stone for 60 stone a piece, becoming a tier 2 stone wall.'},
@@ -11110,7 +11137,7 @@ function edgeScroll(dt){
 }
 /* the keys go in How to play, both on the title and in the game */
 const KEYS_HTML='<li class="pckeys"><b>Keys:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows move the camera, or push the mouse to the edge of the screen. Mouse wheel, <kbd>+</kbd> and <kbd>-</kbd> zoom. '+
-  '<kbd>B</kbd> build (again for the next set), <kbd>Q</kbd> all soldiers, <kbd>F</kbd> find your keep, <kbd>I</kbd> idle villager. '+
+  '<kbd>B</kbd> build (again for the next set), <kbd>Q</kbd> all soldiers, <kbd>F</kbd> find your keep, <kbd>I</kbd> idle villager, <kbd>V</kbd> go to the latest alert, <kbd>L</kbd> messages. '+
   'With soldiers chosen: <kbd>R</kbd> attack, <kbd>H</kbd> hold, <kbd>G</kbd> guard, <kbd>T</kbd> hunt, <kbd>X</kbd> stop. '+
   '<kbd>1</kbd>–<kbd>4</kbd> pick a group (<kbd>Shift</kbd> to save one). <kbd>Space</kbd> or <kbd>P</kbd> pause, <kbd>Esc</kbd> menu, <kbd>F1</kbd> this help.</li>'+
   '<li class="pckeys"><b>Controller</b> (Xbox, PlayStation, Steam Deck): left stick moves the pointer, right stick moves the camera. '+
@@ -14299,6 +14326,158 @@ function paneLooks(p){
 return {S,note,lore,draft,fx,startRun,put,addXp,giveCos,BEAST,RELIC,run};
 })();
 
+/* ---------- QOL3: repeat training, range previews while placing, alerts you can jump to and a message log ---------- */
+const QOL3=(()=>{
+  /* ===== 1. repeat training: a building with Repeat on queues each finished unit again ===== */
+  const trainsAt=b=>b&&(b.type==='keep'||(b.done&&(b.type==='barracks'||b.type==='chapel'||b.type==='infirmary')));
+  // why a repeat cannot be queued yet, or '' when it can
+  function why(b,type){
+    const t=tpl(type);
+    if(STUDY[type]&&!studied(type))return 'needs research';
+    if(G.queue.filter(q=>q.b===b.id).length>=MAX_QUEUE)return 'queue full';
+    if(people()+G.queue.filter(q=>q.type!=='king').length>=popCap())return 'no room, build a house';
+    if(!afford(t.cost))return 'needs '+costText(t.cost);
+    return '';
+  }
+  function finished(b,type){if(b&&b.rep&&type!=='king')(b.repQ||(b.repQ=[])).push(type);}
+  let stepT=0;
+  function step(){
+    if(!G||G.time-stepT<.5)return;stepT=G.time;
+    for(const b of G.blds){if(!b.repQ||!b.repQ.length)continue;
+      if(!b.rep||!trainsAt(b)){b.repQ=[];continue;}
+      while(b.repQ.length){const type=b.repQ[0],w=why(b,type);b.repWhy=w;if(w)break;
+        pay(tpl(type).cost);G.queue.push({b:b.id,type,left:tpl(type).t});b.repQ.shift();}}
+  }
+  function toggle(b){b.rep=!b.rep;if(!b.rep)b.repQ=[];
+    const list=G.queue.filter(q=>q.b===b.id);
+    toast(b.rep?(list.length?'Repeat on: each '+list.map(q=>tpl(q.type).n.toLowerCase()).filter((v,i,a)=>a.indexOf(v)===i).join(' and ')+' that finishes is queued again.':'Repeat on: anything you train here will be queued again when it finishes.'):'Repeat off.');
+    queueKey='';uiT=0;}
+  // the queue panel gets a Repeat button and says what a waiting repeat needs
+  const _qp=queuePanel;
+  queuePanel=function(b){
+    _qp.apply(this,arguments);
+    const el=$('queue');if(!trainsAt(b)||el.hidden)return;
+    let r=el.querySelector('.qRep');
+    if(!r){r=document.createElement('button');r.type='button';r.className='qRep';r.onclick=e=>{e.stopPropagation();const s=sel.length===1&&ids.get(sel[0]);if(s)toggle(s);};el.append(r);}
+    const on=!!b.rep;r.classList.toggle('on',on);r.setAttribute('aria-pressed',on);
+    r.title='Repeat: when a unit finishes here, queue another of the same kind';
+    const wait=on&&b.repQ&&b.repQ.length?b.repQ.length+' waiting: '+(b.repWhy||'…'):'';
+    const txt='↻ Repeat '+(on?'on':'off')+(wait?' · '+wait:'');if(r.textContent!==txt)r.textContent=txt;
+  };
+
+  /* ===== 2. range previews while placing ===== */
+  const FARMS={farm:1,sty:1,fold:1,pasture:1};
+  const RANGED=t=>BT[t]&&BT[t].range&&t!=='keep';
+  let label=null,dockKey='',docks=[];
+  function ring(x,y,r,col,w,dash){cx.strokeStyle=col;cx.lineWidth=w||.06;if(dash)cx.setLineDash(dash);cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke();if(dash)cx.setLineDash([]);}
+  function box(x,y,s,col,w){cx.strokeStyle=col;cx.lineWidth=w||.08;cx.strokeRect(x+.05,y+.05,s-.1,s-.1);}
+  const mid=b=>({x:b.x+BT[b.type].s/2,y:b.y+BT[b.type].s/2});
+  const wellCovers=(w,b)=>dist(w.x+.5,w.y+.5,b.x+BT[b.type].s/2,b.y+BT[b.type].s/2)<=6.5;
+  function preview(){
+    label=null;if(!place||!ghost_())return;
+    const g=ghost_(),t=place,s=BT[t].s,c={x:g.x+s/2,y:g.y+s/2};
+    if(RANGED(t)){   // the others of this kind show where they already reach, so gaps stand out
+      for(const b of G.blds)if(b.type===t){const m=mid(b);ring(m.x,m.y,BT[t].range,'#ffffff40',.05,[.3,.25]);}
+      if(BT[t].min)ring(g.x+.5,g.y+.5,BT[t].min,'#ff8a6a88',.05,[.2,.2]);
+      ring(g.x+.5,g.y+.5,BT[t].range,'#ffe8a0cc',.09);
+      label={x:c.x,y:g.y,t:BT[t].n+': reach '+BT[t].range+' tiles'+(BT[t].min?', not closer than '+BT[t].min:'')};
+    }else if(t==='well'){
+      for(const b of G.blds)if(b.type==='well')ring(b.x+.5,b.y+.5,6.5,'#6ab8ff55',.05,[.3,.25]);
+      cx.fillStyle='#4aa8ff14';cx.beginPath();cx.arc(g.x+.5,g.y+.5,6.5,0,7);cx.fill();ring(g.x+.5,g.y+.5,6.5,'#8ccaffdd',.09);
+      let n=0;for(const b of G.blds)if(FARMS[b.type]&&wellCovers({x:g.x,y:g.y},b)){n++;box(b.x,b.y,BT[b.type].s,'#9ff0ff',.1);}
+      label={x:c.x,y:g.y,t:'Well: waters '+n+' farm'+(n===1?'':'s')+' and pens within 6 tiles'};
+    }else if(FARMS[t]){
+      let wet=false;for(const b of G.blds)if(b.type==='well'){ring(b.x+.5,b.y+.5,6.5,'#6ab8ff77',.06,[.3,.25]);if(wellCovers(b,{type:t,x:g.x,y:g.y}))wet=true;}
+      if(!wet)try{wet=nearWater({type:t,x:g.x,y:g.y,wetT:null},3);}catch(e){}
+      label={x:c.x,y:g.y,t:wet?'Watered: grows 25% faster':'No well or pond nearby',bad:!wet};
+    }else if(t==='mine'){
+      let best=null,bd=99;
+      for(let y=g.y-4;y<g.y+6;y++)for(let x=g.x-4;x<g.x+6;x++){const v=G.terr[I(x,y)];if(v>=3&&v<=6){const d=dist(x,y,g.x+1,g.y+1);if(d<bd){bd=d;best={o:ORES[v-3],x,y};}box(x,y,1,'#fff4',.05);}}
+      box(g.x-4,g.y-4,10,'#ffe8a066',.06);
+      if(best){box(best.x,best.y,1,best.o.c[1],.14);cx.strokeStyle=best.o.c[1];cx.lineWidth=.08;cx.beginPath();cx.moveTo(c.x,c.y);cx.lineTo(best.x+.5,best.y+.5);cx.stroke();}
+      label={x:c.x,y:g.y,t:best?'Digs '+best.o.n.toLowerCase()+' from the seam in reach':'No ore seam in reach: digs stone',bad:!best};
+    }else if(t==='dock'){
+      const key=g.x+','+g.y+','+G.blds.length;
+      if(key!==dockKey){dockKey=key;docks=[];
+        for(let y=g.y-7;y<=g.y+7;y++)for(let x=g.x-7;x<=g.x+7;x++)if(!placeError('dock',x,y)&&!(TERRA.isWater&&TERRA.isWater(x,y)))docks.push([x,y]);}
+      for(const [x,y] of docks){cx.fillStyle='#9ff0ff';cx.beginPath();cx.arc(x+.5,y+.5,.16,0,7);cx.fill();}
+      const ok=!placeError('dock',g.x,g.y);
+      label={x:c.x,y:g.y,t:ok?'Good spot: touches the pond':docks.length?'Docks go on a dot at the pond edge':'No pond edge near here',bad:!ok};
+    }
+  }
+  const ghost_=()=>ghost;
+  function labelDraw(){
+    if(!label||!place)return;
+    const px=(label.x-cam.x)*cam.z+W/2,py=(label.y-cam.y)*cam.z+H/2-10;
+    cx.font=(REAL?'600 13px Georgia,serif':'12px "Marches Pixel",monospace');cx.textAlign='center';
+    const w=cx.measureText(label.t).width+14;
+    cx.fillStyle='#10140fe6';cx.fillRect(px-w/2,py-17,w,20);cx.strokeStyle=label.bad?'#e0453a':'#8fbf4d';cx.lineWidth=1;cx.strokeRect(px-w/2+.5,py-16.5,w-1,19);
+    cx.fillStyle=label.bad?'#ffb0a0':'#e8f4c8';cx.fillText(label.t,px,py-3);cx.textAlign='left';
+  }
+
+  /* ===== 3. jump to alerts, and a message log ===== */
+  const LOG=[];let lastAt=null,pend=null,lastToast='';
+  const MAXLOG=60;
+  function when(){if(!G)return '';const d=G.night||0;return (G.isNight?'Night ':'Day ')+(G.isNight?d:d+1);}
+  function add(text,kind,at){
+    text=(text||'').trim();if(!text)return;
+    const top=LOG[0];if(top&&top.t===text&&performance.now()-top.ms<5000){top.n++;if(at)top.at=at;render();return;}
+    LOG.unshift({t:text,k:kind||'',at:at||null,w:when(),ms:performance.now(),n:1});if(LOG.length>MAXLOG)LOG.length=MAXLOG;render();
+  }
+  function here(p){pend={x:p.x,y:p.y,ms:performance.now()};}
+  const _alarm=alarm;
+  alarm=function(t){const p=BT[t.type]?centre(t):t,t0=toastT;const r=_alarm.apply(this,arguments);
+    lastAt={x:p.x,y:p.y,ms:performance.now()};if(toastT!==t0)here(p);return r;};
+  window.QOL3H=b=>here(BT[b.type]?centre(b):b);
+  // the toast and the big banner are watched, so every message lands in the log
+  const tEl=$('toast');
+  new MutationObserver(()=>{const t=tEl.textContent;if(!t)return;
+    const at=pend&&performance.now()-pend.ms<300?{x:pend.x,y:pend.y}:null;pend=null;
+    tEl.classList.toggle('go',!!at);tEl.dataset.go=at?JSON.stringify(at):'';
+    if(at)tEl.title='Click to look';else tEl.removeAttribute('title');
+    add(t,'',at);}).observe(tEl,{childList:true,characterData:true,subtree:true});
+  tEl.addEventListener('click',()=>{if(!tEl.dataset.go)return;const a=JSON.parse(tEl.dataset.go);go(a);});
+  const watchBig=()=>{const b=document.getElementById('bigBanner');if(!b){setTimeout(watchBig,1000);return;}
+    new MutationObserver(()=>{if(b.hidden)return;const h=b.querySelector('b'),s=b.querySelector('span');
+      add((h?h.textContent:'')+(s&&s.textContent?': '+s.textContent:''),'big');}).observe(b,{attributes:true,attributeFilter:['hidden','class','style']});};
+  watchBig();
+  function go(a){focus(a);}
+  function jump(){
+    const a=ALERTS.length?ALERTS.reduce((m,x)=>x.at>m.at?x:m):lastAt||(LOG.find(l=>l.at)||{}).at;
+    if(!a){toast('No alerts yet.');return;}
+    go(a);
+  }
+  // the panel
+  const panel=document.createElement('div');panel.id='logPanel';panel.hidden=true;
+  panel.innerHTML='<h3>Messages <small>L</small><button type="button" class="x" aria-label="Close">×</button></h3><ol></ol><p class="hint">Click a message with a ⌖ to look at that place. <kbd>V</kbd> goes to the latest alert.</p>';
+  $('field')?$('field').append(panel):$('app').append(panel);
+  panel.querySelector('.x').onclick=()=>show(false);
+  const list=panel.querySelector('ol');
+  const esc_=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render(){
+    if(panel.hidden)return;
+    list.innerHTML=LOG.length?LOG.map((l,i)=>'<li class="'+(l.at?'go ':'')+(l.k||'')+'" data-i="'+i+'"><em>'+esc_(l.w)+'</em>'+(l.at?'<b>⌖</b>':'')+esc_(l.t)+(l.n>1?' <i>×'+l.n+'</i>':'')+'</li>').join(''):'<li class="none">Nothing yet. Warnings and news will collect here.</li>';
+  }
+  list.addEventListener('click',e=>{const li=e.target.closest('li');if(!li||!li.classList.contains('go'))return;const l=LOG[+li.dataset.i];if(l&&l.at){go(l.at);}});
+  function show(on){panel.hidden=on===undefined?!panel.hidden:!on;$('bLog')&&$('bLog').classList.toggle('on',!panel.hidden);render();}
+  {const d=$('dock');if(d){const b=document.createElement('button');b.id='bLog';b.type='button';b.title='Messages (L)';b.textContent='Messages';b.onclick=()=>show();d.append(b);}}
+  // V jumps to the latest alert, L opens the log (only while playing)
+  addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+    const tg=e.target;if(tg&&((tg.tagName==='INPUT'&&tg.type!=='range')||tg.tagName==='TEXTAREA'))return;
+    if(titleOn||!G||!$('veil').hidden||!$('menu').hidden)return;
+    const k=e.key.toLowerCase();
+    if(k==='v'){e.preventDefault();jump();}
+    else if(k==='l'){e.preventDefault();show();}
+    else if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopImmediatePropagation();show(false);}
+  },true);
+  // Esc closes the log first, before the game menu opens
+  const _om=openMenu;openMenu=function(){if(!panel.hidden){show(false);return;}return _om.apply(this,arguments);};
+  // a new or loaded game starts a fresh log
+  const _ng=newGame;newGame=function(){LOG.length=0;lastAt=null;render();return _ng.apply(this,arguments);};
+  return {finished,step,ghost:preview,labelDraw,here,jump,show,LOG,why,toggle};
+})();
+
 artLabel();soundLabels();layout();document.fonts.load('20px "Marches Pixel"');
 window.claude?.hot?.snapshot(()=>({G,cam}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
@@ -15011,7 +15190,7 @@ function townTick(dt){
   // the dead climb out of the mines at night
   if(G.isNight&&G.time-surgeT>25)for(const b of G.blds)if(b.type==='mine'&&b.done&&(b.surgeN!==G.night)&&Math.random()<.12){
     b.surgeN=G.night;surgeT=G.time;const n=2+Math.min(4,G.night/6|0);for(let i=0;i<n;i++)addZom('walker',b.x+1+Math.random()*.8,b.y+2.2+Math.random()*.6);
-    toast('The dead are climbing out of the mine!');}
+    window.QOL3H&&QOL3H(b);toast('The dead are climbing out of the mine!');}
   // winter: the herds eat hay from your stores
   if(season()===3){let eat=0;for(const b of G.blds)if(PEN[b.type]&&b.done)eat+=(b.herd||0)*.015;G.f=Math.max(0,G.f-eat*dt);
     if(G.f<=0&&eat>0&&(hayT+=dt)>=30){hayT=0;const b=G.blds.find(b=>PEN[b.type]&&b.done&&b.herd>0);if(b){b.herd--;toast('No hay left: one of your '+PEN[b.type].n+' starved.');}}}
